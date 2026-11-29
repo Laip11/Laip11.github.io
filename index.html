@@ -26,38 +26,38 @@
       --font-heading: var(--font-body);
       --font-display: var(--font-body);
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --line: #e6e6e1;
+      --line: #e2e8f0;
       --sec-px: 30px;
-      --line-strong: #c9cac5;
-      --primary-text: #1e201d;
-      --secondary-text: #3c3f3c;
-      --muted-text: #8a8f93;
-      --accent-color: #2f5d3a;
-      --accent-hover: #1f3d2b;
-      --accent-bg: #e9f0ea;
-      --accent-border: #c5d6c8;
-      --accent-rgb: 47, 93, 58;
-      --band-tint: 233, 240, 234;
-      --bg-top: #faf9f5;
-      --link-color: #1f3d2b;
-      --border-color: #c9cac5;
-      --border-light: #e6e6e1;
-      --bg-page: #faf9f5;
+      --line-strong: #c7d2de;
+      --primary-text: #111418;
+      --secondary-text: #22272e;
+      --muted-text: #5c6670;
+      --accent-color: #2d5f8b;
+      --accent-hover: #1d3f5e;
+      --accent-bg: #e8f0f8;
+      --accent-border: #c5d5e6;
+      --accent-rgb: 45, 95, 139;
+      --band-tint: 232, 240, 248;
+      --bg-top: #ffffff;
+      --link-color: #1d3f5e;
+      --border-color: #c7d2de;
+      --border-light: #e2e8f0;
+      --bg-page: #ffffff;
       --card-bg: #ffffff;
       --inset-bg: #ffffff;
       --card-inner-bg: #ffffff;
-      --callout-bg: #faf9f5;
-      --callout-border: #e6e6e1;
-      --callout-text: #3c3f3c;
+      --callout-bg: #ffffff;
+      --callout-border: #e2e8f0;
+      --callout-text: #22272e;
       --max-width: 900px;
       /* Palette */
-      --c-ink-green: #1f3d2b;
-      --c-forest: #2f5d3a;
-      --c-mist-green: #e9f0ea;
-      --c-bright-green: #3fa35a;
-      --c-lime: #d4e85a;
-      --c-warm-white: #faf9f5;
-      --c-silver: #c9cac5;
+      --c-ink: #1d3f5e;
+      --c-accent: #2d5f8b;
+      --c-mist: #e8f0f8;
+      --c-bright: #4a8fd4;
+      --c-select: #cfe1f5;
+      --c-paper: #ffffff;
+      --c-silver: #c7d2de;
       --c-gray-blue: #6b7c8c;
       --c-slate: #3b4a57;
       --c-rose: #b8325a;
@@ -2169,13 +2169,13 @@
       }
     }
 
-    /* ===== Palette: forest / ink green on warm white ===== */
+    /* ===== Palette: ink blue on blue-white ===== */
     body {
-      background: var(--c-warm-white);
+      background: var(--c-paper);
     }
 
     ::selection {
-      background: var(--c-lime);
+      background: var(--c-select);
       color: var(--primary-text);
     }
 
@@ -2185,29 +2185,29 @@
     }
 
     a:hover {
-      color: var(--c-forest);
-      text-decoration-color: var(--c-forest);
+      color: var(--c-accent);
+      text-decoration-color: var(--c-accent);
     }
 
     .site-nav,
     .nav-layout .site-nav {
-      background: rgba(250, 249, 245, 0.94);
+      background: rgba(255, 255, 255, 0.94);
     }
 
     .nav-brand svg {
-      color: var(--c-forest);
+      color: var(--c-accent);
     }
 
     .nav-links a.active,
     .nav-links a:hover {
-      color: var(--c-ink-green);
+      color: var(--c-ink);
     }
 
     .nav-links a::after {
-      background: var(--c-forest);
+      background: var(--c-accent);
     }
 
-    /* Section titles: gray rule with a short forest-green segment */
+    /* Section titles: gray rule with a short blue segment */
     .content-section > h1.section-title {
       position: relative;
       border-bottom-color: var(--line);
@@ -2220,19 +2220,19 @@
       bottom: -1px;
       width: 40px;
       height: 2px;
-      background: var(--c-forest);
+      background: var(--c-accent);
     }
 
     /* Profile */
     .profile-tagline .prompt {
-      color: var(--c-forest);
+      color: var(--c-accent);
     }
 
     .profile-tagline .cursor {
-      background: var(--c-bright-green);
+      background: var(--c-bright);
     }
 
-    /* Buttons: white, silver frame; ink-green fill on hover */
+    /* Buttons: white, silver frame; ink-blue fill on hover */
     .quick-link,
     .paper-links .quick-link {
       background: #ffffff;
@@ -2242,19 +2242,19 @@
 
     .quick-link:hover,
     .paper-links .quick-link:hover {
-      background: var(--c-ink-green);
-      border-color: var(--c-ink-green);
+      background: var(--c-ink);
+      border-color: var(--c-ink);
       color: #ffffff;
     }
 
-    /* Venue tier tag: mist green */
+    /* Venue tier tag: mist blue */
     .ccf-badge,
     .jcr-badge,
     .ccf-badge:hover,
     .jcr-badge:hover {
-      background: var(--c-mist-green);
-      border-color: var(--c-mist-green);
-      color: var(--c-ink-green);
+      background: var(--c-mist);
+      border-color: var(--c-mist);
+      color: var(--c-ink);
     }
 
     /* Dates: gray-blue */
@@ -2264,29 +2264,29 @@
     }
 
     .modern-list li::before {
-      background: var(--c-forest);
+      background: var(--c-accent);
       opacity: 0.8;
     }
 
     .collab-callout {
-      border-left-color: var(--c-forest);
+      border-left-color: var(--c-accent);
     }
 
     .paper-toggle-btn.is-active {
-      color: var(--c-ink-green);
+      color: var(--c-ink);
     }
 
     /* Hover rail on papers / working papers */
     .paper-card:hover,
     .working-list .mini-card:hover {
-      box-shadow: inset 2px 0 0 var(--c-forest);
+      box-shadow: inset 2px 0 0 var(--c-accent);
     }
 
     .intern-role {
       color: var(--c-slate);
     }
 
-    /* Accepted venue names stand out in forest green */
+    /* Accepted venue names stand out in rose */
     .conf-badge,
     .conf-badge:hover {
       color: var(--c-rose);
