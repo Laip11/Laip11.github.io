@@ -4,9 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peng Lai | PhD @ SUSTech</title>
-  <meta name="description" content="Peng Lai personal homepage.">
+  <meta name="description" content="Peng Lai (赖鹏), Ph.D. student at Southern University of Science and Technology (SUSTech). Research on agentic learning, reward modeling, and LLM-as-a-Judge.">
+  <meta name="author" content="Peng Lai">
+  <link rel="canonical" href="https://laip11.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Peng Lai | PhD @ SUSTech">
+  <meta property="og:description" content="Ph.D. student at SUSTech researching agentic learning, reward modeling, and closed-loop self-evolving LLM agents.">
+  <meta property="og:url" content="https://laip11.github.io/">
+  <meta property="og:image" content="https://laip11.github.io/images/1.webp">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Peng Lai | PhD @ SUSTech">
+  <meta name="twitter:description" content="Ph.D. student at SUSTech researching agentic learning, reward modeling, and LLM-as-a-Judge.">
+  <meta name="twitter:image" content="https://laip11.github.io/images/1.webp">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="image" href="images/1.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Peng Lai",
+    "alternateName": "赖鹏",
+    "url": "https://laip11.github.io/",
+    "image": "https://laip11.github.io/images/1.webp",
+    "jobTitle": "Ph.D. Student",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Southern University of Science and Technology"
+    },
+    "email": "mailto:12631205@mail.sustech.edu.cn",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=20r-yPwAAAAJ&hl=en",
+      "https://openreview.net/profile?id=~Peng_Lai3",
+      "https://github.com/Laip11"
+    ]
+  }
+  </script>
   <!-- GoatCounter analytics -->
   <script
     data-goatcounter="https://llllp.goatcounter.com/count"
@@ -24,33 +56,18 @@
     :root {
       --font-body: "Times New Roman", Times, "Songti SC", SimSun, serif;
       --font-heading: var(--font-body);
-      --font-display: var(--font-body);
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
       --line: #e2e8f0;
-      --sec-px: 30px;
       --line-strong: #c7d2de;
       --primary-text: #111418;
       --secondary-text: #22272e;
       --muted-text: #5c6670;
-      --accent-color: #2d5f8b;
-      --accent-hover: #1d3f5e;
-      --accent-bg: #e8f0f8;
-      --accent-border: #c5d5e6;
-      --accent-rgb: 45, 95, 139;
-      --band-tint: 232, 240, 248;
-      --bg-top: #ffffff;
       --link-color: #1d3f5e;
-      --border-color: #c7d2de;
-      --border-light: #e2e8f0;
-      --bg-page: #ffffff;
-      --card-bg: #ffffff;
-      --inset-bg: #ffffff;
-      --card-inner-bg: #ffffff;
-      --callout-bg: #ffffff;
-      --callout-border: #e2e8f0;
-      --callout-text: #22272e;
-      --max-width: 900px;
-      /* Palette */
+      --accent-border: #c5d5e6;
+      --max-width: 1120px;
+
+      /* Palette: ink blue on pure white, rose venue highlights */
       --c-ink: #1d3f5e;
       --c-accent: #2d5f8b;
       --c-mist: #e8f0f8;
@@ -74,40 +91,85 @@
     body {
       margin: 0;
       padding: 0;
+      min-height: 100vh;
+      background: var(--c-paper);
+      color: var(--secondary-text);
       font-family: var(--font-body);
       font-size: 15.5px;
-      color: var(--secondary-text);
       line-height: 1.58;
-      background-color: var(--bg-page);
-      background-image: linear-gradient(180deg, var(--bg-top) 0, var(--bg-page) 520px);
-      background-repeat: no-repeat;
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
     }
 
-    /* Navigation shares the main column's alignment */
+    ::selection {
+      background: var(--c-select);
+      color: var(--primary-text);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 200;
+      padding: 6px 12px;
+      background: var(--c-ink);
+      color: #ffffff;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-border);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--c-accent);
+      text-decoration-color: var(--c-accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--c-accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    h1, h2, h3 {
+      color: var(--primary-text);
+      font-family: var(--font-heading);
+      font-weight: 700;
+    }
+
+    /* Sticky Navigation */
     .nav-layout {
       position: sticky;
-      top: 14px;
+      top: 0;
       z-index: 100;
-      width: min(calc(100% - 24px), var(--max-width));
-      margin: 14px auto 0;
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
     }
 
     .site-nav {
       width: 100%;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.12);
+      border-bottom: 1px solid var(--line);
       padding: 6px 10px;
     }
 
     .nav-inner {
       display: flex;
-      flex-direction: row;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
@@ -126,24 +188,24 @@
       text-decoration: none;
       white-space: nowrap;
       padding: 4px 8px 4px 4px;
-      border-radius: 10px;
+      border-radius: 4px;
       flex-shrink: 0;
       transition: color 0.18s ease;
     }
 
     .nav-brand svg {
       flex-shrink: 0;
-      color: var(--accent-color);
+      color: var(--c-accent);
       transition: transform 0.2s ease;
     }
 
     .nav-brand:hover {
-      color: var(--accent-color);
+      color: var(--c-ink);
       text-decoration: none;
     }
 
     .nav-brand:hover svg {
-      transform: scale(1.1);
+      transform: scale(1.08);
     }
 
     .nav-links {
@@ -151,108 +213,83 @@
       align-items: center;
       justify-content: flex-end;
       flex-wrap: nowrap;
-      gap: 0;
+      gap: 2px;
       min-width: 0;
     }
 
     .nav-links a {
+      position: relative;
       padding: 5px 8px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--muted-text);
-      border-radius: 10px;
       text-decoration: none;
       white-space: nowrap;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: color 0.18s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--primary-text);
-      background: rgba(28, 25, 23, 0.05);
-      text-decoration: none;
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 1px;
+      height: 1px;
+      background: var(--c-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
     }
 
+    .nav-links a:hover,
     .nav-links a.active {
-      color: var(--accent-color);
-      background: var(--accent-bg);
-      box-shadow: inset 0 0 0 1px var(--accent-border);
+      color: var(--c-ink);
       text-decoration: none;
     }
 
-    /* Two-column homepage shell */
-    .page-layout {
-      width: min(calc(100% - 24px), var(--max-width));
-      margin: 18px auto 36px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-items: start;
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
     }
 
-    /* Main Container Card (Scheme A) */
+    /* Two-column Page Layout */
+    .page-layout {
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 26px auto 40px;
+    }
+
+    .profile-sidebar {
+      position: sticky;
+      top: clamp(96px, 12vh, 132px);
+      margin-top: 28px;
+      min-width: 0;
+    }
+
     .main-container {
-      grid-area: 1 / 1;
       width: 100%;
       min-width: 0;
-      margin: 0;
-      padding: 4px 0 20px;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      position: relative;
     }
 
-    .profile-header,
-    .content-section,
-    .research-blog-section {
-      background: var(--card-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
-    }
-
-    .content-section,
-    .research-blog-section {
-      padding: 20px 28px 22px;
-      margin: 0 0 14px;
-    }
-
-    .content-section > .section-title:first-child,
-    .research-blog-section > .section-title:first-child {
-      margin-top: 0;
-    }
-
-    #main-content {
-      min-width: 0;
-    }
-
-    .research-blog-section {
-      margin-top: 0;
-    }
-
-    .research-blog-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* Profile Header */
+    /* Profile Sidebar */
     .profile-header {
       display: flex;
-      gap: 28px;
+      flex-direction: column;
       align-items: center;
-      margin-bottom: 10px;
-      padding: 28px 32px;
-      border-bottom: none;
+      text-align: center;
+      gap: 14px;
+      padding: 4px 0 12px;
     }
 
     .profile-avatar {
-      width: 104px;
-      height: 104px;
+      width: 120px;
+      height: 120px;
       object-fit: cover;
       border-radius: 50%;
-      border: 3px solid #ffffff;
-      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.9);
+      box-shadow: 0 0 0 1px var(--line);
       flex-shrink: 0;
       transition: transform 0.25s ease;
     }
@@ -261,161 +298,438 @@
       transform: scale(1.03);
     }
 
+    .profile-info {
+      width: 100%;
+      min-width: 0;
+    }
+
     .profile-name {
       margin: 0;
-      line-height: 1.15;
-      font-family: var(--font-display);
-      font-size: 2rem;
-      color: var(--primary-text);
-      letter-spacing: -0.015em;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
     }
 
     .profile-role {
-      margin: 6px 0 5px;
-      color: var(--secondary-text);
-      font-weight: 600;
-      font-size: 0.98rem;
-    }
-
-    .profile-research {
-      margin: 0 0 5px;
-      color: var(--secondary-text);
+      margin: 5px 0 3px;
       font-size: 0.92rem;
-      line-height: 1.5;
-    }
-
-    .label-strong {
       font-weight: 700;
-      color: var(--primary-text);
+      color: var(--c-ink);
     }
 
-    .hobby-block {
+    .profile-dept {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--muted-text);
+    }
+
+    .profile-focus {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .profile-focus-label {
+      display: block;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--c-gray-blue);
+    }
+
+    .profile-focus-list {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      list-style: none;
       margin: 0;
       padding: 0;
+      gap: 3px;
+      text-align: left;
     }
 
-    .hobby-text {
-      margin: 0;
-      color: var(--muted-text);
-      font-size: 0.88rem;
-      line-height: 1.5;
+    .profile-focus-list li {
+      position: relative;
+      padding-left: 13px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--secondary-text);
+    }
+
+    .profile-focus-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--c-accent);
     }
 
     .quick-links {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 10px;
+    }
+
+    .icon-links {
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .icon-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      font-family: inherit;
+      color: var(--muted-text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+
+    .icon-link:hover {
+      background: rgba(15, 23, 42, 0.04);
+      color: var(--c-ink);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .icon-scholar:hover {
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.07);
+    }
+
+    .icon-openreview:hover {
+      color: #9f1239;
+      background: rgba(159, 18, 57, 0.07);
+    }
+
+    .icon-github:hover {
+      color: #111827;
+      background: rgba(17, 24, 39, 0.07);
+    }
+
+    .icon-email:hover {
+      color: #1d3f5e;
+      background: rgba(29, 63, 94, 0.07);
+    }
+
+    .icon-wechat:hover {
+      color: #059669;
+      background: rgba(5, 150, 105, 0.08);
+    }
+
+    .icon-link:active {
+      transform: translateY(0);
+    }
+
+    .icon-link::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(3px);
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--primary-text);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.3;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .icon-link:hover::after,
+    .icon-link:focus-visible::after,
+    .icon-link.is-copied::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .quick-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border: 1px solid var(--border-light);
+      gap: 5px;
+      padding: 2px 10px;
+      border: 1px solid var(--c-silver);
+      border-radius: 4px;
       background: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1.5;
       color: var(--secondary-text);
       text-decoration: none;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-      transition: all 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     }
 
     .quick-link svg {
       flex-shrink: 0;
-      color: inherit;
+      color: var(--muted-text);
+      transition: color 0.18s ease;
     }
 
     .quick-link:hover {
-      border-color: var(--accent-border);
-      background: var(--accent-bg);
-      color: var(--accent-color);
+      background: var(--c-ink);
+      border-color: var(--c-ink);
+      color: #ffffff;
       transform: translateY(-1px);
-      box-shadow: 0 3px 8px rgba(var(--accent-rgb), 0.1);
       text-decoration: none;
     }
 
-    /* Headings & Section Titles */
-    h1, h2, h3 {
-      color: var(--primary-text);
-      font-family: var(--font-heading);
-      font-weight: 700;
+    .quick-link:hover svg {
+      color: #ffffff;
+    }
+
+    .quick-link:active {
+      transform: translateY(0);
+    }
+
+    /* Sections */
+    #main-content {
+      counter-reset: section-num;
+    }
+
+    .content-section {
+      padding: 0 0 24px;
+    }
+
+    .content-section p {
+      margin: 0 0 8px;
     }
 
     .section-title {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--primary-text);
-      margin-top: 42px;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1.5px solid var(--border-light);
-      position: relative;
+      scroll-margin-top: 72px;
+    }
+
+    .content-section > h1.section-title {
+      counter-increment: section-num;
       display: flex;
       align-items: center;
       gap: 10px;
-      scroll-margin-top: 88px;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--primary-text);
+      margin: 8px 0 14px;
+      padding: 0;
+      border-bottom: none;
     }
 
-    .section-title::before {
-      content: "";
+    .content-section > h1.section-title::before {
+      content: counter(section-num, decimal-leading-zero);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--c-accent);
+      opacity: 0.85;
+      letter-spacing: 0.02em;
+      transform: translateY(1px);
       flex-shrink: 0;
-      width: 4px;
-      height: 1.05em;
-      border-radius: 2px;
-      background: var(--accent-color);
     }
 
-    .subsection-title::before {
-      display: none;
+    .content-section > h1.section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line-strong) 0%, var(--line) 55%, rgba(226, 232, 240, 0) 100%);
+      margin-left: 4px;
+    }
+
+    #main-content > .content-section:first-child > h1.section-title {
+      margin-top: 0;
     }
 
     .subsection-title {
-      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--secondary-text);
       border-bottom: none;
-      margin-top: 24px;
-      margin-bottom: 12px;
       padding-bottom: 0;
+      margin: 22px 0 10px;
     }
 
     .subsection-title::after {
-      display: none;
-    }
-
-    a {
-      color: var(--link-color);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line) 0%, rgba(226, 232, 240, 0) 80%);
     }
 
     .lead {
       font-size: 0.96rem;
       color: var(--secondary-text);
-      margin-top: 8px;
+      margin-top: 0;
       line-height: 1.7;
     }
 
-    .collab-callout {
-      margin: 18px 0 0;
-      padding: 14px 18px;
-      border: 1px solid var(--callout-border);
-      border-left: 4px solid var(--accent-color);
-      border-radius: 12px;
-      background: var(--callout-bg);
-      color: var(--callout-text);
-      font-size: 0.93rem;
-      line-height: 1.65;
-      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04);
+    /* Research Showcase (About Me) */
+    .research-showcase {
+      margin: 10px 0 12px;
     }
 
-    /* Modern List Style */
+    .vision-sentence {
+      margin: 0 0 12px !important;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--secondary-text);
+    }
+
+    .vision-sentence strong {
+      color: var(--primary-text);
+    }
+
+    .focus-inline {
+      position: relative;
+      display: inline;
+      padding: 1px 4px;
+      margin: 0 -1px;
+      border-radius: 4px;
+      font-weight: 600;
+      color: var(--c-ink);
+      background: rgba(45, 95, 139, 0.06);
+      border-bottom: 1.5px solid rgba(45, 95, 139, 0.28);
+      cursor: default;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .focus-inline-reward {
+      color: #9d174d;
+      background: rgba(184, 50, 90, 0.06);
+      border-bottom-color: rgba(184, 50, 90, 0.28);
+    }
+
+    .focus-inline-ideation {
+      color: #5b21b6;
+      background: rgba(109, 40, 217, 0.06);
+      border-bottom-color: rgba(109, 40, 217, 0.28);
+    }
+
+    .focus-inline:hover,
+    .focus-inline.is-active {
+      background: rgba(45, 95, 139, 0.13);
+      border-bottom-color: var(--c-accent);
+    }
+
+    .focus-inline-reward:hover,
+    .focus-inline-reward.is-active {
+      background: rgba(184, 50, 90, 0.13);
+      border-bottom-color: var(--c-rose);
+    }
+
+    .focus-inline-ideation:hover,
+    .focus-inline-ideation.is-active {
+      background: rgba(109, 40, 217, 0.13);
+      border-bottom-color: #6d28d9;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding: 2px 0;
+    }
+
+    .pillar-item {
+      padding: 10px 12px;
+      margin: 0 -4px;
+      border-radius: 8px;
+      background: transparent;
+      transition: background 0.22s ease, opacity 0.22s ease;
+    }
+
+    .pillar-item:hover,
+    .pillar-item.is-active {
+      background: #f5f9fe;
+    }
+
+    .pillar-reward:hover,
+    .pillar-reward.is-active {
+      background: #fdf6f8;
+    }
+
+    .pillar-ideation:hover,
+    .pillar-ideation.is-active {
+      background: #f8f6fe;
+    }
+
+    .research-showcase.has-active .pillar-item:not(.is-active) {
+      opacity: 0.56;
+    }
+
+    .pillar-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 5px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--primary-text);
+    }
+
+    .pillar-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--c-accent);
+      flex-shrink: 0;
+    }
+
+    .pillar-reward .pillar-dot {
+      background: var(--c-rose);
+    }
+
+    .pillar-ideation .pillar-dot {
+      background: #6d28d9;
+    }
+
+    .pillar-desc {
+      margin: 0 !important;
+      font-size: 0.84rem;
+      line-height: 1.56;
+      color: var(--muted-text);
+    }
+
+    .collab-note {
+      margin: 10px 0 0 !important;
+      padding-left: 12px;
+      border-left: 2px solid rgba(45, 95, 139, 0.28);
+      font-size: 0.89rem;
+      line-height: 1.62;
+      color: var(--muted-text);
+    }
+
+    .collab-note strong {
+      color: var(--secondary-text);
+    }
+
+    /* Lists */
     .modern-list {
       list-style: none;
       padding-left: 0;
@@ -425,7 +739,7 @@
     .modern-list li {
       position: relative;
       padding-left: 18px;
-      margin-bottom: 9px;
+      margin-bottom: 4px;
       line-height: 1.65;
       color: var(--secondary-text);
     }
@@ -434,24 +748,12 @@
       content: "";
       position: absolute;
       left: 3px;
-      top: 10px;
-      width: 5px;
-      height: 5px;
+      top: 11px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      background: var(--accent-color);
-      opacity: 0.85;
-    }
-
-    .modern-list-date {
-      display: inline-block;
-      font-weight: 700;
-      color: var(--accent-color);
-      font-size: 0.84rem;
-      margin-right: 8px;
-      padding: 1.5px 8px;
-      border-radius: 6px;
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
+      background: var(--c-accent);
+      opacity: 0.8;
     }
 
     .modern-list-content {
@@ -462,137 +764,429 @@
       color: var(--primary-text);
     }
 
+    #news + .modern-list strong {
+      color: var(--c-rose);
+    }
+
+    .dated-list li {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding-left: 0;
+    }
+
+    .dated-list li::before,
+    .teaching-list li::before {
+      display: none;
+    }
+
+    .modern-list-date,
+    .exp-date {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--c-gray-blue);
+      white-space: nowrap;
+    }
+
     .teaching-list li {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 12px;
+      padding-left: 0;
     }
 
     .teaching-list .modern-list-content {
       color: var(--primary-text);
-      font-weight: 600;
+      font-weight: 400;
     }
 
     .teaching-list .modern-list-date {
-      margin-right: 0;
       flex-shrink: 0;
     }
 
-    /* Experience Cards */
-    .exp-card {
-      background: var(--inset-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 14px;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Publications */
+    .publications-toolbar {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    }
-
-    .exp-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-color);
-      box-shadow: 0 8px 22px -4px rgba(28, 25, 23, 0.08);
-    }
-
-    .exp-header {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-    }
-
-    .exp-title {
-      font-family: var(--font-heading);
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--primary-text);
-    }
-
-    .exp-date {
-      font-size: 0.82rem;
-      color: var(--accent-color);
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      padding: 3px 11px;
-      border-radius: 999px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .exp-org {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--secondary-text);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      gap: 12px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
-    .company-logo {
-      width: 20px;
-      height: 20px;
-      object-fit: contain;
+    .muted-note {
+      font-size: 0.83rem;
+      color: var(--muted-text);
+      margin: 0;
+    }
+
+    .paper-toggle {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .paper-toggle-btn {
+      border: none;
+      background: none;
+      color: var(--muted-text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 400;
+      padding: 0 2px;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .paper-toggle-btn + .paper-toggle-btn::before {
+      content: "/";
+      margin: 0 8px 0 4px;
+      color: var(--line-strong);
+    }
+
+    .paper-toggle-btn:hover:not(.is-active) {
+      color: var(--primary-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .paper-toggle-btn.is-active {
+      color: var(--c-ink);
+      font-weight: 700;
+    }
+
+    #published-papers.is-selected-only .paper-card:not([data-selected="true"]) {
+      display: none;
+    }
+
+    .paper-card {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 10px 12px;
+      margin: 0 -12px;
+      box-shadow: inset 0 0 0 transparent;
+      transition: box-shadow 0.2s ease;
+    }
+
+    #published-papers .paper-card:first-child,
+    #published-papers.is-selected-only .paper-card[data-selected="true"]:first-of-type {
+      padding-top: 2px;
+    }
+
+    .paper-card:hover,
+    .working-list .mini-card:hover {
+      box-shadow: inset 2px 0 0 var(--c-accent);
+    }
+
+    .paper-image-container {
+      flex: 0 0 180px;
       border-radius: 4px;
-      background: #fff;
-      border: 1px solid var(--border-light);
-      padding: 2px;
+      overflow: hidden;
+      background: var(--c-paper);
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .paper-image-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .paper-card:hover .paper-image-container img {
+      transform: scale(1.04);
+    }
+
+    .paper-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .paper-title {
+      font-family: var(--font-heading);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--primary-text);
+      line-height: 1.4;
+    }
+
+    .paper-title-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .paper-title-link:hover {
+      color: var(--c-accent);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-border);
+      text-underline-offset: 2px;
+    }
+
+    .paper-authors {
+      font-size: 0.85rem;
+      color: var(--secondary-text);
+      line-height: 1.55;
+    }
+
+    .paper-authors strong {
+      color: var(--primary-text);
+      font-weight: 700;
+    }
+
+    .paper-authors sup,
+    .mini-card-authors sup {
+      line-height: 0;
+    }
+
+    .paper-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-top: 3px;
+    }
+
+    .paper-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .conf-badge {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--c-rose);
+      cursor: default;
+    }
+
+    .ccf-badge,
+    .jcr-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--c-ink);
+      cursor: default;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-row .paper-title,
+    .title-row .mini-card-title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .title-topics {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .topic-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 5px;
+      background: #f8fafc;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--c-slate);
+      white-space: nowrap;
+      cursor: default;
+    }
+
+    .topic-agentic {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    .topic-reward {
+      background: #fdf2f8;
+      border-color: #f5c6db;
+      color: #9d174d;
+    }
+
+    .topic-judge {
+      background: #f5f3ff;
+      border-color: #ddd6fe;
+      color: #5b21b6;
+    }
+
+    .topic-data {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .topic-posttrain {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .topic-benchmark {
+      background: #ecfeff;
+      border-color: #a5f3fc;
+      color: #155e75;
+    }
+
+    .topic-ideation {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #3730a3;
+    }
+
+    .paper-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .paper-links .quick-link {
+      padding: 1px 9px;
+      font-size: 0.82rem;
+    }
+
+    /* Working Papers */
+    .working-list {
+      display: flex;
+      flex-direction: column;
+      padding-top: 2px;
+    }
+
+    .working-list .mini-card {
+      padding: 9px 12px;
+      margin: 0 -12px;
+      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 0 0 transparent;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .working-list .mini-card:last-child {
+      border-bottom: none;
+    }
+
+    .mini-card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary-text);
+      line-height: 1.4;
+      margin-bottom: 2px;
+    }
+
+    .mini-card-authors {
+      font-size: 0.85rem;
+      color: var(--secondary-text);
+      line-height: 1.5;
+    }
+
+    .mini-card-authors strong {
+      color: var(--primary-text);
+    }
+
+    .mini-card-status {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-card-status:empty {
+      display: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--c-gray-blue);
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--c-gray-blue);
       flex-shrink: 0;
     }
 
-    .exp-desc {
-      font-size: 0.87rem;
-      color: var(--muted-text);
-      line-height: 1.55;
-      margin-top: 2px;
+    .status-review {
+      color: var(--c-ink);
     }
 
+    .status-review::before {
+      background: var(--c-accent);
+    }
+
+    .status-prep {
+      color: var(--c-gray-blue);
+    }
+
+    .status-prep::before {
+      background: var(--c-silver);
+    }
+
+    /* Internships & Education */
     .intern-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 8px;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 2px;
     }
 
     .intern-card {
-      background: var(--inset-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 14px 16px;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 108px;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    }
-
-    .intern-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px -2px rgba(28, 25, 23, 0.08);
-      border-color: var(--border-color);
+      gap: 16px;
     }
 
     .intern-card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
+      flex: 1;
       min-width: 0;
     }
 
     .intern-logo {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
-      border-radius: 10px;
-      background: #fff;
-      border: 1px solid var(--border-light);
-      padding: 4px;
+      background: #ffffff;
       flex-shrink: 0;
     }
 
@@ -617,437 +1211,134 @@
 
     .intern-card-meta {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      flex-shrink: 0;
+      text-align: right;
     }
 
     .intern-role {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--secondary-text);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--c-slate);
       line-height: 1.3;
-      min-width: 0;
     }
 
-    /* Mini Cards (Working Papers) */
-    .mini-card {
-      background: var(--inset-bg);
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--accent-color);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 12px;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    }
-
-    .mini-card:hover {
-      transform: translateX(4px);
-      box-shadow: 0 6px 18px -3px rgba(28, 25, 23, 0.08);
-      border-left-color: var(--accent-hover);
-      border-color: var(--border-color);
-    }
-
-    .mini-card-title {
-      font-family: var(--font-heading);
-      font-size: 0.96rem;
-      font-weight: 600;
-      color: var(--primary-text);
-      margin-bottom: 4px;
-      line-height: 1.4;
-    }
-
-    .mini-card-authors {
-      font-size: 0.84rem;
-      color: var(--secondary-text);
-      line-height: 1.5;
-    }
-
-    .mini-card-authors strong {
-      color: var(--primary-text);
-    }
-
-    /* Paper Cards */
-    .research-blog-card {
-      display: block;
-      overflow: hidden;
-      background: var(--inset-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    .research-blog-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-color);
-      box-shadow: 0 6px 18px -2px rgba(28, 25, 23, 0.08);
-    }
-
-    .research-blog-content {
-      padding: 12px 16px;
-    }
-
-    .research-blog-meta,
-    .research-blog-tags {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .research-blog-meta {
+    /* Academic Services */
+    .service-line {
       margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
       color: var(--muted-text);
-      font-size: 0.76rem;
-      font-weight: 600;
     }
 
-    .research-blog-status {
-      color: #15803d;
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    .research-blog-title {
-      margin: 0 0 6px;
-      font-family: var(--font-heading);
-      font-size: 0.98rem;
-      line-height: 1.35;
-      color: var(--primary-text);
-    }
-
-    .research-blog-title a {
-      color: inherit;
-    }
-
-    .research-blog-title a:hover {
-      color: var(--accent-color);
+    .site-footer a {
+      color: var(--muted-text);
       text-decoration: none;
     }
 
-    .research-blog-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .site-footer a:hover {
+      color: var(--c-ink);
+      text-decoration: underline;
     }
 
-    .research-blog-tag {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: #e8eef5;
-      color: #475569;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .research-blog-read {
-      margin-left: auto;
-      color: var(--accent-color);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .paper-card {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      background: var(--inset-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-      gap: 18px;
-    }
-
-    .paper-card:hover {
-      box-shadow: 0 8px 24px -4px rgba(28, 25, 23, 0.08);
-      transform: translateY(-2px);
-      border-color: var(--border-color);
-    }
-
-    /* Academic Services Bento Grid */
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-      margin-bottom: 24px;
-    }
-
-    .service-tile {
-      background: var(--inset-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 13px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-      min-height: 80px;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    }
-
-    .service-tile:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px -2px rgba(28, 25, 23, 0.08);
-      border-color: var(--border-color);
-    }
-
-    .tile-header {
+    /* Figure Lightbox */
+    .figure-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(17, 20, 24, 0.72);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 0.18s ease;
     }
 
-    .tile-conf-name {
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary-text);
-      letter-spacing: -0.01em;
-    }
-
-    .tile-years {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .tile-year-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-color);
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      padding: 2px 8.5px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: none;
-    }
-
-    .tile-year-pill small {
-      font-weight: 500;
-      opacity: 0.85;
-      margin-left: 3px;
-    }
-
-    .tile-full-name {
-      font-size: 0.81rem;
-      color: var(--muted-text);
-      line-height: 1.35;
-    }
-
-    @media (max-width: 640px) {
-      .service-grid,
-      .intern-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .paper-image-container {
-      flex: 0 0 215px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border-light);
-      background: var(--card-bg);
-    }
-
-    .paper-image-container img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .paper-card:hover .paper-image-container img {
-      transform: scale(1.02);
-    }
-
-    .paper-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .paper-title {
-      font-family: var(--font-heading);
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--primary-text);
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-    }
-
-    .paper-authors {
-      font-size: 0.85rem;
-      color: var(--secondary-text);
-      line-height: 1.55;
-    }
-
-    .paper-authors strong {
-      color: var(--primary-text);
-      font-weight: 600;
-    }
-
-    .paper-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    .paper-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: nowrap;
-    }
-
-    .conf-badge,
-    .ccf-badge,
-    .jcr-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 2.5px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
-      cursor: default;
-      transition:
-        transform 0.18s ease,
-        background 0.18s ease,
-        border-color 0.18s ease,
-        box-shadow 0.18s ease,
-        color 0.18s ease;
-    }
-
-    .conf-badge {
-      background: var(--accent-bg);
-      color: var(--accent-color);
-      border: 1px solid var(--accent-border);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .conf-badge:hover {
-      transform: translateY(-1px);
-      background: var(--accent-bg);
-      border-color: var(--accent-color);
-      box-shadow: 0 3px 8px rgba(var(--accent-rgb), 0.12);
-    }
-
-    .ccf-badge {
-      background: #fff7ed;
-      color: #b45309;
-      border: 1px solid #fcd34d;
-      padding: 2.5px 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .ccf-badge:hover {
-      transform: translateY(-1px);
-      background: #ffedd5;
-      border-color: #fbbf24;
-      color: #9a3412;
-      box-shadow: 0 3px 8px rgba(180, 83, 9, 0.12);
-    }
-
-    .jcr-badge {
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #6ee7b7;
-      padding: 2.5px 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .jcr-badge:hover {
-      transform: translateY(-1px);
-      background: #d1fae5;
-      border-color: #34d399;
-      color: #065f46;
-      box-shadow: 0 3px 8px rgba(4, 120, 87, 0.12);
-    }
-
-    .conf-badge:active,
-    .ccf-badge:active,
-    .jcr-badge:active {
-      transform: translateY(0);
-      box-shadow: none;
-    }
-
-    .paper-links .quick-link:hover {
-      transform: translateY(-1px);
-    }
-
-    .paper-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Publications Toolbar */
-    .publications-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .muted-note {
-      font-size: 0.83rem;
-      color: var(--muted-text);
-      margin: 0;
-    }
-
-    .paper-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px;
-      border: 1px solid var(--border-light);
-      border-radius: 999px;
-      background: var(--card-inner-bg);
-    }
-
-    .paper-toggle-btn {
-      border: none;
-      background: transparent;
-      color: var(--secondary-text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 4px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .paper-toggle-btn:hover {
-      color: var(--accent-color);
-      background: var(--accent-bg);
-    }
-
-    .paper-toggle-btn.is-active {
-      color: var(--accent-color);
-      background: var(--accent-bg);
-      box-shadow: inset 0 0 0 1px var(--accent-border);
-    }
-
-    #published-papers.is-selected-only .paper-card:not([data-selected="true"]) {
+    .figure-lightbox[hidden] {
       display: none;
+    }
+
+    .figure-lightbox.is-open {
+      opacity: 1;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: min(92vw, 960px);
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 14px 16px 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--secondary-text);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--c-ink);
+      border-color: var(--c-ink);
+      color: #ffffff;
+    }
+
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      padding-right: 34px;
+      font-size: 0.86rem;
+      color: var(--muted-text);
+      line-height: 1.4;
+      text-align: center;
     }
 
     /* Reveal Animation */
@@ -1066,1027 +1357,71 @@
       transform: translateY(0);
     }
 
-    /* ===== Crisp theme: Inter + JetBrains Mono, single sheet, small radii ===== */
-    .main-container {
-      padding: 0;
-      background: var(--card-bg);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -22px rgba(15, 23, 42, 0.22);
-      overflow: hidden;
-    }
-
-    .profile-header,
-    .content-section,
-    .research-blog-section {
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      margin: 0;
-    }
-
-    .content-section,
-    .research-blog-section {
-      padding: 0 var(--sec-px) 22px;
-    }
-
-    /* Full-width tinted header band for each top-level section */
-    .content-section > h1.section-title,
-    .research-blog-section > .section-title:first-child {
-      margin: 0 calc(-1 * var(--sec-px)) 14px;
-      padding: 8px var(--sec-px);
-      background: linear-gradient(90deg, rgba(var(--band-tint), 0.95) 0%, rgba(var(--band-tint), 0.45) 40%, rgba(255, 255, 255, 0) 80%);
-      border-top: 1px solid var(--border-light);
-      border-bottom: none;
-      font-size: 1.22rem;
-    }
-
-    .profile-header {
-      padding: 24px 30px 20px;
-      gap: 24px;
-    }
-
-    .site-nav {
-      border-radius: 8px;
-    }
-
-    .nav-links a,
-    .nav-links a.active {
-      border-radius: 4px;
-    }
-
-    .nav-links a.active {
-      box-shadow: none;
-    }
-
-    /* Profile */
-    .profile-name {
-      font-size: 1.95rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-    }
-
-    .profile-tagline {
-      margin: 5px 0 6px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--secondary-text);
-      letter-spacing: -0.01em;
-    }
-
-    .profile-tagline .prompt {
-      color: var(--accent-color);
-      font-weight: 700;
-      margin-right: 6px;
-    }
-
-    .profile-tagline .cursor {
-      display: inline-block;
-      width: 0.55em;
-      height: 1.05em;
-      margin-left: 3px;
-      vertical-align: -0.18em;
-      background: var(--accent-color);
-      animation: cursor-blink 1.1s steps(1) infinite;
-    }
-
-    @keyframes cursor-blink {
-      50% { opacity: 0; }
-    }
-
-    .quick-link {
-      border-radius: 4px;
-      border-color: var(--line-strong);
-      color: var(--primary-text);
-      font-weight: 500;
-      box-shadow: none;
-    }
-
-    .quick-link:hover {
-      box-shadow: none;
-      transform: none;
-      border-color: var(--accent-color);
-    }
-
-    /* Section titles */
-    .section-title {
-      font-size: 1.32rem;
-      font-weight: 700;
-      letter-spacing: 0;
-      margin-bottom: 10px;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .section-title::before {
-      width: 3px;
-      height: 0.95em;
-      border-radius: 0;
-    }
-
-    .subsection-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: 0;
-      margin-top: 16px;
-      margin-bottom: 8px;
-    }
-
-    .collab-callout {
-      border-radius: 4px;
-      border-left-width: 3px;
-      background: var(--callout-bg);
-      box-shadow: none;
-    }
-
-    /* Dated lists: date column + content column */
-    .dated-list li {
-      display: grid;
-      grid-template-columns: 72px minmax(0, 1fr);
-      gap: 12px;
-      padding-left: 0;
-      margin-bottom: 4px;
-    }
-
-    .dated-list li::before {
-      display: none;
-    }
-
-    .modern-list-date {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--muted-text);
-      background: none;
-      border: none;
-      padding: 0;
-      margin-right: 0;
-      border-radius: 0;
-      line-height: 1.95;
-      white-space: nowrap;
-    }
-
-    .teaching-list li {
-      padding-left: 0;
-      padding-bottom: 4px;
-      margin-bottom: 4px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .teaching-list li:last-child {
-      border-bottom: none;
-    }
-
-    .teaching-list li::before {
-      display: none;
-    }
-
-    .teaching-list .modern-list-content {
-      font-weight: 500;
-    }
-
-    /* Publications: flat rows divided by hairlines */
-    .paper-card {
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--line);
-      border-radius: 0;
-      box-shadow: none;
-      padding: 12px 0;
-      margin: 0;
-      gap: 18px;
-    }
-
-    .paper-card:hover {
-      box-shadow: none;
-      transform: none;
-    }
-
-    #published-papers .paper-card:first-child,
-    #published-papers.is-selected-only .paper-card[data-selected="true"]:first-of-type {
-      padding-top: 2px;
-    }
-
-    .paper-image-container {
-      border-radius: 4px;
-      border-color: var(--line);
-    }
-
-    .paper-title {
-      font-size: 1.04rem;
-      font-weight: 700;
-      letter-spacing: 0;
-    }
-
-    .paper-title:hover {
-      color: var(--accent-color);
-    }
-
-    .paper-authors strong {
-      font-weight: 700;
-    }
-
-    .conf-badge,
-    .ccf-badge,
-    .jcr-badge {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      border-radius: 3px;
-      padding: 2px 7px;
-    }
-
-    .conf-badge {
-      background: var(--accent-bg);
-      color: var(--accent-color);
-      border: 1px solid var(--accent-border);
-    }
-
-    .ccf-badge {
-      background: #fff7ed;
-      color: #b45309;
-      border: 1px solid #fcd34d;
-    }
-
-    .jcr-badge {
-      background: #f5f3ff;
-      color: #6d28d9;
-      border: 1px solid #ddd6fe;
-    }
-
-    .paper-toggle,
-    .paper-toggle-btn {
-      border-radius: 4px;
-    }
-
-    .paper-toggle-btn.is-active {
-      color: var(--accent-color);
-      background: var(--accent-bg);
-      box-shadow: inset 0 0 0 1px var(--accent-border);
-    }
-
-    /* Working papers: light hanging-bullet list */
-    .working-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 2px;
-    }
-
-    .working-list .mini-card {
-      position: relative;
-      background: none;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      padding: 0 0 0 18px;
-      margin: 0;
-    }
-
-    .working-list .mini-card::before {
-      content: "";
-      position: absolute;
-      left: 3px;
-      top: 0.62em;
-      width: 6px;
-      height: 6px;
-      background: var(--accent-color);
-      transform: rotate(45deg);
-    }
-
-    .working-list .mini-card:hover {
-      transform: none;
-      box-shadow: none;
-    }
-
-    .working-list .mini-card:hover .mini-card-title {
-      color: var(--accent-color);
-    }
-
-    .mini-card-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      letter-spacing: 0;
-      line-height: 1.4;
-      margin-bottom: 1px;
-      transition: color 0.18s ease;
-    }
-
-    .mini-card-authors {
-      font-size: 0.85rem;
-      color: var(--muted-text);
-    }
-
-    .role-tag {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 0 5px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      line-height: 1.5;
-      vertical-align: 1px;
-      color: var(--accent-color);
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      border-radius: 3px;
-    }
-
-    .mini-card-authors sup,
-    .paper-authors sup {
-      line-height: 0;
-    }
-
-    .mini-card-status:empty {
-      display: none;
-    }
-
-    /* Framed tiles: internships, education, services */
-    .intern-card,
-    .service-tile {
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      box-shadow: none;
-    }
-
-    .intern-card:hover,
-    .service-tile:hover {
-      transform: none;
-      box-shadow: none;
-      border-color: var(--line-strong);
-    }
-
-    .intern-logo {
-      border-radius: 4px;
-    }
-
-    .intern-company,
-    .tile-conf-name {
-      font-weight: 700;
-      letter-spacing: 0;
-    }
-
-    .modern-list-date {
-      justify-self: start;
-      align-self: start;
-      margin-top: 3px;
-      padding: 0 6px;
-      line-height: 1.6;
-      font-weight: 600;
-      color: var(--accent-color);
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      border-radius: 4px;
-    }
-
-    .collab-callout {
-      background: var(--callout-bg);
-      border-color: var(--callout-border);
-      border-left-color: var(--accent-color);
-    }
-
-    .paper-image-container {
-      flex: 0 0 180px;
-    }
-
-    .paper-content {
-      gap: 4px;
-    }
-
-    .paper-footer {
-      margin-top: 1px;
-    }
-
-    .lead {
-      margin-top: 0;
-    }
-
-    .content-section p {
-      margin: 0 0 8px;
-    }
-
-    .modern-list li {
-      margin-bottom: 4px;
-    }
-
-    .collab-callout {
-      margin-top: 10px;
-      padding: 9px 14px;
-    }
-
-    .publications-toolbar {
-      margin-bottom: 6px;
-    }
-
-    .intern-grid {
-      gap: 10px;
-      margin-bottom: 2px;
-    }
-
-    .intern-card {
-      padding: 11px 14px;
-      gap: 8px;
-      min-height: 0;
-    }
-
-    .service-grid {
-      gap: 10px;
-      margin-top: 0;
-      margin-bottom: 2px;
-    }
-
-    .service-tile {
-      padding: 9px 14px;
-      gap: 2px;
-      min-height: 0;
-    }
-
-    .exp-date,
-    .tile-year-pill {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--accent-color);
-      background: var(--accent-bg);
-      border: 1px solid var(--accent-border);
-      border-radius: 3px;
-      padding: 1px 6px;
-    }
-
-    /* ===== Monochrome academic style (Barron-like): no decorative color ===== */
-    body {
-      background: #ffffff;
-    }
-
-    a {
-      color: var(--link-color);
-      text-decoration: underline;
-      text-decoration-color: #b8b8b8;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 2px;
-      transition: text-decoration-color 0.15s ease, color 0.15s ease;
-    }
-
-    a:hover {
-      color: #000000;
-      text-decoration-color: #000000;
-    }
-
-    /* Navigation: plain text, active item underlined */
-    .site-nav {
-      background: rgba(255, 255, 255, 0.94);
-      border: none;
-      border-bottom: 1px solid var(--line);
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    .nav-layout {
-      top: 0;
-      margin-top: 0;
-    }
-
-    .nav-brand,
-    .nav-brand:hover,
-    .nav-brand svg {
-      color: var(--primary-text);
-      text-decoration: none;
-    }
-
-    .nav-links a {
-      color: var(--muted-text);
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      background: none;
-      color: var(--primary-text);
-    }
-
-    .nav-links a.active {
-      background: none;
-      color: var(--primary-text);
-      text-decoration: underline;
-      text-underline-offset: 5px;
-      text-decoration-color: var(--primary-text);
-    }
-
-    /* Page: no sheet, no cards */
-    .main-container {
-      background: none;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      overflow: visible;
-    }
-
-    .profile-header {
-      padding: 28px 0 18px;
-    }
-
-    .content-section,
-    .research-blog-section {
-      padding: 0 0 18px;
-    }
-
-    /* Section titles: bold text over a hairline */
-    .content-section > h1.section-title,
-    .research-blog-section > .section-title:first-child {
-      margin: 10px 0 12px;
-      padding: 0 0 5px;
-      background: none;
-      border-top: none;
-      border-bottom: 1px solid var(--line-strong);
-      font-size: 1.3rem;
-    }
-
-    .section-title::before {
-      display: none;
-    }
-
-    .subsection-title {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    /* Profile */
-    .profile-avatar {
-      border: none;
-      box-shadow: none;
-    }
-
-    .profile-tagline,
-    .profile-tagline .prompt {
-      color: var(--muted-text);
-    }
-
-    .profile-tagline .cursor {
-      background: var(--muted-text);
-    }
-
-    /* Outlined monochrome buttons (profile links + paper links) */
-    .quick-links {
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .quick-link,
-    .paper-links .quick-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 10px;
-      border: 1px solid var(--line-strong);
-      border-radius: 4px;
-      background: #ffffff;
-      box-shadow: none;
-      font-size: 0.85rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: var(--secondary-text);
-      text-decoration: none;
-      text-transform: none;
-    }
-
-    .quick-link svg {
-      display: inline-block;
-      color: var(--muted-text);
-    }
-
-    .quick-link:hover,
-    .paper-links .quick-link:hover {
-      border-color: var(--primary-text);
-      color: var(--primary-text);
-      background: #ffffff;
-      box-shadow: none;
-      transform: none;
-      text-decoration: none;
-    }
-
-    .quick-link:hover svg {
-      color: var(--primary-text);
-    }
-
-    /* Lists */
-    .modern-list li::before {
-      background: var(--muted-text);
-      opacity: 0.7;
-      width: 4px;
-      height: 4px;
-      top: 11px;
-    }
-
-    .modern-list-date,
-    .exp-date,
-    .tile-year-pill {
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      font-weight: 400;
-      color: var(--muted-text);
-      background: none;
-      border: none;
-      border-radius: 0;
-      padding: 0;
-      margin: 0;
-      line-height: inherit;
-    }
-
-    .dated-list li {
-      grid-template-columns: 64px minmax(0, 1fr);
-      align-items: baseline;
-    }
-
-    .dated-list .modern-list-date {
-      align-self: baseline;
-    }
-
-    .teaching-list li {
-      align-items: baseline;
-    }
-
-    .collab-callout {
-      background: none;
-      border: none;
-      border-left: 2px solid var(--line-strong);
-      border-radius: 0;
-      padding: 2px 0 2px 14px;
-      font-style: italic;
-    }
-
-    .collab-callout strong {
-      font-style: normal;
-    }
-
-    /* Publications */
-    .paper-card {
-      border-bottom: none;
-      padding: 10px 0;
-      align-items: flex-start;
-    }
-
-    .paper-image-container {
-      border: none;
-      border-radius: 0;
-    }
-
-    .paper-card:hover .paper-image-container img {
-      transform: none;
-    }
-
-    .paper-title:hover {
-      color: inherit;
-    }
-
-    .paper-footer {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-      margin-top: 3px;
-    }
-
-    .paper-meta {
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .conf-badge,
-    .ccf-badge,
-    .jcr-badge,
-    .conf-badge:hover,
-    .ccf-badge:hover,
-    .jcr-badge:hover {
-      font-family: var(--font-body);
-      box-shadow: none;
-      transform: none;
-      letter-spacing: 0;
-    }
-
-    /* Venue: bold plain text */
-    .conf-badge,
-    .conf-badge:hover {
-      padding: 0;
-      background: none;
-      border: none;
-      border-radius: 0;
-      font-size: 0.95rem;
-      font-style: normal;
-      font-weight: 700;
-      color: var(--primary-text);
-    }
-
-    /* Tier (CCF-A / JCR Q1): light gray tag */
-    .ccf-badge,
-    .jcr-badge,
-    .ccf-badge:hover,
-    .jcr-badge:hover {
-      padding: 0 6px;
-      background: #efefef;
-      border: 1px solid #efefef;
-      border-radius: 3px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      line-height: 1.55;
-      color: #333333;
-    }
-
-    .paper-links {
-      gap: 6px;
-    }
-
-    .paper-links .quick-link {
-      padding: 1px 9px;
-      font-size: 0.82rem;
-    }
-
-    .paper-toggle {
-      border: none;
-      padding: 0;
-      gap: 0;
-      background: none;
-    }
-
-    .paper-toggle-btn,
-    .paper-toggle-btn:hover {
-      padding: 0 2px;
-      background: none;
-      border-radius: 0;
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: var(--muted-text);
-      box-shadow: none;
-    }
-
-    .paper-toggle-btn + .paper-toggle-btn::before {
-      content: "/";
-      margin: 0 8px 0 4px;
-      color: var(--line-strong);
-    }
-
-    .paper-toggle-btn.is-active {
-      background: none;
-      box-shadow: none;
-      color: var(--primary-text);
-      font-weight: 700;
-    }
-
-    .nav-layout .site-nav {
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    /* Working papers: plain list */
-    .working-list {
-      gap: 8px;
-    }
-
-    .working-list .mini-card {
-      padding-left: 0;
-    }
-
-    .working-list .mini-card::before {
-      display: none;
-    }
-
-    .working-list .mini-card:hover .mini-card-title {
-      color: inherit;
-    }
-
-    /* Internships & education: one row per entry */
-    .intern-grid {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .intern-card,
-    .intern-card:hover {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 0;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
-      background: none;
-      transform: none;
-    }
-
-    .intern-card-top {
-      align-items: center;
-      flex: 1;
-    }
-
-    .intern-logo {
-      width: 36px;
-      height: 36px;
-      border: none;
-      padding: 0;
-      border-radius: 0;
-    }
-
-    .intern-card-meta {
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 0;
-      flex-shrink: 0;
-      text-align: right;
-    }
-
-    .intern-role {
-      font-weight: 400;
-      font-style: italic;
-      font-size: 0.9rem;
-    }
-
-    /* Services: single line */
-    .service-line {
-      margin: 0;
-    }
-
-    /* Teaching */
-    .teaching-list li {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .teaching-list .modern-list-content {
-      font-weight: 400;
-    }
-
-    @media (max-width: 640px) {
-      .intern-card,
-      .intern-card:hover {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-      }
-
-      .intern-card-meta {
-        flex-direction: row;
-        align-items: baseline;
-        gap: 10px;
-        padding-left: 48px;
-      }
-    }
-
-    /* ===== Monochrome interactions ===== */
-    /* Buttons invert on hover */
-    .quick-link,
-    .paper-links .quick-link {
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .quick-link:hover,
-    .paper-links .quick-link:hover {
-      background: var(--primary-text);
-      border-color: var(--primary-text);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .quick-link:hover svg {
-      color: #ffffff;
-    }
-
-    .quick-link:active,
-    .paper-links .quick-link:active {
-      transform: translateY(0);
-    }
-
-    /* Rows highlight on hover: papers, working papers, internships, education */
-    .paper-card,
-    .working-list .mini-card {
-      margin-left: -12px;
-      margin-right: -12px;
-      padding-left: 12px;
-      padding-right: 12px;
-      border-radius: 0;
-      box-shadow: inset 0 0 0 transparent;
-      transition: box-shadow 0.2s ease;
-    }
-
-    .working-list .mini-card {
-      padding-top: 6px;
-      padding-bottom: 6px;
-    }
-
-    .working-list {
-      gap: 2px;
-    }
-
-    .paper-card:hover,
-    .working-list .mini-card:hover {
-      background: none;
-      box-shadow: inset 2px 0 0 var(--primary-text);
-    }
-
-    /* Paper figure zooms gently */
-    .paper-image-container {
-      overflow: hidden;
-      border-radius: 4px;
-    }
-
-    .paper-image-container img {
-      transition: transform 0.35s ease;
-    }
-
-    .paper-card:hover .paper-image-container img {
-      transform: scale(1.04);
-    }
-
-    /* Nav: underline slides in */
-    .nav-links a {
-      position: relative;
-      transition: color 0.18s ease;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 8px;
-      right: 8px;
-      bottom: 1px;
-      height: 1px;
-      background: var(--primary-text);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.22s ease;
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      transform: scaleX(1);
-    }
-
-    .nav-links a.active {
-      text-decoration: none;
-    }
-
-    /* Selected / All toggle */
-    .paper-toggle-btn {
-      transition: color 0.15s ease;
-    }
-
-    .paper-toggle-btn:hover:not(.is-active) {
-      color: var(--primary-text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .quick-link:hover,
-      .paper-links .quick-link:hover,
-      .paper-card:hover .paper-image-container img {
-        transform: none;
-      }
-
-      .nav-links a::after {
-        transition: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .profile-tagline .cursor {
-        animation: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-        will-change: auto;
-      }
-    }
-
-    @media (prefers-reduced-transparency: reduce) {
-      .profile-header,
-      .content-section,
-      .research-blog-section {
-        background: var(--card-bg);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-    }
-
     /* Responsive */
+    @media (max-width: 900px) {
+      .page-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        width: min(calc(100% - 24px), 780px);
+        margin: 14px auto 32px;
+      }
+
+      .profile-sidebar {
+        position: static;
+        margin-top: 0;
+      }
+
+      .profile-header {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 22px;
+        padding: 10px 0 18px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+      }
+
+      .profile-name {
+        font-size: 1.75rem;
+      }
+
+      .profile-focus {
+        margin-top: 10px;
+        padding-top: 10px;
+        text-align: left;
+      }
+
+      .profile-focus-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+      }
+
+      .icon-links {
+        justify-content: flex-start;
+        margin-top: 12px;
+        padding-top: 0;
+        border-top: none;
+      }
+    }
+
     @media (max-width: 768px) {
       .nav-layout {
-        top: 10px;
         width: calc(100% - 20px);
-        margin-top: 10px;
       }
 
       .site-nav {
         padding: 4px 6px;
-        border-radius: 16px;
+      }
+
+      .nav-inner {
+        padding: 0 6px;
       }
 
       .nav-brand span {
@@ -2098,68 +1433,33 @@
         overflow-x: auto;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
+        padding-right: 14px;
       }
 
       .nav-links::-webkit-scrollbar {
         display: none;
       }
 
-      .main-container {
-        padding: 0;
-      }
-
-      :root {
-        --sec-px: 16px;
-      }
-
-      .profile-header {
-        padding: 16px 16px 18px;
-      }
-
-      .content-section,
-      .research-blog-section {
-        padding: 0 var(--sec-px) 18px;
-      }
-
-      .profile-name {
-        font-size: 1.7rem;
-      }
-
       .page-layout {
         width: calc(100% - 24px);
-        margin: 14px auto 32px;
       }
 
-      .profile-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .paper-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 12px 0;
-        gap: 10px;
-      }
-
-      .dated-list li {
+      .pillar-grid {
         grid-template-columns: 1fr;
-        gap: 0;
+        gap: 6px;
       }
 
-      .paper-image-container {
-        flex: 100%;
-        width: 100%;
-        max-width: 100%;
+      .pillar-item {
+        margin: 0 -8px;
+        padding: 8px;
       }
 
-      .nav-inner {
-        padding: 0 14px;
+      .content-section {
+        padding: 0 0 18px;
       }
-    }
 
-    @media (max-width: 768px) {
       .paper-card,
       .working-list .mini-card {
         margin-left: -8px;
@@ -2167,188 +1467,624 @@
         padding-left: 8px;
         padding-right: 8px;
       }
+
+      .paper-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 8px;
+        gap: 10px;
+      }
+
+      .paper-image-container {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .dated-list li {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
     }
 
-    /* ===== Palette: ink blue on blue-white ===== */
-    body {
-      background: var(--c-paper);
+    @media (max-width: 640px) {
+      .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 8px 0 16px;
+      }
+
+      .profile-name {
+        font-size: 1.65rem;
+      }
+
+      .profile-focus-list {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .title-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .title-topics {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding-top: 0;
+      }
+
+      .intern-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .intern-card-meta {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 10px;
+        padding-left: 48px;
+        text-align: left;
+      }
     }
 
-    ::selection {
-      background: var(--c-select);
-      color: var(--primary-text);
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .quick-link:hover,
+      .icon-link:hover,
+      .paper-card:hover .paper-image-container img,
+      .profile-avatar:hover {
+        transform: none;
+      }
+
+      .nav-links a::after,
+      .icon-link::after,
+      .pillar-item,
+      .focus-inline,
+      .figure-lightbox {
+        transition: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+      }
     }
 
-    a {
-      color: var(--link-color);
-      text-decoration-color: var(--accent-border);
+    @media (prefers-reduced-transparency: reduce) {
+      .site-nav {
+        background: #ffffff;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
     }
 
-    a:hover {
-      color: var(--c-accent);
-      text-decoration-color: var(--c-accent);
-    }
+    @media print {
+      .nav-layout,
+      .paper-toggle,
+      .figure-lightbox,
+      .skip-link {
+        display: none !important;
+      }
 
-    .site-nav,
-    .nav-layout .site-nav {
-      background: rgba(255, 255, 255, 0.94);
-    }
+      .page-layout {
+        display: block;
+      }
 
-    .nav-brand svg {
-      color: var(--c-accent);
-    }
+      .profile-sidebar {
+        position: static;
+        margin-top: 0;
+      }
 
-    .nav-links a.active,
-    .nav-links a:hover {
-      color: var(--c-ink);
-    }
+      .profile-header {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        border: none;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        padding: 0 0 14px;
+        margin-bottom: 14px;
+      }
 
-    .nav-links a::after {
-      background: var(--c-accent);
-    }
+      .profile-focus {
+        text-align: left;
+      }
 
-    /* Section titles: gray rule with a short blue segment */
-    .content-section > h1.section-title {
-      position: relative;
-      border-bottom-color: var(--line);
-    }
+      .profile-focus-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+      }
 
-    .content-section > h1.section-title::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -1px;
-      width: 40px;
-      height: 2px;
-      background: var(--c-accent);
-    }
+      .icon-links {
+        justify-content: flex-start;
+      }
 
-    /* Profile */
-    .profile-tagline .prompt {
-      color: var(--c-accent);
-    }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
 
-    .profile-tagline .cursor {
-      background: var(--c-bright);
-    }
+      #published-papers.is-selected-only .paper-card:not([data-selected="true"]) {
+        display: flex !important;
+      }
 
-    /* Buttons: white, silver frame; ink-blue fill on hover */
-    .quick-link,
-    .paper-links .quick-link {
-      background: #ffffff;
-      border-color: var(--c-silver);
-      color: var(--secondary-text);
-    }
-
-    .quick-link:hover,
-    .paper-links .quick-link:hover {
-      background: var(--c-ink);
-      border-color: var(--c-ink);
-      color: #ffffff;
-    }
-
-    /* Venue tier tag: mist blue */
-    .ccf-badge,
-    .jcr-badge,
-    .ccf-badge:hover,
-    .jcr-badge:hover {
-      background: var(--c-mist);
-      border-color: var(--c-mist);
-      color: var(--c-ink);
-    }
-
-    /* Dates: gray-blue */
-    .modern-list-date,
-    .exp-date {
-      color: var(--c-gray-blue);
-    }
-
-    .modern-list li::before {
-      background: var(--c-accent);
-      opacity: 0.8;
-    }
-
-    .collab-callout {
-      border-left-color: var(--c-accent);
-    }
-
-    .paper-toggle-btn.is-active {
-      color: var(--c-ink);
-    }
-
-    /* Hover rail on papers / working papers */
-    .paper-card:hover,
-    .working-list .mini-card:hover {
-      box-shadow: inset 2px 0 0 var(--c-accent);
-    }
-
-    .intern-role {
-      color: var(--c-slate);
-    }
-
-    /* Accepted venue names stand out in rose */
-    .conf-badge,
-    .conf-badge:hover {
-      color: var(--c-rose);
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    #news + .modern-list strong {
-      color: var(--c-rose);
+      a {
+        text-decoration: none;
+        color: var(--primary-text);
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky navigation aligned with the main profile card -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Sticky navigation aligned with the main profile column -->
   <div class="nav-layout">
     <nav class="site-nav" aria-label="Main Navigation">
-    <div class="nav-inner">
-      <a href="#" class="nav-brand" aria-label="Back to top">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-        <span>Peng Lai's Homepage</span>
-      </a>
-      <div class="nav-links">
-        <a href="#about-me">About</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#working-papers">Working Papers</a>
-        <a href="#internships">Internships</a>
-        <a href="#education">Education</a>
-        <a href="#honors">Honors</a>
-        <a href="#services">Services</a>
-        <a href="#teaching">Teaching</a>
+      <div class="nav-inner">
+        <a href="#" class="nav-brand" aria-label="Back to top">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Peng Lai's Homepage</span>
+        </a>
+        <div class="nav-links">
+          <a href="#about-me">About</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#internships">Internships</a>
+          <a href="#education">Education</a>
+          <a href="#honors">Honors</a>
+          <a href="#services">Services</a>
+          <a href="#teaching">Teaching</a>
+        </div>
       </div>
-    </div>
     </nav>
   </div>
 
-  <!-- Responsive two-column academic homepage -->
   <div class="page-layout">
+    <aside class="profile-sidebar">
+      <header class="profile-header" id="profile-header" data-source-digest="23b5a54c">
+<img class="profile-avatar" src="images/1.webp" alt="Peng Lai avatar" width="256" height="256" fetchpriority="high" decoding="async">
+<div class="profile-info">
+  <h1 class="profile-name">Peng Lai (赖鹏)</h1>
+  <p class="profile-role">Ph.D. Student &middot; SUSTech</p>
+  <p class="profile-dept">Dept. of Statistics and Data Science<br>Advised by <a href="https://ghchen.me/" target="_blank" rel="noopener noreferrer">Prof. Guanhua Chen</a></p>
+  <div class="profile-focus" aria-label="Research Focus">
+    <span class="profile-focus-label">Research Focus</span>
+    <ul class="profile-focus-list">
+      <li>Agentic Learning</li>
+      <li>Reward Modeling</li>
+      <li>Scientific Ideation</li>
+    </ul>
+  </div>
+  <div class="quick-links icon-links" aria-label="Profile Links">
+    <a class="icon-link icon-scholar" href="https://scholar.google.com/citations?user=20r-yPwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" data-tooltip="Google Scholar">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    </a>
+    <a class="icon-link icon-openreview" href="https://openreview.net/profile?id=~Peng_Lai3" target="_blank" rel="noopener noreferrer" aria-label="OpenReview" data-tooltip="OpenReview">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
+    </a>
+    <a class="icon-link icon-github" href="https://github.com/Laip11" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a class="icon-link icon-email" href="mailto:12631205@mail.sustech.edu.cn" aria-label="Email: 12631205@mail.sustech.edu.cn" data-tooltip="12631205@mail.sustech.edu.cn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    </a>
+    <button type="button" class="icon-link icon-wechat wechat-trigger" data-wechat="L4iP3n9" aria-label="Copy WeChat ID: L4iP3n9" data-tooltip="WeChat: L4iP3n9">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.95 10.6C16.7 7 13.45 4 9.5 4 5.36 4 2 6.8 2 10.25c0 1.97 1.09 3.73 2.8 4.88L4 17.5l2.7-.9c.88.26 1.82.4 2.8.4h.1"/><path d="M15.5 10.5c-3.31 0-6 2.18-6 4.88 0 2.7 2.69 4.87 6 4.87.77 0 1.5-.12 2.18-.34l2.32.79-.65-2.02c1.31-.88 2.15-2.16 2.15-3.3 0-2.7-2.69-4.88-6-4.88Z"/><circle cx="7" cy="9.2" r="0.8" fill="currentColor" stroke="none"/><circle cx="11.5" cy="9.2" r="0.8" fill="currentColor" stroke="none"/><circle cx="13.8" cy="14.7" r="0.7" fill="currentColor" stroke="none"/><circle cx="17.2" cy="14.7" r="0.7" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+</div>
+      </header>
+    </aside>
     <main class="main-container">
-      <header class="profile-header" id="profile-header"></header>
-      <div id="main-content"></div>
+      <div id="main-content" data-source-digest="7b29cb16">
+<h1 id="about-me" class="section-title">About Me</h1>
+
+<p class="lead">
+  I am an integrated M.Phil.-Ph.D. student (Mathematics to Computer Science) at
+  <strong>Southern University of Science and Technology (SUSTech)</strong>, advised by
+  Prof. <a href="https://ghchen.me/" target="_blank" rel="noopener noreferrer">Guanhua Chen</a>.
+  Previously, I interned as a researcher at <strong>Alibaba Token Hub</strong> and <strong>Alibaba International Digital Commerce</strong>.
+</p>
+
+<div class="research-showcase">
+  <p class="vision-sentence">
+    My research aims to build <strong>closed-loop, self-evolving LLM agents</strong>—coupling
+    <span class="focus-inline focus-inline-agentic" data-pillar="agentic" tabindex="0">interaction-driven learning</span>
+    with
+    <span class="focus-inline focus-inline-reward" data-pillar="reward" tabindex="0">trustworthy feedback</span>,
+    and extending these loops toward
+    <span class="focus-inline focus-inline-ideation" data-pillar="ideation" tabindex="0">scientific ideation</span>.
+  </p>
+
+  <div class="pillar-grid">
+    <div class="pillar-item pillar-agentic" data-pillar="agentic" tabindex="0">
+      <h3 class="pillar-title"><span class="pillar-dot" aria-hidden="true"></span>Agentic Learning</h3>
+      <p class="pillar-desc">Teaching agents how to act and improve over long-horizon interactions, even when outcomes arrive late and credit is ambiguous.</p>
+    </div>
+    <div class="pillar-item pillar-reward" data-pillar="reward" tabindex="0">
+      <h3 class="pillar-title"><span class="pillar-dot" aria-hidden="true"></span>Reward Modeling</h3>
+      <p class="pillar-desc">Building trustworthy judges and adaptive reward signals so self-evolution optimizes what truly matters.</p>
+    </div>
+    <div class="pillar-item pillar-ideation" data-pillar="ideation" tabindex="0">
+      <h3 class="pillar-title"><span class="pillar-dot" aria-hidden="true"></span>Scientific Ideation</h3>
+      <p class="pillar-desc">Extending these self-evolving loops from solving given tasks to proposing, critiquing, and refining novel research hypotheses.</p>
+    </div>
+  </div>
+</div>
+
+<p class="collab-note">
+  Always open to collaborations and discussions on <strong>agentic learning</strong>, <strong>reward modeling</strong>, <strong>scientific ideation</strong>, and <strong>multimodal research</strong> — feel free to <a href="mailto:12631205@mail.sustech.edu.cn">reach out</a>.
+</p>
+
+<h1 id="news" class="section-title">News</h1>
+<ul class="modern-list dated-list">
+  <li><span class="modern-list-date">2026.11</span><span class="modern-list-content">🎉 Our survey <a href="https://arxiv.org/abs/2606.09032" target="_blank" rel="noopener noreferrer">Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents</a> accepted to <strong>IEEE Transactions on Systems, Man, and Cybernetics: Systems</strong> (JCR Q1). Congratulations to all coauthors!</span></li>
+  <li><span class="modern-list-date">2026.08</span><span class="modern-list-content">🎉 <a href="https://arxiv.org/pdf/2609.05899" target="_blank" rel="noopener noreferrer">AlignDiff</a> accepted to <strong>EMNLP 2026 Findings</strong>. Congratulations to all coauthors!</span></li>
+  <li><span class="modern-list-date">2026.05</span><span class="modern-list-content">🎉 <a href="https://openreview.net/forum?id=laiK6TlhL2" target="_blank" rel="noopener noreferrer">UniRRM</a> accepted to <strong>ICML 2026</strong>. Congratulations to all coauthors!</span></li>
+  <li><span class="modern-list-date">2026.01</span><span class="modern-list-content">🎉 <a href="https://arxiv.org/abs/2602.09383v1" target="_blank" rel="noopener noreferrer">BiasScope</a> and <a href="https://arxiv.org/abs/2509.23753" target="_blank" rel="noopener noreferrer">ASFT</a> accepted to <strong>ICLR 2026</strong>. Congratulations to all coauthors!</span></li>
+  <li><span class="modern-list-date">2025.09</span><span class="modern-list-content">🎉 <a href="https://arxiv.org/abs/2508.03550" target="_blank" rel="noopener noreferrer">LAGER</a> accepted to <strong>NeurIPS 2025</strong>. Congratulations to all coauthors!</span></li>
+</ul>
+
+<h1 id="publications" class="section-title">Publications</h1>
+<div class="publications-toolbar">
+  <p class="muted-note">(<sup>*</sup> indicates equal contribution.)</p>
+  <div class="paper-toggle" role="tablist" aria-label="Publication filter">
+    <button type="button" class="paper-toggle-btn is-active" data-filter="selected" role="tab" aria-selected="true">Selected (4)</button>
+    <button type="button" class="paper-toggle-btn" data-filter="all" role="tab" aria-selected="false">All (6)</button>
+  </div>
+</div>
+
+<div id="published-papers" class="is-selected-only">
+<div class="paper-card" data-author-rank="3" data-year="2026">
+  <div class="paper-image-container"><img src="images/twm_survey.webp" alt="Text World Model lifecycle figure" width="640" height="262" loading="lazy" decoding="async"></div>
+  <div class="paper-content">
+    <div class="title-row">
+      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/abs/2606.09032" target="_blank" rel="noopener noreferrer">Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents</a></div>
+      <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span></div>
+    </div>
+    <div class="paper-authors">Yixia Li, Hongru Wang<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, Zhiwen Ruan<sup>*</sup>, He Zhu<sup>*</sup>, Youxin Zhu, Ganlong Zhao, Minda Hu, Yun Chen, Sibei Yang, Peng Li, Jeff Z. Pan, Jia Pan, Guanhua Chen, Yang Liu, Guanbin Li</div>
+    <div class="paper-footer">
+      <div class="paper-meta"><span class="conf-badge">IEEE TSMC: Systems</span><span class="jcr-badge">JCR Q1</span></div>
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2606.09032" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          Paper
+        </a>
+        <a href="https://github.com/sustech-nlp/awesome-text-world-models" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paper-card" data-selected="true" data-author-rank="1" data-year="2026">
+  <div class="paper-image-container"><img src="images/aligndiff.webp" alt="AlignDiff Framework Figure" width="640" height="246" loading="lazy" decoding="async"></div>
+  <div class="paper-content">
+    <div class="title-row">
+      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/pdf/2609.05899" target="_blank" rel="noopener noreferrer">AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection</a></div>
+      <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span><span class="topic-badge topic-data">Data Selection</span></div>
+    </div>
+    <div class="paper-authors"><strong>Peng Lai<sup>*</sup></strong>, He Zhu<sup>*</sup>, Zhiwen Ruan, Dongdong Zhang, Yun Chen, Peng Li, Furu Wei, Yang Liu, Guanhua Chen</div>
+    <div class="paper-footer">
+      <div class="paper-meta"><span class="conf-badge">Findings of EMNLP 2026</span></div>
+      <div class="paper-links">
+        <a href="https://arxiv.org/pdf/2609.05899" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          Paper
+        </a>
+        <a href="https://github.com/sustech-nlp/AlignDiff" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paper-card" data-selected="true" data-author-rank="1" data-year="2026">
+  <div class="paper-image-container"><img src="images/unirrm.webp" alt="UniRRM Framework Figure" width="640" height="298" loading="lazy" decoding="async"></div>
+  <div class="paper-content">
+    <div class="title-row">
+      <div class="paper-title"><a class="paper-title-link" href="https://openreview.net/pdf?id=laiK6TlhL2" target="_blank" rel="noopener noreferrer">UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms</a></div>
+      <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span><span class="topic-badge topic-reward">Reward Modeling</span></div>
+    </div>
+    <div class="paper-authors"><strong>Peng Lai</strong>, Yichao Du, Junchao Wu, Weibo Gao, Linan Yue, Longyue Wang, Weihua Luo, Derek F. Wong, Guanhua Chen</div>
+    <div class="paper-footer">
+      <div class="paper-meta"><span class="conf-badge">ICML 2026</span><span class="ccf-badge">CCF-A</span></div>
+      <div class="paper-links">
+        <a href="https://openreview.net/pdf?id=laiK6TlhL2" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          Paper
+        </a>
+        <a href="https://github.com/Laip11/UniRRM/tree/main" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paper-card" data-selected="true" data-author-rank="1" data-year="2026">
+  <div class="paper-image-container"><img src="images/biasscope_fig.webp" alt="BiasScope Framework Figure" width="640" height="352" loading="lazy" decoding="async"></div>
+  <div class="paper-content">
+    <div class="title-row">
+      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/abs/2602.09383v1" target="_blank" rel="noopener noreferrer">BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation</a></div>
+      <div class="title-topics"><span class="topic-badge topic-judge">LLM-as-a-Judge</span></div>
+    </div>
+    <div class="paper-authors"><strong>Peng Lai<sup>*</sup></strong>, Zhihao Ou<sup>*</sup>, Yong Wang, Longyue Wang, Jian Yang, Yun Chen, Guanhua Chen</div>
+    <div class="paper-footer">
+      <div class="paper-meta"><span class="conf-badge">ICLR 2026</span><span class="ccf-badge">CCF-A</span></div>
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2602.09383v1" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          Paper
+        </a>
+        <a href="https://github.com/sustech-nlp/BiasScope" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paper-card" data-selected="true" data-author-rank="1" data-year="2025">
+  <div class="paper-image-container"><img src="images/lager_fig.webp" alt="LAGER Framework Figure" width="640" height="350" loading="lazy" decoding="async"></div>
+  <div class="paper-content">
+    <div class="title-row">
+      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/abs/2508.03550" target="_blank" rel="noopener noreferrer">Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations</a></div>
+      <div class="title-topics"><span class="topic-badge topic-judge">LLM-as-a-Judge</span></div>
+    </div>
+    <div class="paper-authors"><strong>Peng Lai</strong>, Jianjie Zheng, Sijie Cheng, Yun Chen, Peng Li, Yang Liu, Guanhua Chen</div>
+    <div class="paper-footer">
+      <div class="paper-meta"><span class="conf-badge">NeurIPS 2025</span><span class="ccf-badge">CCF-A</span></div>
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2508.03550" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          Paper
+        </a>
+        <a href="https://github.com/sustech-nlp/LAGER" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="paper-card" data-author-rank="3" data-year="2026">
+  <div class="paper-image-container"><img src="images/asft.webp" alt="ASFT Figure" width="640" height="283" loading="lazy" decoding="async"></div>
+  <div class="paper-content">
+    <div class="title-row">
+      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/abs/2509.23753" target="_blank" rel="noopener noreferrer">Anchored Supervised Fine-Tuning</a></div>
+      <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span></div>
+    </div>
+    <div class="paper-authors">He Zhu<sup>*</sup>, Junyou Su<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen</div>
+    <div class="paper-footer">
+      <div class="paper-meta"><span class="conf-badge">ICLR 2026</span><span class="ccf-badge">CCF-A</span></div>
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2509.23753" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+          Paper
+        </a>
+        <a href="https://github.com/zhuchichi56/ASFT" class="quick-link" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<h2 id="working-papers" class="section-title subsection-title">Working Papers</h2>
+<div class="working-list">
+<div class="mini-card">
+  <div class="title-row">
+    <div class="mini-card-title">Moving Targets, Evolving Judges: A Survey of Adaptive Reward Systems for Self-Evolving Agents</div>
+    <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span><span class="topic-badge topic-reward">Reward Modeling</span></div>
+  </div>
+  <div class="mini-card-authors"><strong>Peng Lai</strong>, Zhiwen Ruan, Yue Li, Jianjie Zheng, Youxin Zhu, Yun Chen, Guanhua Chen</div>
+  <div class="mini-card-status"><span class="status-pill status-prep">In Preparation</span></div>
+</div>
+<div class="mini-card">
+  <div class="title-row">
+    <div class="mini-card-title">ROAM: Robust Organization of Atomic Memories for Agents through Semantic Relations</div>
+    <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span></div>
+  </div>
+  <div class="mini-card-authors">Jianjie Zheng<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, Sijie Cheng, Jiehui Zhao, Lei Yang, Guanhua Chen</div>
+  <div class="mini-card-status"><span class="status-pill status-review">Under Review &middot; NAACL</span></div>
+</div>
+<div class="mini-card">
+  <div class="title-row">
+    <div class="mini-card-title">SciSpark: A Benchmark for Popular Science Writing for Young Readers</div>
+    <div class="title-topics"><span class="topic-badge topic-benchmark">Benchmark</span></div>
+  </div>
+  <div class="mini-card-authors">Yue Li<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, et al.</div>
+  <div class="mini-card-status"><span class="status-pill status-prep">In Preparation</span></div>
+</div>
+<div class="mini-card">
+  <div class="title-row">
+    <div class="mini-card-title">Multi-Agent Framework for Flow Field Design of Water Electrolysis</div>
+    <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span><span class="topic-badge topic-ideation">Scientific Ideation</span></div>
+  </div>
+  <div class="mini-card-authors">Yang Yang<sup>*</sup>, Pengzhu Lin<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, et al.</div>
+  <div class="mini-card-status"><span class="status-pill status-review">Under Review &middot; Science Bulletin</span></div>
+</div>
+<div class="mini-card">
+  <div class="title-row">
+    <div class="mini-card-title">StatABench: Dataset and Framework for Evaluating Statistical Analysis Capabilities of LLMs</div>
+    <div class="title-topics"><span class="topic-badge topic-benchmark">Benchmark</span></div>
+  </div>
+  <div class="mini-card-authors">Youxin Zhu<sup>*</sup>, Yixuan Ding<sup>*</sup>, <strong>Peng Lai</strong>, Longyue Wang, Bingyi Jing, Guanhua Chen</div>
+  <div class="mini-card-status"><span class="status-pill status-review">Under Review &middot; NAACL</span></div>
+</div>
+</div>
+
+<h1 id="internships" class="section-title">Internships</h1>
+<div class="intern-grid">
+  <div class="intern-card">
+    <div class="intern-card-top">
+      <img class="intern-logo" src="images/logo-alibaba-token-hub.webp" alt="Alibaba Token Hub logo" width="200" height="200" loading="lazy" decoding="async">
+      <div class="intern-org">
+        <div class="intern-company">Alibaba Token Hub</div>
+        <div class="intern-dept">Mass AI</div>
+      </div>
+    </div>
+    <div class="intern-card-meta">
+      <span class="intern-role">Research Intern</span>
+      <span class="exp-date">2026.02 - 2026.06</span>
+    </div>
+  </div>
+  <div class="intern-card">
+    <div class="intern-card-top">
+      <img class="intern-logo" src="images/logo-alibaba-idc.webp" alt="Alibaba International Digital Commerce logo" width="96" height="33" loading="lazy" decoding="async">
+      <div class="intern-org">
+        <div class="intern-company">Alibaba International Digital Commerce</div>
+        <div class="intern-dept">AI Business</div>
+      </div>
+    </div>
+    <div class="intern-card-meta">
+      <span class="intern-role">Research Intern</span>
+      <span class="exp-date">2025.10 - 2026.02</span>
+    </div>
+  </div>
+</div>
+
+<h1 id="education" class="section-title">Education</h1>
+<div class="intern-grid">
+  <div class="intern-card">
+    <div class="intern-card-top">
+      <img class="intern-logo" src="images/logo-sustech.webp" alt="Southern University of Science and Technology logo" width="40" height="40" loading="lazy" decoding="async">
+      <div class="intern-org">
+        <div class="intern-company">Southern University of Science and Technology</div>
+        <div class="intern-dept">Department of Statistics and Data Science</div>
+      </div>
+    </div>
+    <div class="intern-card-meta">
+      <span class="intern-role">Integrated M.Phil.-Ph.D.</span>
+      <span class="exp-date">2024 - Present</span>
+    </div>
+  </div>
+  <div class="intern-card">
+    <div class="intern-card-top">
+      <img class="intern-logo" src="images/logo-sicnu.webp" alt="Sichuan Normal University logo" width="40" height="40" loading="lazy" decoding="async">
+      <div class="intern-org">
+        <div class="intern-company">Sichuan Normal University</div>
+        <div class="intern-dept">School of Mathematical Sciences</div>
+      </div>
+    </div>
+    <div class="intern-card-meta">
+      <span class="intern-role">B.Sc. in Statistics</span>
+      <span class="exp-date">2020 - 2024</span>
+    </div>
+  </div>
+</div>
+
+<h1 id="honors" class="section-title">Honors and Awards</h1>
+<ul class="modern-list dated-list">
+  <li><span class="modern-list-date">2026</span><span class="modern-list-content"><strong>Outstanding Ph.D. Student</strong>, SUSTech (Top 1 in the Department of Statistics and Data Science)</span></li>
+  <li><span class="modern-list-date">2025</span><span class="modern-list-content"><strong>Graduate Academic Scholarship (Special Class)</strong>, SUSTech (Top 20%)</span></li>
+  <li><span class="modern-list-date">2022</span><span class="modern-list-content"><strong>Sichuan Provincial First Prize</strong>, National College Student Market Research and Analysis Competition (Team Leader)</span></li>
+  <li><span class="modern-list-date">2021</span><span class="modern-list-content"><strong>Sichuan Provincial First Prize</strong>, National College Student Mathematical Modeling Competition (Team Leader)</span></li>
+</ul>
+
+<h1 id="services" class="section-title">Academic Services</h1>
+<p class="service-line"><strong>Conference Reviewer:</strong> ICLR (2026, 2027), NeurIPS (2026), COLM (2026), EMNLP (2026), NAACL (2027)</p>
+
+<h1 id="teaching" class="section-title">Teaching Assistantships</h1>
+<ul class="modern-list teaching-list">
+  <li><span class="modern-list-content">Engineering Probability and Statistics (Undergraduate)</span><span class="modern-list-date">Fall 2026, Fall 2024</span></li>
+  <li><span class="modern-list-content">Advanced Natural Language Processing (Graduate)</span><span class="modern-list-date">Fall 2025</span></li>
+  <li><span class="modern-list-content">Probability Theory and Mathematical Statistics (Undergraduate)</span><span class="modern-list-date">Spring 2025</span></li>
+</ul>
+      </div>
+      <footer class="site-footer">
+        <span>&copy; 2026 Peng Lai</span>
+        <div class="footer-links">
+          <span>Last updated Dec 2026</span>
+          <a href="#" id="back-to-top">Back to top &uarr;</a>
+        </div>
+      </footer>
     </main>
   </div>
 
-  <script src="vendor/marked.min.js"></script>
+  <div class="figure-lightbox" id="figure-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close figure preview">&times;</button>
+      <img class="lightbox-img" id="lightbox-img" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
   <script>
+    function fnv1a(str) {
+      let h = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function wrapContentSections() {
+      const root = document.getElementById("main-content");
+      if (!root || root.querySelector(":scope > .content-section")) return;
+
+      const groups = [];
+      let current = [];
+      const flush = () => {
+        if (!current.length) return;
+        groups.push(current);
+        current = [];
+      };
+
+      Array.from(root.childNodes).forEach((node) => {
+        const startsSection = node.nodeType === 1 && node.matches("h1.section-title");
+        if (startsSection && current.length) flush();
+        current.push(node);
+      });
+      flush();
+
+      groups.forEach((group) => {
+        const section = document.createElement("section");
+        section.className = "content-section";
+        group[0].parentNode.insertBefore(section, group[0]);
+        group.forEach((node) => section.appendChild(node));
+      });
+    }
+
     function initScrollReveal() {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const revealSelector = [
         "#main-content .section-title",
         "#main-content .subsection-title",
         "#main-content .lead",
-        "#main-content .collab-callout",
+        "#main-content .vision-sentence",
+        "#main-content .pillar-item",
+        "#main-content .collab-note",
         "#main-content .publications-toolbar",
         "#main-content .paper-card",
-        "#main-content .exp-card",
         "#main-content .intern-card",
         "#main-content .mini-card",
-        "#main-content .service-tile",
         "#main-content .modern-list li",
       ].join(", ");
 
@@ -2384,7 +2120,13 @@
         children.forEach((child, index) => prepareElement(child, index));
       });
 
-      elements.forEach((element) => prepareElement(element));
+      elements.forEach((element) => {
+        prepareElement(element);
+        const rect = element.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          element.classList.add("is-visible");
+        }
+      });
 
       const observer = new IntersectionObserver(
         (entries) => {
@@ -2395,8 +2137,8 @@
           });
         },
         {
-          threshold: 0.08,
-          rootMargin: "0px 0px -20px 0px",
+          threshold: 0.05,
+          rootMargin: "0px 0px -10px 0px",
         }
       );
 
@@ -2413,7 +2155,13 @@
       };
     }
 
+    let navAbortController = null;
+
     function initNavObserver() {
+      if (navAbortController) navAbortController.abort();
+      navAbortController = new AbortController();
+      const { signal } = navAbortController;
+
       const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-links a[href^='#']"));
       const sectionMap = new Map();
       navLinks.forEach((link) => {
@@ -2428,7 +2176,6 @@
 
       if (sectionElements.length === 0) return;
 
-      // Ensure sections are sorted strictly in vertical DOM order
       sectionElements.sort((a, b) => {
         return (a.getBoundingClientRect().top + window.pageYOffset) - (b.getBoundingClientRect().top + window.pageYOffset);
       });
@@ -2448,7 +2195,6 @@
         });
       };
 
-      // Handle smooth scroll clicks accurately
       navLinks.forEach((link) => {
         link.addEventListener("click", (e) => {
           const href = link.getAttribute("href");
@@ -2468,36 +2214,25 @@
 
           window.scrollTo({
             top: Math.max(0, targetY),
-            behavior: "smooth"
+            behavior: "smooth",
           });
-        });
+        }, { signal });
       });
 
-      // Handle brand click (Back to top)
-      const brand = document.querySelector(".site-nav .nav-brand");
-      if (brand) {
-        brand.addEventListener("click", (e) => {
-          e.preventDefault();
-          history.pushState(null, "", " ");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          navLinks.forEach((link) => link.classList.remove("active"));
-          currentActiveId = null;
-        });
-      }
-
-      const endClickScroll = () => {
-        if (!isClickScrolling) return;
-        isClickScrolling = false;
-        updateActiveSection();
+      const scrollToTop = (e) => {
+        e.preventDefault();
+        history.pushState(null, "", " ");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        navLinks.forEach((link) => link.classList.remove("active"));
+        currentActiveId = null;
       };
 
-      if ("onscrollend" in window) {
-        window.addEventListener("scrollend", endClickScroll, { passive: true });
-      }
-      window.addEventListener("wheel", () => { isClickScrolling = false; }, { passive: true });
-      window.addEventListener("touchmove", () => { isClickScrolling = false; }, { passive: true });
+      const brand = document.querySelector(".site-nav .nav-brand");
+      if (brand) brand.addEventListener("click", scrollToTop, { signal });
 
-      // Continuous, deterministic scroll-spy for bidirectional scrolling (up and down)
+      const backToTop = document.getElementById("back-to-top");
+      if (backToTop) backToTop.addEventListener("click", scrollToTop, { signal });
+
       const updateActiveSection = () => {
         if (isClickScrolling) return;
 
@@ -2507,16 +2242,12 @@
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
         const remainingScroll = Math.max(0, maxScroll - window.pageYOffset);
 
-        // Near the absolute bottom of the document
         if (remainingScroll < 90) {
           const lastEl = sectionElements[sectionElements.length - 1];
           if (lastEl) setActiveSection(lastEl.id);
           return;
         }
 
-        // Dynamic probe line: normally 50px below the nav island.
-        // As the user nears the document bottom where content can't scroll any higher,
-        // dynamically lower probeY so bottom sections naturally activate.
         const baseProbe = navBottom + 50;
         let probeY = baseProbe;
         const bottomZone = Math.max(340, vh * 0.4);
@@ -2535,12 +2266,20 @@
           }
         }
 
-        if (activeId) {
-          setActiveSection(activeId);
-        } else {
-          setActiveSection(sectionElements[0].id);
-        }
+        setActiveSection(activeId || sectionElements[0].id);
       };
+
+      const endClickScroll = () => {
+        if (!isClickScrolling) return;
+        isClickScrolling = false;
+        updateActiveSection();
+      };
+
+      if ("onscrollend" in window) {
+        window.addEventListener("scrollend", endClickScroll, { passive: true, signal });
+      }
+      window.addEventListener("wheel", () => { isClickScrolling = false; }, { passive: true, signal });
+      window.addEventListener("touchmove", () => { isClickScrolling = false; }, { passive: true, signal });
 
       let ticking = false;
       window.addEventListener("scroll", () => {
@@ -2554,11 +2293,10 @@
           });
           ticking = true;
         }
-      }, { passive: true });
+      }, { passive: true, signal });
 
-      // Run on page load and window resize
       updateActiveSection();
-      window.addEventListener("resize", updateActiveSection);
+      window.addEventListener("resize", updateActiveSection, { signal });
     }
 
     function getPaperFilterFromHash() {
@@ -2585,10 +2323,25 @@
       cards.forEach((card) => container.appendChild(card));
     }
 
+    let paperFilterApply = null;
+    let hashchangeBound = false;
+
     function initPaperToggle() {
       const container = document.getElementById("published-papers");
       const buttons = Array.from(document.querySelectorAll(".paper-toggle-btn"));
       if (!container || buttons.length === 0) return;
+
+      const allCards = container.querySelectorAll(".paper-card");
+      const selectedCount = container.querySelectorAll('.paper-card[data-selected="true"]').length;
+      const totalCount = allCards.length;
+
+      buttons.forEach((button) => {
+        if (button.dataset.filter === "selected") {
+          button.textContent = `Selected (${selectedCount})`;
+        } else if (button.dataset.filter === "all") {
+          button.textContent = `All (${totalCount})`;
+        }
+      });
 
       const setFilter = (filter, updateHash = true) => {
         const isSelectedOnly = filter === "selected";
@@ -2607,90 +2360,206 @@
         }
       };
 
+      paperFilterApply = setFilter;
       buttons.forEach((button) => {
         button.addEventListener("click", () => setFilter(button.dataset.filter));
       });
 
       setFilter(getPaperFilterFromHash(), false);
+      if (!hashchangeBound) {
+        hashchangeBound = true;
+        window.addEventListener("hashchange", () => {
+          if (paperFilterApply) paperFilterApply(getPaperFilterFromHash(), false);
+        });
+      }
+    }
 
-      window.addEventListener("hashchange", () => {
-        setFilter(getPaperFilterFromHash(), false);
+    let lightboxBound = false;
+
+    function initFigureLightbox() {
+      const lightbox = document.getElementById("figure-lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const closeBtn = document.getElementById("lightbox-close");
+      if (!lightbox || !lightboxImg || !lightboxCaption || !closeBtn) return;
+
+      let lastFocused = null;
+
+      const openLightbox = (img, titleText) => {
+        lastFocused = document.activeElement;
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt || "";
+        lightboxCaption.textContent = titleText ? `${titleText} — ${img.alt || "Figure"}` : (img.alt || "");
+        lightbox.hidden = false;
+        requestAnimationFrame(() => lightbox.classList.add("is-open"));
+        closeBtn.focus();
+      };
+
+      const closeLightbox = () => {
+        if (lightbox.hidden) return;
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        lightboxImg.removeAttribute("src");
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      };
+
+      if (!lightboxBound) {
+        lightboxBound = true;
+        closeBtn.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+        });
+      }
+
+      document.querySelectorAll(".paper-image-container").forEach((box) => {
+        const img = box.querySelector("img");
+        if (!img || box.dataset.lightboxReady === "true") return;
+        box.dataset.lightboxReady = "true";
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "button");
+        box.setAttribute("aria-label", `Enlarge figure: ${img.alt || "paper figure"}`);
+
+        const cardTitle = box.closest(".paper-card")?.querySelector(".paper-title-link")?.textContent?.trim()
+          || box.closest(".paper-card")?.querySelector(".paper-title")?.textContent?.trim()
+          || "";
+        box.addEventListener("click", () => openLightbox(img, cardTitle));
+        box.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(img, cardTitle);
+          }
+        });
       });
     }
 
-    async function loadFragment(path, mountNode, errorMessage, useMarked = true) {
-      if (!mountNode) return;
+    function loadMarkedScript() {
+      if (window.marked) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "vendor/marked.min.js";
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function syncFragmentIfChanged(path, mountNode, useMarked) {
+      if (!mountNode) return false;
       try {
-        const response = await fetch(path, { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error(`Failed to load ${path}`);
-        }
-        const source = await response.text();
-        mountNode.innerHTML = useMarked ? marked.parse(source) : source;
+        const response = await fetch(path, { cache: "no-cache" });
+        if (!response.ok) return false;
+        const source = (await response.text()).trim();
+        const digest = fnv1a(source);
+        if (digest === mountNode.dataset.sourceDigest) return false;
+
+        if (useMarked) await loadMarkedScript();
+        mountNode.innerHTML = useMarked ? window.marked.parse(source) : source;
+        mountNode.dataset.sourceDigest = digest;
         mountNode.querySelectorAll("img").forEach((img) => {
           img.decoding = "async";
           if (!img.classList.contains("profile-avatar") && !img.hasAttribute("loading")) {
             img.loading = "lazy";
           }
         });
-      } catch (error) {
-        mountNode.innerHTML = `<p>${errorMessage}</p>`;
+        return true;
+      } catch {
+        return false;
       }
     }
 
-    async function loadProfile() {
-      await loadFragment(
-        "content/profile.md",
-        document.getElementById("profile-header"),
-        "Failed to load profile.",
-        false
-      );
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch {}
+      document.body.removeChild(textarea);
+      return copied;
     }
 
-    function wrapContentSections() {
-      const root = document.getElementById("main-content");
-      if (!root || root.querySelector(":scope > .content-section")) return;
+    function initWechatCopy() {
+      document.querySelectorAll(".wechat-trigger").forEach((el) => {
+        if (el.dataset.wechatBound === "true") return;
+        el.dataset.wechatBound = "true";
+        const wechatId = el.dataset.wechat;
+        if (!wechatId) return;
 
-      const groups = [];
-      let current = [];
-      const flush = () => {
-        if (!current.length) return;
-        groups.push(current);
-        current = [];
+        let resetTimer = null;
+        el.addEventListener("click", async () => {
+          await copyText(wechatId);
+          clearTimeout(resetTimer);
+          el.classList.add("is-copied");
+          el.dataset.tooltip = `Copied: ${wechatId}`;
+          resetTimer = setTimeout(() => {
+            el.classList.remove("is-copied");
+            el.dataset.tooltip = `WeChat: ${wechatId}`;
+          }, 1800);
+        });
+      });
+    }
+
+    function initResearchShowcase() {
+      const showcase = document.querySelector(".research-showcase");
+      if (!showcase || showcase.dataset.bound === "true") return;
+      showcase.dataset.bound = "true";
+
+      const inlineTerms = Array.from(showcase.querySelectorAll(".focus-inline[data-pillar]"));
+      const items = Array.from(showcase.querySelectorAll(".pillar-item[data-pillar]"));
+      if (inlineTerms.length === 0 || items.length === 0) return;
+
+      const setActivePillar = (pillar) => {
+        showcase.classList.toggle("has-active", Boolean(pillar));
+        inlineTerms.forEach((n) => n.classList.toggle("is-active", n.dataset.pillar === pillar));
+        items.forEach((c) => c.classList.toggle("is-active", c.dataset.pillar === pillar));
       };
 
-      Array.from(root.childNodes).forEach((node) => {
-        const startsSection =
-          node.nodeType === 1 && node.matches("h1.section-title");
-        if (startsSection && current.length) flush();
-        current.push(node);
-      });
-      flush();
-
-      groups.forEach((group) => {
-        const section = document.createElement("section");
-        section.className = "content-section";
-        group[0].parentNode.insertBefore(section, group[0]);
-        group.forEach((node) => section.appendChild(node));
+      [...inlineTerms, ...items].forEach((el) => {
+        const pillar = el.dataset.pillar;
+        el.addEventListener("mouseenter", () => setActivePillar(pillar));
+        el.addEventListener("focus", () => setActivePillar(pillar));
+        el.addEventListener("mouseleave", () => setActivePillar(null));
+        el.addEventListener("blur", () => setActivePillar(null));
       });
     }
 
-    async function loadMainContent() {
-      await loadFragment(
-        "content/main.md",
-        document.getElementById("main-content"),
-        "Failed to load main content.",
-        true
-      );
-    }
-
-    (async () => {
-      await Promise.all([loadProfile(), loadMainContent()]);
+    function initPage() {
       wrapContentSections();
+      initWechatCopy();
+      initResearchShowcase();
       initPaperToggle();
+      initFigureLightbox();
       initScrollReveal();
       initNavObserver();
-    })();
+    }
+
+    initPage();
+
+    if (window.location.protocol.startsWith("http")) {
+      Promise.all([
+        syncFragmentIfChanged("content/profile.md", document.getElementById("profile-header"), false),
+        syncFragmentIfChanged("content/main.md", document.getElementById("main-content"), true),
+      ]).then(([profileChanged, mainChanged]) => {
+        if (profileChanged) initWechatCopy();
+        if (mainChanged) initPage();
+      });
+    }
   </script>
 </body>
 </html>
