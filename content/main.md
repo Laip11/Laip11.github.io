@@ -202,16 +202,8 @@
 
 </div>
 
-<h2 id="working-papers" class="section-title subsection-title">Working Papers</h2>
+<h1 id="working-papers" class="section-title">Working Papers</h1>
 <div class="working-list">
-<div class="mini-card">
-  <div class="title-row">
-    <div class="mini-card-title">Moving Targets, Evolving Judges: A Survey of Adaptive Reward Systems for Self-Evolving Agents</div>
-    <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span><span class="topic-badge topic-reward">Reward Modeling</span></div>
-  </div>
-  <div class="mini-card-authors"><strong>Peng Lai</strong>, Zhiwen Ruan, Yue Li, Jianjie Zheng, Youxin Zhu, Yun Chen, Guanhua Chen</div>
-  <div class="mini-card-status"><span class="status-pill status-prep">In Preparation</span></div>
-</div>
 <div class="mini-card">
   <div class="title-row">
     <div class="mini-card-title">ROAM: Robust Organization of Atomic Memories for Agents through Semantic Relations</div>
@@ -219,14 +211,6 @@
   </div>
   <div class="mini-card-authors">Jianjie Zheng<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, Sijie Cheng, Jiehui Zhao, Lei Yang, Guanhua Chen</div>
   <div class="mini-card-status"><span class="status-pill status-review">Under Review &middot; NAACL</span></div>
-</div>
-<div class="mini-card">
-  <div class="title-row">
-    <div class="mini-card-title">SciSpark: A Benchmark for Popular Science Writing for Young Readers</div>
-    <div class="title-topics"><span class="topic-badge topic-benchmark">Benchmark</span></div>
-  </div>
-  <div class="mini-card-authors">Yue Li<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, et al.</div>
-  <div class="mini-card-status"><span class="status-pill status-prep">In Preparation</span></div>
 </div>
 <div class="mini-card">
   <div class="title-row">
@@ -243,6 +227,22 @@
   </div>
   <div class="mini-card-authors">Youxin Zhu<sup>*</sup>, Yixuan Ding<sup>*</sup>, <strong>Peng Lai</strong>, Longyue Wang, Bingyi Jing, Guanhua Chen</div>
   <div class="mini-card-status"><span class="status-pill status-review">Under Review &middot; NAACL</span></div>
+</div>
+<div class="mini-card">
+  <div class="title-row">
+    <div class="mini-card-title">Moving Targets, Evolving Judges: A Survey of Adaptive Reward Systems for Self-Evolving Agents</div>
+    <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span><span class="topic-badge topic-reward">Reward Modeling</span></div>
+  </div>
+  <div class="mini-card-authors"><strong>Peng Lai</strong>, Zhiwen Ruan, Yue Li, Jianjie Zheng, Youxin Zhu, Yun Chen, Guanhua Chen</div>
+  <div class="mini-card-status"><span class="status-pill status-prep">In Preparation</span></div>
+</div>
+<div class="mini-card">
+  <div class="title-row">
+    <div class="mini-card-title">SciSpark: A Benchmark for Popular Science Writing for Young Readers</div>
+    <div class="title-topics"><span class="topic-badge topic-benchmark">Benchmark</span></div>
+  </div>
+  <div class="mini-card-authors">Yue Li<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, et al.</div>
+  <div class="mini-card-status"><span class="status-pill status-prep">In Preparation</span></div>
 </div>
 </div>
 
