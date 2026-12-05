@@ -60,12 +60,12 @@
   <div class="paper-image-container"><img src="images/twm_survey.webp" alt="Text World Model lifecycle figure" width="640" height="262" loading="lazy" decoding="async"></div>
   <div class="paper-content">
     <div class="title-row">
-      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/abs/2606.09032" target="_blank" rel="noopener noreferrer">Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents</a></div>
+      <div class="paper-title">Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents</div>
       <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span></div>
     </div>
     <div class="paper-authors">Yixia Li, Hongru Wang<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, Zhiwen Ruan<sup>*</sup>, He Zhu<sup>*</sup>, Youxin Zhu, Ganlong Zhao, Minda Hu, Yun Chen, Sibei Yang, Peng Li, Jeff Z. Pan, Jia Pan, Guanhua Chen, Yang Liu, Guanbin Li</div>
     <div class="paper-footer">
-      <div class="paper-meta"><span class="conf-badge">IEEE TSMC: Systems</span><span class="jcr-badge">JCR Q1</span></div>
+      <div class="paper-meta"><span class="conf-badge">IEEE TSMC: Systems</span><span class="ccf-badge ccf-b">CCF-B</span></div>
       <div class="paper-links">
         <a href="https://arxiv.org/abs/2606.09032" class="quick-link" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
@@ -84,7 +84,7 @@
   <div class="paper-image-container"><img src="images/aligndiff.webp" alt="AlignDiff Framework Figure" width="640" height="246" loading="lazy" decoding="async"></div>
   <div class="paper-content">
     <div class="title-row">
-      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/pdf/2609.05899" target="_blank" rel="noopener noreferrer">AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection</a></div>
+      <div class="paper-title">AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection</div>
       <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span><span class="topic-badge topic-data">Data Selection</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai<sup>*</sup></strong>, He Zhu<sup>*</sup>, Zhiwen Ruan, Dongdong Zhang, Yun Chen, Peng Li, Furu Wei, Yang Liu, Guanhua Chen</div>
@@ -108,7 +108,7 @@
   <div class="paper-image-container"><img src="images/unirrm.webp" alt="UniRRM Framework Figure" width="640" height="298" loading="lazy" decoding="async"></div>
   <div class="paper-content">
     <div class="title-row">
-      <div class="paper-title"><a class="paper-title-link" href="https://openreview.net/pdf?id=laiK6TlhL2" target="_blank" rel="noopener noreferrer">UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms</a></div>
+      <div class="paper-title">UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms</div>
       <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span><span class="topic-badge topic-reward">Reward Modeling</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai</strong>, Yichao Du, Junchao Wu, Weibo Gao, Linan Yue, Longyue Wang, Weihua Luo, Derek F. Wong, Guanhua Chen</div>
@@ -132,7 +132,7 @@
   <div class="paper-image-container"><img src="images/biasscope_fig.webp" alt="BiasScope Framework Figure" width="640" height="352" loading="lazy" decoding="async"></div>
   <div class="paper-content">
     <div class="title-row">
-      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/abs/2602.09383v1" target="_blank" rel="noopener noreferrer">BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation</a></div>
+      <div class="paper-title">BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation</div>
       <div class="title-topics"><span class="topic-badge topic-judge">LLM-as-a-Judge</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai<sup>*</sup></strong>, Zhihao Ou<sup>*</sup>, Yong Wang, Longyue Wang, Jian Yang, Yun Chen, Guanhua Chen</div>
@@ -156,7 +156,7 @@
   <div class="paper-image-container"><img src="images/lager_fig.webp" alt="LAGER Framework Figure" width="640" height="350" loading="lazy" decoding="async"></div>
   <div class="paper-content">
     <div class="title-row">
-      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/abs/2508.03550" target="_blank" rel="noopener noreferrer">Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations</a></div>
+      <div class="paper-title">Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations</div>
       <div class="title-topics"><span class="topic-badge topic-judge">LLM-as-a-Judge</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai</strong>, Jianjie Zheng, Sijie Cheng, Yun Chen, Peng Li, Yang Liu, Guanhua Chen</div>
@@ -180,7 +180,7 @@
   <div class="paper-image-container"><img src="images/asft.webp" alt="ASFT Figure" width="640" height="283" loading="lazy" decoding="async"></div>
   <div class="paper-content">
     <div class="title-row">
-      <div class="paper-title"><a class="paper-title-link" href="https://arxiv.org/abs/2509.23753" target="_blank" rel="noopener noreferrer">Anchored Supervised Fine-Tuning</a></div>
+      <div class="paper-title">Anchored Supervised Fine-Tuning</div>
       <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span></div>
     </div>
     <div class="paper-authors">He Zhu<sup>*</sup>, Junyou Su<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen</div>
@@ -307,18 +307,19 @@
 </div>
 
 <h1 id="honors" class="section-title">Honors and Awards</h1>
-<ul class="modern-list dated-list">
-  <li><span class="modern-list-date">2026</span><span class="modern-list-content"><strong>Outstanding Ph.D. Student</strong>, SUSTech (Top 1 in the Department of Statistics and Data Science)</span></li>
-  <li><span class="modern-list-date">2025</span><span class="modern-list-content"><strong>Graduate Academic Scholarship (Special Class)</strong>, SUSTech (Top 20%)</span></li>
-  <li><span class="modern-list-date">2022</span><span class="modern-list-content"><strong>Sichuan Provincial First Prize</strong>, National College Student Market Research and Analysis Competition (Team Leader)</span></li>
-  <li><span class="modern-list-date">2021</span><span class="modern-list-content"><strong>Sichuan Provincial First Prize</strong>, National College Student Mathematical Modeling Competition (Team Leader)</span></li>
+<ul class="modern-list split-list">
+  <li><span class="modern-list-content"><strong>Outstanding Ph.D. Student</strong>, SUSTech (Top 1 in the Department of Statistics and Data Science)</span><span class="modern-list-date">2026</span></li>
+  <li><span class="modern-list-content"><strong>Outstanding Graduate Student</strong>, SUSTech</span><span class="modern-list-date">2025</span></li>
+  <li><span class="modern-list-content"><strong>Graduate Academic Scholarship (Special Class)</strong>, SUSTech (Top 20%)</span><span class="modern-list-date">2025</span></li>
 </ul>
 
 <h1 id="services" class="section-title">Academic Services</h1>
-<p class="service-line"><strong>Conference Reviewer:</strong> ICLR (2026, 2027), NeurIPS (2026), COLM (2026), EMNLP (2026), NAACL (2027)</p>
+<ul class="modern-list service-list">
+  <li><span class="modern-list-content"><strong>Conference Reviewer:</strong> ICLR <span class="service-years">(2026, 2027)</span><span class="service-sep" aria-hidden="true">&middot;</span>NeurIPS <span class="service-years">(2026)</span><span class="service-sep" aria-hidden="true">&middot;</span>EMNLP <span class="service-years">(2026)</span><span class="service-sep" aria-hidden="true">&middot;</span>NAACL <span class="service-years">(2027)</span><span class="service-sep" aria-hidden="true">&middot;</span>COLM <span class="service-years">(2026)</span></span></li>
+</ul>
 
 <h1 id="teaching" class="section-title">Teaching Assistantships</h1>
-<ul class="modern-list teaching-list">
+<ul class="modern-list split-list teaching-list">
   <li><span class="modern-list-content">Engineering Probability and Statistics (Undergraduate)</span><span class="modern-list-date">Fall 2026, Fall 2024</span></li>
   <li><span class="modern-list-content">Advanced Natural Language Processing (Graduate)</span><span class="modern-list-date">Fall 2025</span></li>
   <li><span class="modern-list-content">Probability Theory and Mathematical Statistics (Undergraduate)</span><span class="modern-list-date">Spring 2025</span></li>
