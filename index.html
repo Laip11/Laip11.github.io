@@ -1020,9 +1020,14 @@
       line-height: 1.55;
     }
 
-    .paper-authors strong {
+    .paper-authors strong,
+    .mini-card-authors strong {
       color: var(--primary-text);
       font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--c-accent);
+      text-decoration-thickness: 1.25px;
+      text-underline-offset: 2px;
     }
 
     .paper-authors sup,
@@ -1179,10 +1184,6 @@
       font-size: 0.85rem;
       color: var(--secondary-text);
       line-height: 1.5;
-    }
-
-    .mini-card-authors strong {
-      color: var(--primary-text);
     }
 
     .mini-card-status {
