@@ -160,12 +160,31 @@
     }
 
     .site-nav {
+      position: relative;
       width: 100%;
       background: rgba(255, 255, 255, 0.94);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
       padding: 6px 10px;
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background: var(--c-accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .scroll-progress.is-active {
+      opacity: 0.85;
     }
 
     .nav-inner {
@@ -361,6 +380,8 @@
       font-weight: 500;
       line-height: 1.45;
       color: var(--secondary-text);
+      cursor: pointer;
+      transition: color 0.18s ease, transform 0.18s ease;
     }
 
     .profile-focus-list li::before {
@@ -372,6 +393,26 @@
       height: 4px;
       border-radius: 50%;
       background: var(--c-accent);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .profile-focus-list li[data-pillar="reward"]::before {
+      background: var(--c-rose);
+    }
+
+    .profile-focus-list li[data-pillar="ideation"]::before {
+      background: #6d28d9;
+    }
+
+    .profile-focus-list li.is-active,
+    .profile-focus-list li:hover {
+      color: var(--primary-text);
+      transform: translateX(2px);
+    }
+
+    .profile-focus-list li.is-active::before,
+    .profile-focus-list li:hover::before {
+      transform: scale(1.45);
     }
 
     .quick-links {
@@ -419,14 +460,22 @@
       background: rgba(37, 99, 235, 0.07);
     }
 
-    .icon-openreview:hover {
-      color: #9f1239;
-      background: rgba(159, 18, 57, 0.07);
-    }
-
     .icon-github:hover {
       color: #111827;
       background: rgba(17, 24, 39, 0.07);
+    }
+
+    .icon-cv-text {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .icon-cv:hover {
+      color: #4338ca;
+      background: rgba(67, 56, 202, 0.07);
     }
 
     .icon-email:hover {
@@ -763,10 +812,11 @@
 
     .modern-list-date,
     .exp-date {
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      font-weight: 400;
-      color: var(--c-gray-blue);
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--c-slate);
       white-space: nowrap;
     }
 
@@ -844,11 +894,26 @@
       display: none;
     }
 
+    @keyframes cardFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .paper-card.is-entering {
+      animation: cardFadeSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     .paper-card {
       display: flex;
       flex-direction: row;
       align-items: flex-start;
-      gap: 18px;
+      gap: 20px;
       padding: 10px 12px;
       margin: 0 -12px;
       box-shadow: inset 0 0 0 transparent;
@@ -866,13 +931,60 @@
     }
 
     .paper-image-container {
-      flex: 0 0 180px;
+      flex: 0 0 220px;
+      position: relative;
+      overflow: visible;
+      cursor: zoom-in;
+    }
+
+    .paper-image-frame {
       border-radius: 4px;
-      border: 1px solid rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       overflow: hidden;
       background: var(--c-paper);
-      cursor: zoom-in;
-      position: relative;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    .venue-ribbon {
+      position: absolute;
+      top: 7px;
+      left: -6px;
+      z-index: 2;
+      padding: 2px 9px;
+      background: var(--c-ink);
+      color: #ffffff;
+      border-radius: 2px;
+      box-shadow: 0 2px 6px rgba(17, 20, 24, 0.22);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .paper-image-container::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      z-index: 2;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231d3f5e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3Cpath d='M11 8v6M8 11h6'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .paper-image-container:hover::after,
+    .paper-image-container:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .paper-image-container img {
@@ -918,48 +1030,33 @@
       line-height: 0;
     }
 
+    .paper-tldr {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--secondary-text);
+      line-height: 1.5;
+      margin: 5px 0 2px;
+      padding: 4px 10px;
+      border-left: 2.5px solid var(--c-accent);
+      background: #f6f9fd;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .tldr-label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--c-ink);
+      margin-right: 6px;
+    }
+
     .paper-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 14px;
       margin-top: 4px;
-    }
-
-    .paper-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .conf-badge {
-      font-size: 0.96rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--c-rose);
-      cursor: default;
-    }
-
-    .ccf-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0 6px;
-      background: #eaf1fa;
-      border: 1px solid #c6daf0;
-      border-radius: 3px;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--c-ink);
-      cursor: default;
-    }
-
-    .ccf-badge.ccf-b {
-      background: #f3f5f8;
-      border-color: #dce3ec;
-      color: #4f5d6b;
     }
 
     .title-row {
@@ -1010,12 +1107,6 @@
       background: #fdf2f8;
       border-color: #f5c6db;
       color: #9d174d;
-    }
-
-    .topic-judge {
-      background: #f5f3ff;
-      border-color: #ddd6fe;
-      color: #5b21b6;
     }
 
     .topic-data {
@@ -1129,8 +1220,18 @@
       color: var(--c-ink);
     }
 
+    @keyframes statusPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(45, 95, 139, 0.34);
+      }
+      55% {
+        box-shadow: 0 0 0 4.5px rgba(45, 95, 139, 0);
+      }
+    }
+
     .status-review::before {
       background: var(--c-accent);
+      animation: statusPulse 3s ease-out infinite;
     }
 
     .status-prep {
@@ -1210,9 +1311,10 @@
 
     /* Academic Services */
     .service-years {
-      font-size: 0.92rem;
-      font-weight: 400;
-      color: var(--c-gray-blue);
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--c-slate);
     }
 
     .service-sep {
@@ -1237,7 +1339,22 @@
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .footer-metric {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--c-slate);
+    }
+
+    .footer-metric::before {
+      content: "\00B7";
+      margin-right: 12px;
+      color: var(--line-strong);
+      font-family: var(--font-body);
     }
 
     .site-footer a {
@@ -1285,6 +1402,12 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      transform: scale(0.96);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .figure-lightbox.is-open .lightbox-dialog {
+      transform: scale(1);
     }
 
     .lightbox-close {
@@ -1529,6 +1652,17 @@
         padding-left: 48px;
         text-align: left;
       }
+
+      .split-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .split-list .modern-list-date {
+        text-align: left;
+        font-size: 0.85rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1539,7 +1673,12 @@
       .quick-link:hover,
       .icon-link:hover,
       .paper-card:hover .paper-image-container img,
-      .profile-avatar:hover {
+      .profile-avatar:hover,
+      .profile-focus-list li.is-active,
+      .profile-focus-list li:hover,
+      .profile-focus-list li.is-active::before,
+      .profile-focus-list li:hover::before,
+      .lightbox-dialog {
         transform: none;
       }
 
@@ -1547,8 +1686,18 @@
       .icon-link::after,
       .pillar-item,
       .focus-inline,
-      .figure-lightbox {
+      .profile-focus-list li,
+      .profile-focus-list li::before,
+      .paper-image-container::after,
+      .scroll-progress,
+      .figure-lightbox,
+      .lightbox-dialog {
         transition: none;
+      }
+
+      .status-review::before,
+      .paper-card.is-entering {
+        animation: none;
       }
 
       .reveal {
@@ -1652,12 +1801,13 @@
           <a href="#teaching">Teaching</a>
         </div>
       </div>
+      <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
     </nav>
   </div>
 
   <div class="page-layout">
     <aside class="profile-sidebar">
-      <header class="profile-header" id="profile-header" data-source-digest="23b5a54c">
+      <header class="profile-header" id="profile-header" data-source-digest="5be76d75">
 <img class="profile-avatar" src="images/1.webp" alt="Peng Lai avatar" width="256" height="256" fetchpriority="high" decoding="async">
 <div class="profile-info">
   <h1 class="profile-name">Peng Lai (赖鹏)</h1>
@@ -1666,20 +1816,20 @@
   <div class="profile-focus" aria-label="Research Focus">
     <span class="profile-focus-label">Research Focus</span>
     <ul class="profile-focus-list">
-      <li>Agentic Learning</li>
-      <li>Reward Modeling</li>
-      <li>Scientific Ideation</li>
+      <li data-pillar="agentic" tabindex="0">Agentic Learning</li>
+      <li data-pillar="reward" tabindex="0">Reward Modeling</li>
+      <li data-pillar="ideation" tabindex="0">Scientific Ideation</li>
     </ul>
   </div>
   <div class="quick-links icon-links" aria-label="Profile Links">
     <a class="icon-link icon-scholar" href="https://scholar.google.com/citations?user=20r-yPwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" data-tooltip="Google Scholar">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
     </a>
-    <a class="icon-link icon-openreview" href="https://openreview.net/profile?id=~Peng_Lai3" target="_blank" rel="noopener noreferrer" aria-label="OpenReview" data-tooltip="OpenReview">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
-    </a>
     <a class="icon-link icon-github" href="https://github.com/Laip11" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a class="icon-link icon-cv" href="CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Curriculum Vitae (PDF)" data-tooltip="CV (PDF)">
+      <span class="icon-cv-text" aria-hidden="true">CV</span>
     </a>
     <a class="icon-link icon-email" href="mailto:12631205@mail.sustech.edu.cn" aria-label="Email: 12631205@mail.sustech.edu.cn" data-tooltip="12631205@mail.sustech.edu.cn">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -1692,11 +1842,11 @@
       </header>
     </aside>
     <main class="main-container">
-      <div id="main-content" data-source-digest="bf8f75af">
+      <div id="main-content" data-source-digest="e830dbba">
 <h1 id="about-me" class="section-title">About Me</h1>
 
 <p class="lead">
-  I am an integrated M.Phil.-Ph.D. student (Mathematics to Computer Science) at
+  I am a Ph.D. student in Computer Science at
   <strong>Southern University of Science and Technology (SUSTech)</strong>, advised by
   Prof. <a href="https://ghchen.me/" target="_blank" rel="noopener noreferrer">Guanhua Chen</a>.
   Previously, I interned as a researcher at <strong>Alibaba Token Hub</strong> and <strong>Alibaba International Digital Commerce</strong>.
@@ -1734,11 +1884,11 @@
 
 <h1 id="news" class="section-title">News</h1>
 <ul class="modern-list dated-list">
-  <li><span class="modern-list-date">2026.11</span><span class="modern-list-content">🎉 Our survey <a href="https://arxiv.org/abs/2606.09032" target="_blank" rel="noopener noreferrer">Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents</a> accepted to <strong>IEEE Transactions on Systems, Man, and Cybernetics: Systems</strong> (JCR Q1). Congratulations to all coauthors!</span></li>
+  <li><span class="modern-list-date">2026.11</span><span class="modern-list-content">🎉 Our survey <a href="https://arxiv.org/pdf/2606.09032" target="_blank" rel="noopener noreferrer">Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents</a> accepted to <strong>IEEE Transactions on Systems, Man, and Cybernetics: Systems</strong>. Congratulations to all coauthors!</span></li>
   <li><span class="modern-list-date">2026.08</span><span class="modern-list-content">🎉 <a href="https://arxiv.org/pdf/2609.05899" target="_blank" rel="noopener noreferrer">AlignDiff</a> accepted to <strong>EMNLP 2026 Findings</strong>. Congratulations to all coauthors!</span></li>
-  <li><span class="modern-list-date">2026.05</span><span class="modern-list-content">🎉 <a href="https://openreview.net/forum?id=laiK6TlhL2" target="_blank" rel="noopener noreferrer">UniRRM</a> accepted to <strong>ICML 2026</strong>. Congratulations to all coauthors!</span></li>
-  <li><span class="modern-list-date">2026.01</span><span class="modern-list-content">🎉 <a href="https://arxiv.org/abs/2602.09383v1" target="_blank" rel="noopener noreferrer">BiasScope</a> and <a href="https://arxiv.org/abs/2509.23753" target="_blank" rel="noopener noreferrer">ASFT</a> accepted to <strong>ICLR 2026</strong>. Congratulations to all coauthors!</span></li>
-  <li><span class="modern-list-date">2025.09</span><span class="modern-list-content">🎉 <a href="https://arxiv.org/abs/2508.03550" target="_blank" rel="noopener noreferrer">LAGER</a> accepted to <strong>NeurIPS 2025</strong>. Congratulations to all coauthors!</span></li>
+  <li><span class="modern-list-date">2026.05</span><span class="modern-list-content">🎉 <a href="https://openreview.net/pdf?id=laiK6TlhL2" target="_blank" rel="noopener noreferrer">UniRRM</a> accepted to <strong>ICML 2026</strong>. Congratulations to all coauthors!</span></li>
+  <li><span class="modern-list-date">2026.01</span><span class="modern-list-content">🎉 <a href="https://arxiv.org/pdf/2602.09383v1" target="_blank" rel="noopener noreferrer">BiasScope</a> and <a href="https://arxiv.org/pdf/2509.23753" target="_blank" rel="noopener noreferrer">ASFT</a> accepted to <strong>ICLR 2026</strong>. Congratulations to all coauthors!</span></li>
+  <li><span class="modern-list-date">2025.09</span><span class="modern-list-content">🎉 <a href="https://arxiv.org/pdf/2508.03550" target="_blank" rel="noopener noreferrer">LAGER</a> accepted to <strong>NeurIPS 2025</strong>. Congratulations to all coauthors!</span></li>
 </ul>
 
 <h1 id="publications" class="section-title">Publications</h1>
@@ -1752,17 +1902,17 @@
 
 <div id="published-papers" class="is-selected-only">
 <div class="paper-card" data-author-rank="3" data-year="2026">
-  <div class="paper-image-container"><img src="images/twm_survey.webp" alt="Text World Model lifecycle figure" width="640" height="262" loading="lazy" decoding="async"></div>
+  <div class="paper-image-container"><span class="venue-ribbon">IEEE TSMC</span><div class="paper-image-frame"><img src="images/twm_survey.webp" alt="Text World Model lifecycle figure" width="640" height="262" loading="lazy" decoding="async"></div></div>
   <div class="paper-content">
     <div class="title-row">
       <div class="paper-title">Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents</div>
       <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span></div>
     </div>
     <div class="paper-authors">Yixia Li, Hongru Wang<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, Zhiwen Ruan<sup>*</sup>, He Zhu<sup>*</sup>, Youxin Zhu, Ganlong Zhao, Minda Hu, Yun Chen, Sibei Yang, Peng Li, Jeff Z. Pan, Jia Pan, Guanhua Chen, Yang Liu, Guanbin Li</div>
+    <div class="paper-tldr"><span class="tldr-label">TL;DR</span>Systematically surveys text world models for LLM agents across foundations, construction paradigms, training/inference applications, and evaluation.</div>
     <div class="paper-footer">
-      <div class="paper-meta"><span class="conf-badge">IEEE TSMC: Systems</span><span class="ccf-badge ccf-b">CCF-B</span></div>
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2606.09032" class="quick-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://arxiv.org/pdf/2606.09032" class="quick-link" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
           Paper
         </a>
@@ -1776,15 +1926,15 @@
 </div>
 
 <div class="paper-card" data-selected="true" data-author-rank="1" data-year="2026">
-  <div class="paper-image-container"><img src="images/aligndiff.webp" alt="AlignDiff Framework Figure" width="640" height="246" loading="lazy" decoding="async"></div>
+  <div class="paper-image-container"><span class="venue-ribbon">EMNLP 2026 Findings</span><div class="paper-image-frame"><img src="images/aligndiff.webp" alt="AlignDiff Framework Figure" width="640" height="246" loading="lazy" decoding="async"></div></div>
   <div class="paper-content">
     <div class="title-row">
       <div class="paper-title">AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection</div>
       <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span><span class="topic-badge topic-data">Data Selection</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai<sup>*</sup></strong>, He Zhu<sup>*</sup>, Zhiwen Ruan, Dongdong Zhang, Yun Chen, Peng Li, Furu Wei, Yang Liu, Guanhua Chen</div>
+    <div class="paper-tldr"><span class="tldr-label">TL;DR</span>Filters preference data using model-intrinsic positive/inverse signals and NLL-gap difficulty prioritization to consistently improve LLM alignment.</div>
     <div class="paper-footer">
-      <div class="paper-meta"><span class="conf-badge">Findings of EMNLP 2026</span></div>
       <div class="paper-links">
         <a href="https://arxiv.org/pdf/2609.05899" class="quick-link" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
@@ -1800,15 +1950,15 @@
 </div>
 
 <div class="paper-card" data-selected="true" data-author-rank="1" data-year="2026">
-  <div class="paper-image-container"><img src="images/unirrm.webp" alt="UniRRM Framework Figure" width="640" height="298" loading="lazy" decoding="async"></div>
+  <div class="paper-image-container"><span class="venue-ribbon">ICML 2026</span><div class="paper-image-frame"><img src="images/unirrm.webp" alt="UniRRM Framework Figure" width="640" height="298" loading="lazy" decoding="async"></div></div>
   <div class="paper-content">
     <div class="title-row">
       <div class="paper-title">UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms</div>
       <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span><span class="topic-badge topic-reward">Reward Modeling</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai</strong>, Yichao Du, Junchao Wu, Weibo Gao, Linan Yue, Longyue Wang, Weihua Luo, Derek F. Wong, Guanhua Chen</div>
+    <div class="paper-tldr"><span class="tldr-label">TL;DR</span>Introduces MixReward (103 languages) and a unified reasoning reward model with dynamic, instruction-adaptive criteria across evaluation paradigms.</div>
     <div class="paper-footer">
-      <div class="paper-meta"><span class="conf-badge">ICML 2026</span><span class="ccf-badge">CCF-A</span></div>
       <div class="paper-links">
         <a href="https://openreview.net/pdf?id=laiK6TlhL2" class="quick-link" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
@@ -1824,17 +1974,17 @@
 </div>
 
 <div class="paper-card" data-selected="true" data-author-rank="1" data-year="2026">
-  <div class="paper-image-container"><img src="images/biasscope_fig.webp" alt="BiasScope Framework Figure" width="640" height="352" loading="lazy" decoding="async"></div>
+  <div class="paper-image-container"><span class="venue-ribbon">ICLR 2026</span><div class="paper-image-frame"><img src="images/biasscope_fig.webp" alt="BiasScope Framework Figure" width="640" height="352" loading="lazy" decoding="async"></div></div>
   <div class="paper-content">
     <div class="title-row">
       <div class="paper-title">BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation</div>
-      <div class="title-topics"><span class="topic-badge topic-judge">LLM-as-a-Judge</span></div>
+      <div class="title-topics"><span class="topic-badge topic-reward">Reward Modeling</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai<sup>*</sup></strong>, Zhihao Ou<sup>*</sup>, Yong Wang, Longyue Wang, Jian Yang, Yun Chen, Guanhua Chen</div>
+    <div class="paper-tldr"><span class="tldr-label">TL;DR</span>Automates discovery of unknown biases in LLM-as-a-Judge and introduces JudgeBench-Pro, where even frontier evaluators exceed 50% error rates.</div>
     <div class="paper-footer">
-      <div class="paper-meta"><span class="conf-badge">ICLR 2026</span><span class="ccf-badge">CCF-A</span></div>
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2602.09383v1" class="quick-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://arxiv.org/pdf/2602.09383v1" class="quick-link" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
           Paper
         </a>
@@ -1848,17 +1998,17 @@
 </div>
 
 <div class="paper-card" data-selected="true" data-author-rank="1" data-year="2025">
-  <div class="paper-image-container"><img src="images/lager_fig.webp" alt="LAGER Framework Figure" width="640" height="350" loading="lazy" decoding="async"></div>
+  <div class="paper-image-container"><span class="venue-ribbon">NeurIPS 2025</span><div class="paper-image-frame"><img src="images/lager_fig.webp" alt="LAGER Framework Figure" width="640" height="350" loading="lazy" decoding="async"></div></div>
   <div class="paper-content">
     <div class="title-row">
       <div class="paper-title">Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations</div>
-      <div class="title-topics"><span class="topic-badge topic-judge">LLM-as-a-Judge</span></div>
+      <div class="title-topics"><span class="topic-badge topic-reward">Reward Modeling</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai</strong>, Jianjie Zheng, Sijie Cheng, Yun Chen, Peng Li, Yang Liu, Guanhua Chen</div>
+    <div class="paper-tldr"><span class="tldr-label">TL;DR</span>A plug-and-play method aggregating cross-layer score-token logits from frozen LLMs to boost human alignment by up to 7.5% without extra reasoning.</div>
     <div class="paper-footer">
-      <div class="paper-meta"><span class="conf-badge">NeurIPS 2025</span><span class="ccf-badge">CCF-A</span></div>
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2508.03550" class="quick-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://arxiv.org/pdf/2508.03550" class="quick-link" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
           Paper
         </a>
@@ -1872,17 +2022,17 @@
 </div>
 
 <div class="paper-card" data-author-rank="3" data-year="2026">
-  <div class="paper-image-container"><img src="images/asft.webp" alt="ASFT Figure" width="640" height="283" loading="lazy" decoding="async"></div>
+  <div class="paper-image-container"><span class="venue-ribbon">ICLR 2026</span><div class="paper-image-frame"><img src="images/asft.webp" alt="ASFT Figure" width="640" height="283" loading="lazy" decoding="async"></div></div>
   <div class="paper-content">
     <div class="title-row">
       <div class="paper-title">Anchored Supervised Fine-Tuning</div>
       <div class="title-topics"><span class="topic-badge topic-posttrain">Post-Training</span></div>
     </div>
     <div class="paper-authors">He Zhu<sup>*</sup>, Junyou Su<sup>*</sup>, <strong>Peng Lai<sup>*</sup></strong>, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen</div>
+    <div class="paper-tldr"><span class="tldr-label">TL;DR</span>Stabilizes dynamic fine-tuning with lightweight KL anchoring via a reward-weighted regression lens, outperforming SFT and DFT across reasoning, medicine, and code.</div>
     <div class="paper-footer">
-      <div class="paper-meta"><span class="conf-badge">ICLR 2026</span><span class="ccf-badge">CCF-A</span></div>
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2509.23753" class="quick-link" target="_blank" rel="noopener noreferrer">
+        <a href="https://arxiv.org/pdf/2509.23753" class="quick-link" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
           Paper
         </a>
@@ -1982,8 +2132,21 @@
       </div>
     </div>
     <div class="intern-card-meta">
-      <span class="intern-role">Integrated M.Phil.-Ph.D.</span>
-      <span class="exp-date">2024 - Present</span>
+      <span class="intern-role">Ph.D. in Computer Science</span>
+      <span class="exp-date">2026.09 - 2029.06 (Expected)</span>
+    </div>
+  </div>
+  <div class="intern-card">
+    <div class="intern-card-top">
+      <img class="intern-logo" src="images/logo-sustech.webp" alt="Southern University of Science and Technology logo" width="40" height="40" loading="lazy" decoding="async">
+      <div class="intern-org">
+        <div class="intern-company">Southern University of Science and Technology</div>
+        <div class="intern-dept">Department of Statistics and Data Science</div>
+      </div>
+    </div>
+    <div class="intern-card-meta">
+      <span class="intern-role">M.S. in Mathematics</span>
+      <span class="exp-date">2024.09 - 2026.09</span>
     </div>
   </div>
   <div class="intern-card">
@@ -1996,7 +2159,7 @@
     </div>
     <div class="intern-card-meta">
       <span class="intern-role">B.Sc. in Statistics</span>
-      <span class="exp-date">2020 - 2024</span>
+      <span class="exp-date">2020.09 - 2024.06</span>
     </div>
   </div>
 </div>
@@ -2023,7 +2186,8 @@
       <footer class="site-footer">
         <span>&copy; 2026 Peng Lai</span>
         <div class="footer-links">
-          <span>Last updated Dec 2026</span>
+          <span id="last-updated">Last updated Dec 6, 2026</span>
+          <span id="visit-count" class="footer-metric" hidden></span>
           <a href="#" id="back-to-top">Back to top &uarr;</a>
         </div>
       </footer>
@@ -2346,12 +2510,40 @@
         }
       });
 
-      const setFilter = (filter, updateHash = true) => {
+      const setFilter = (filter, updateHash = true, animate = false) => {
         const isSelectedOnly = filter === "selected";
+        const previouslyHidden = animate
+          ? new Set(Array.from(allCards).filter((c) => getComputedStyle(c).display === "none"))
+          : null;
+
         container.classList.toggle("is-selected-only", isSelectedOnly);
         if (filter === "all") {
           sortPaperCards(container);
         }
+
+        if (animate) {
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const visibleCards = Array.from(container.querySelectorAll(".paper-card")).filter(
+            (c) => getComputedStyle(c).display !== "none"
+          );
+          const toAnimate = previouslyHidden && previouslyHidden.size > 0
+            ? visibleCards.filter((c) => previouslyHidden.has(c))
+            : visibleCards;
+
+          toAnimate.forEach((card, idx) => {
+            card.classList.add("is-visible");
+            if (reducedMotion) return;
+            card.classList.remove("is-entering");
+            card.style.animationDelay = `${Math.min(idx, 4) * 35}ms`;
+            void card.offsetWidth;
+            card.classList.add("is-entering");
+            card.addEventListener("animationend", () => {
+              card.classList.remove("is-entering");
+              card.style.animationDelay = "";
+            }, { once: true });
+          });
+        }
+
         buttons.forEach((button) => {
           const active = button.dataset.filter === filter;
           button.classList.toggle("is-active", active);
@@ -2365,7 +2557,7 @@
 
       paperFilterApply = setFilter;
       buttons.forEach((button) => {
-        button.addEventListener("click", () => setFilter(button.dataset.filter));
+        button.addEventListener("click", () => setFilter(button.dataset.filter, true, true));
       });
 
       setFilter(getPaperFilterFromHash(), false);
@@ -2516,28 +2708,139 @@
       });
     }
 
+    let scrollProgressBound = false;
+
+    function initScrollProgress() {
+      const bar = document.getElementById("scroll-progress");
+      if (!bar || scrollProgressBound) return;
+      scrollProgressBound = true;
+
+      let ticking = false;
+      const update = () => {
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        bar.classList.toggle("is-active", window.scrollY > 12);
+        ticking = false;
+      };
+
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      update();
+    }
+
     function initResearchShowcase() {
       const showcase = document.querySelector(".research-showcase");
-      if (!showcase || showcase.dataset.bound === "true") return;
-      showcase.dataset.bound = "true";
+      if (!showcase) return;
 
       const inlineTerms = Array.from(showcase.querySelectorAll(".focus-inline[data-pillar]"));
       const items = Array.from(showcase.querySelectorAll(".pillar-item[data-pillar]"));
+      const sidebarItems = Array.from(document.querySelectorAll(".profile-focus-list li[data-pillar]"));
       if (inlineTerms.length === 0 || items.length === 0) return;
 
       const setActivePillar = (pillar) => {
         showcase.classList.toggle("has-active", Boolean(pillar));
         inlineTerms.forEach((n) => n.classList.toggle("is-active", n.dataset.pillar === pillar));
         items.forEach((c) => c.classList.toggle("is-active", c.dataset.pillar === pillar));
+        sidebarItems.forEach((s) => s.classList.toggle("is-active", s.dataset.pillar === pillar));
       };
 
-      [...inlineTerms, ...items].forEach((el) => {
+      [...inlineTerms, ...items, ...sidebarItems].forEach((el) => {
+        if (el.dataset.pillarBound === "true") return;
+        el.dataset.pillarBound = "true";
         const pillar = el.dataset.pillar;
         el.addEventListener("mouseenter", () => setActivePillar(pillar));
         el.addEventListener("focus", () => setActivePillar(pillar));
         el.addEventListener("mouseleave", () => setActivePillar(null));
         el.addEventListener("blur", () => setActivePillar(null));
       });
+
+      sidebarItems.forEach((el) => {
+        if (el.dataset.pillarClickBound === "true") return;
+        el.dataset.pillarClickBound = "true";
+        const pillar = el.dataset.pillar;
+        const jumpToShowcase = () => {
+          const aboutHeading = document.getElementById("about-me");
+          if (aboutHeading) {
+            const rect = showcase.getBoundingClientRect();
+            if (rect.top < 40 || rect.bottom > window.innerHeight) {
+              aboutHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+          setActivePillar(pillar);
+        };
+        el.addEventListener("click", jumpToShowcase);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            jumpToShowcase();
+          }
+        });
+      });
+    }
+
+    let footerMetaLoaded = false;
+
+    function initFooterMeta() {
+      if (footerMetaLoaded || !window.location.protocol.startsWith("http")) return;
+      footerMetaLoaded = true;
+
+      const updatedEl = document.getElementById("last-updated");
+      if (updatedEl) {
+        const cacheKey = "gh_last_updated_v1";
+        let cached = null;
+        try {
+          const raw = sessionStorage.getItem(cacheKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Date.now() - parsed.ts < 600000 && parsed.label) cached = parsed.label;
+          }
+        } catch {}
+
+        if (cached) {
+          updatedEl.textContent = `Last updated ${cached}`;
+        } else {
+          fetch("https://api.github.com/repos/Laip11/Laip11.github.io/commits/main", {
+            headers: { Accept: "application/vnd.github+json" },
+          })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((data) => {
+              const iso = data?.commit?.committer?.date || data?.commit?.author?.date;
+              if (!iso) return;
+              const date = new Date(iso);
+              if (Number.isNaN(date.getTime())) return;
+              const label = date.toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              });
+              updatedEl.textContent = `Last updated ${label}`;
+              try {
+                sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), label }));
+              } catch {}
+            })
+            .catch(() => {});
+        }
+      }
+
+      const visitEl = document.getElementById("visit-count");
+      if (visitEl) {
+        fetch("https://llllp.goatcounter.com/counter/TOTAL.json")
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            const count = data?.count;
+            if (!count) return;
+            visitEl.textContent = `${count} views`;
+            visitEl.hidden = false;
+          })
+          .catch(() => {});
+      }
     }
 
     function initPage() {
@@ -2548,6 +2851,8 @@
       initFigureLightbox();
       initScrollReveal();
       initNavObserver();
+      initScrollProgress();
+      initFooterMeta();
     }
 
     initPage();
@@ -2557,7 +2862,10 @@
         syncFragmentIfChanged("content/profile.md", document.getElementById("profile-header"), false),
         syncFragmentIfChanged("content/main.md", document.getElementById("main-content"), true),
       ]).then(([profileChanged, mainChanged]) => {
-        if (profileChanged) initWechatCopy();
+        if (profileChanged) {
+          initWechatCopy();
+          initResearchShowcase();
+        }
         if (mainChanged) initPage();
       });
     }
