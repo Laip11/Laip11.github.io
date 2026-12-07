@@ -150,7 +150,7 @@
       font-weight: 700;
     }
 
-    /* Sticky Navigation */
+    /* Top Sticky Navigation (Site-level) */
     .nav-layout {
       position: sticky;
       top: 0;
@@ -184,7 +184,7 @@
     }
 
     .scroll-progress.is-active {
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .nav-inner {
@@ -192,7 +192,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 38px;
+      min-height: 36px;
       padding: 0 6px;
     }
 
@@ -227,48 +227,88 @@
       transform: scale(1.08);
     }
 
-    .nav-links {
+    .top-nav-links {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      flex-wrap: nowrap;
-      gap: 2px;
-      min-width: 0;
+      gap: 6px;
     }
 
-    .nav-links a {
+    .top-nav-links a {
       position: relative;
-      padding: 5px 8px;
-      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--muted-text);
       text-decoration: none;
       white-space: nowrap;
-      transition: color 0.18s ease;
+      transition: color 0.16s ease, background-color 0.16s ease;
     }
 
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 8px;
-      right: 8px;
-      bottom: 1px;
-      height: 1px;
-      background: var(--c-accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.22s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
+    .top-nav-links a:hover {
       color: var(--c-ink);
+      background: #f5f8fc;
       text-decoration: none;
     }
 
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      transform: scaleX(1);
+    .top-nav-links a.is-current {
+      color: var(--c-ink);
+      font-weight: 700;
+    }
+
+    .top-nav-links a.is-current::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 1px;
+      height: 1.5px;
+      background: var(--c-accent);
+      border-radius: 1px;
+    }
+
+    /* Sidebar Section Navigation */
+    .side-nav {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .side-nav .nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .side-nav .nav-links a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--muted-text);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .side-nav .nav-links a:hover {
+      color: var(--primary-text);
+      background: #f8fafd;
+      text-decoration: none;
+    }
+
+    .side-nav .nav-links a.active {
+      color: var(--c-ink);
+      font-weight: 700;
+      background: #f1f6fc;
     }
 
     /* Two-column Page Layout */
@@ -278,14 +318,21 @@
       gap: 56px;
       align-items: start;
       width: min(calc(100% - 32px), var(--max-width));
-      margin: 26px auto 40px;
+      margin: 24px auto 40px;
     }
 
     .profile-sidebar {
       position: sticky;
-      top: clamp(96px, 12vh, 132px);
-      margin-top: 28px;
+      top: 68px;
+      margin-top: 2px;
       min-width: 0;
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .profile-sidebar::-webkit-scrollbar {
+      display: none;
     }
 
     .main-container {
@@ -299,13 +346,13 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 14px;
-      padding: 4px 0 12px;
+      gap: 12px;
+      padding: 2px 0 8px;
     }
 
     .profile-avatar {
-      width: 120px;
-      height: 120px;
+      width: 112px;
+      height: 112px;
       object-fit: cover;
       border-radius: 50%;
       box-shadow: 0 0 0 1px var(--line);
@@ -1323,6 +1370,285 @@
       margin: 0 6px;
     }
 
+    /* Embedded Research Blog View */
+    .blog-view[hidden],
+    #main-content[hidden] {
+      display: none;
+    }
+
+    .blog-view {
+      animation: cardFadeSlide 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .blog-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--primary-text);
+      margin: 0 0 10px;
+      padding: 0;
+    }
+
+    .blog-heading::before {
+      content: "BLOG";
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--c-accent);
+      opacity: 0.85;
+      letter-spacing: 0.04em;
+      transform: translateY(1px);
+      flex-shrink: 0;
+    }
+
+    .blog-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line-strong) 0%, var(--line) 55%, rgba(226, 232, 240, 0) 100%);
+      margin-left: 4px;
+    }
+
+    .blog-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .blog-search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .blog-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      max-width: 360px;
+    }
+
+    .blog-search-wrap svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--c-gray-blue);
+      pointer-events: none;
+    }
+
+    .blog-search-input {
+      width: 100%;
+      padding: 6px 10px 6px 30px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fafbfd;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--primary-text);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .blog-search-input:focus {
+      outline: none;
+      border-color: var(--c-accent);
+      background: #ffffff;
+    }
+
+    .blog-count {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--c-gray-blue);
+      white-space: nowrap;
+    }
+
+    .blog-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .blog-tag-btn {
+      padding: 2px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--muted-text);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .blog-tag-btn:hover {
+      color: var(--c-ink);
+      border-color: var(--accent-border);
+      background: #f6f9fd;
+    }
+
+    .blog-tag-btn.is-active {
+      color: #ffffff;
+      border-color: var(--c-ink);
+      background: var(--c-ink);
+    }
+
+    .blog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px;
+      margin: 0 -12px;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: inset 0 0 0 transparent;
+      transition: box-shadow 0.2s ease, background-color 0.16s ease;
+    }
+
+    .blog-card:last-child {
+      border-bottom: none;
+    }
+
+    .blog-card:hover {
+      box-shadow: inset 2px 0 0 var(--c-accent);
+      background: #fafcff;
+      text-decoration: none;
+    }
+
+    .blog-card-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--c-slate);
+    }
+
+    .blog-status {
+      color: var(--c-accent);
+      font-weight: 600;
+    }
+
+    .blog-card-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-text);
+      line-height: 1.42;
+      transition: color 0.16s ease;
+    }
+
+    .blog-card:hover .blog-card-title {
+      color: var(--c-ink);
+    }
+
+    .blog-card-summary {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--secondary-text);
+      line-height: 1.6;
+    }
+
+    .blog-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .blog-card-tag {
+      padding: 1px 7px;
+      border-radius: 3px;
+      border: 1px solid #dbe6f2;
+      background: #f4f8fd;
+      font-size: 0.73rem;
+      color: var(--c-ink);
+    }
+
+    .blog-empty {
+      margin: 16px 0;
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
+    .blog-reader[hidden],
+    .blog-catalog[hidden] {
+      display: none;
+    }
+
+    .blog-reader-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 0 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .blog-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--c-ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .blog-back-btn:hover {
+      background: #f4f8fd;
+      border-color: var(--accent-border);
+    }
+
+    .blog-open-full {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted-text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .blog-open-full:hover {
+      color: var(--c-ink);
+      text-decoration: underline;
+    }
+
+    .blog-reader-loading {
+      padding: 28px 0;
+      font-size: 0.88rem;
+      color: var(--muted-text);
+    }
+
+    .blog-reader-frame {
+      display: block;
+      width: 100%;
+      min-height: 75vh;
+      border: none;
+      background: #ffffff;
+    }
+
     /* Footer */
     .site-footer {
       display: flex;
@@ -1483,6 +1809,37 @@
       .profile-sidebar {
         position: static;
         margin-top: 0;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .side-nav {
+        margin: -6px 0 16px;
+        padding: 8px 0;
+        border-top: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .side-nav .nav-links {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
+        padding-right: 16px;
+      }
+
+      .side-nav .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .side-nav .nav-links a {
+        width: auto;
+        border-radius: 5px;
+        padding: 4px 9px;
       }
 
       .profile-header {
@@ -1543,28 +1900,6 @@
 
       .site-nav {
         padding: 4px 6px;
-      }
-
-      .nav-inner {
-        padding: 0 6px;
-      }
-
-      .nav-brand span {
-        display: none;
-      }
-
-      .nav-links {
-        justify-content: flex-start;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
-        mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
-        padding-right: 14px;
-      }
-
-      .nav-links::-webkit-scrollbar {
-        display: none;
       }
 
       .page-layout {
@@ -1683,7 +2018,7 @@
         transform: none;
       }
 
-      .nav-links a::after,
+      .side-nav .nav-links a,
       .icon-link::after,
       .pillar-item,
       .focus-inline,
@@ -1719,6 +2054,8 @@
 
     @media print {
       .nav-layout,
+      .side-nav,
+      .scroll-progress,
       .paper-toggle,
       .figure-lightbox,
       .skip-link {
@@ -1732,6 +2069,37 @@
       .profile-sidebar {
         position: static;
         margin-top: 0;
+        max-height: none;
+        overflow: visible;
+      }
+
+      .side-nav {
+        margin: -6px 0 16px;
+        padding: 8px 0;
+        border-top: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .side-nav .nav-links {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
+        padding-right: 16px;
+      }
+
+      .side-nav .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .side-nav .nav-links a {
+        width: auto;
+        border-radius: 5px;
+        padding: 4px 9px;
       }
 
       .profile-header {
@@ -1779,9 +2147,8 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <!-- Sticky navigation aligned with the main profile column -->
   <div class="nav-layout">
-    <nav class="site-nav" aria-label="Main Navigation">
+    <nav class="site-nav" aria-label="Site Navigation">
       <div class="nav-inner">
         <a href="#" class="nav-brand" aria-label="Back to top">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1790,16 +2157,9 @@
           </svg>
           <span>Peng Lai's Homepage</span>
         </a>
-        <div class="nav-links">
-          <a href="#about-me">About</a>
-          <a href="#news">News</a>
-          <a href="#publications">Publications</a>
-          <a href="#working-papers">Working</a>
-          <a href="#internships">Internships</a>
-          <a href="#education">Education</a>
-          <a href="#honors">Honors</a>
-          <a href="#services">Services</a>
-          <a href="#teaching">Teaching</a>
+        <div class="top-nav-links">
+          <a href="#home" class="top-nav-home is-current" data-view="home" aria-current="page">Home</a>
+          <a href="#blog" class="top-nav-blog" data-view="blog">Blog</a>
         </div>
       </div>
       <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
@@ -1841,9 +2201,22 @@
   </div>
 </div>
       </header>
+      <nav class="side-nav" aria-label="Section Navigation">
+        <div class="nav-links">
+          <a href="#about-me">About</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#working-papers">Working Papers</a>
+          <a href="#internships">Internships</a>
+          <a href="#education">Education</a>
+          <a href="#awards">Awards</a>
+          <a href="#services">Services</a>
+          <a href="#teaching">Teaching</a>
+        </div>
+      </nav>
     </aside>
     <main class="main-container">
-      <div id="main-content" data-source-digest="e830dbba">
+      <div id="main-content" data-source-digest="9bc92f77">
 <h1 id="about-me" class="section-title">About Me</h1>
 
 <p class="lead">
@@ -2165,7 +2538,7 @@
   </div>
 </div>
 
-<h1 id="honors" class="section-title">Honors and Awards</h1>
+<h1 id="awards" class="section-title">Awards</h1>
 <ul class="modern-list split-list">
   <li><span class="modern-list-content"><strong>Outstanding Ph.D. Student</strong>, SUSTech (Top 1 in the Department of Statistics and Data Science)</span><span class="modern-list-date">2026</span></li>
   <li><span class="modern-list-content"><strong>Outstanding Graduate Student</strong>, SUSTech</span><span class="modern-list-date">2025</span></li>
@@ -2184,6 +2557,31 @@
   <li><span class="modern-list-content">Probability Theory and Mathematical Statistics (Undergraduate)</span><span class="modern-list-date">Spring 2025</span></li>
 </ul>
       </div>
+      <section id="blog-view" class="blog-view" aria-label="Research Blog" hidden>
+        <div id="blog-catalog" class="blog-catalog">
+          <h1 class="blog-heading">Research Blog</h1>
+          <p class="lead">Structured literature surveys and interactive research notes.</p>
+          <div id="blog-controls" class="blog-controls" hidden>
+            <div class="blog-search-row">
+              <div class="blog-search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.7-3.7"/></svg>
+                <input id="blog-search" class="blog-search-input" type="search" placeholder="Search surveys, topics, or keywords..." aria-label="Search blog posts" autocomplete="off">
+              </div>
+              <span id="blog-count" class="blog-count" aria-live="polite"></span>
+            </div>
+            <div id="blog-tags" class="blog-tags" role="group" aria-label="Filter by topic"></div>
+          </div>
+          <div id="blog-list" class="blog-list" aria-live="polite"></div>
+        </div>
+        <div id="blog-reader" class="blog-reader" hidden>
+          <div class="blog-reader-bar">
+            <button type="button" id="blog-back-btn" class="blog-back-btn">&larr; Back to Blog</button>
+            <a id="blog-open-full" class="blog-open-full" href="#" target="_blank" rel="noopener noreferrer">Open full screen &nearr;</a>
+          </div>
+          <div id="blog-reader-loading" class="blog-reader-loading" hidden>Loading survey...</div>
+          <iframe id="blog-reader-frame" class="blog-reader-frame" title="Research Blog Post"></iframe>
+        </div>
+      </section>
       <footer class="site-footer">
         <span>&copy; 2026 Peng Lai</span>
         <div class="footer-links">
@@ -2330,7 +2728,7 @@
       navAbortController = new AbortController();
       const { signal } = navAbortController;
 
-      const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-links a[href^='#']"));
+      const navLinks = Array.from(document.querySelectorAll(".side-nav .nav-links a[href^='#']"));
       const sectionMap = new Map();
       navLinks.forEach((link) => {
         const href = link.getAttribute("href");
@@ -2359,7 +2757,9 @@
         const activeLinks = sectionMap.get(`#${id}`) || [];
         activeLinks.forEach((link) => {
           link.classList.add("active");
-          link.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+          if (window.innerWidth <= 900) {
+            link.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+          }
         });
       };
 
@@ -2371,12 +2771,15 @@
           if (!target) return;
 
           e.preventDefault();
+          if (typeof window.setSiteView === "function") {
+            window.setSiteView("home", false);
+          }
           isClickScrolling = true;
           setActiveSection(href.slice(1));
           history.pushState(null, "", href);
 
           const nav = document.querySelector(".site-nav");
-          const navBottom = nav ? nav.getBoundingClientRect().bottom : 58;
+          const navBottom = nav ? nav.getBoundingClientRect().bottom : 54;
           const targetRect = target.getBoundingClientRect();
           const targetY = window.pageYOffset + targetRect.top - (navBottom + 16);
 
@@ -2389,7 +2792,9 @@
 
       const scrollToTop = (e) => {
         e.preventDefault();
-        history.pushState(null, "", " ");
+        if (typeof window.setSiteView === "function") {
+          window.setSiteView("home", true);
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
         navLinks.forEach((link) => link.classList.remove("active"));
         currentActiveId = null;
@@ -2398,14 +2803,22 @@
       const brand = document.querySelector(".site-nav .nav-brand");
       if (brand) brand.addEventListener("click", scrollToTop, { signal });
 
+      const homeLink = document.querySelector(".site-nav .top-nav-home");
+      if (homeLink) homeLink.addEventListener("click", scrollToTop, { signal });
+
       const backToTop = document.getElementById("back-to-top");
-      if (backToTop) backToTop.addEventListener("click", scrollToTop, { signal });
+      if (backToTop) {
+        backToTop.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, { signal });
+      }
 
       const updateActiveSection = () => {
-        if (isClickScrolling) return;
+        if (isClickScrolling || document.body.dataset.view === "blog") return;
 
         const nav = document.querySelector(".site-nav");
-        const navBottom = nav ? nav.getBoundingClientRect().bottom : 58;
+        const navBottom = nav ? nav.getBoundingClientRect().bottom : 54;
         const vh = window.innerHeight;
         const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
         const remainingScroll = Math.max(0, maxScroll - window.pageYOffset);
@@ -2844,6 +3257,586 @@
       }
     }
 
+    const FALLBACK_BLOG_POSTS = [
+      {
+        slug: "agentic-rl-credit-assignment",
+        title: "Agentic RL 中的信用分配：方法谱系与选型指南",
+        summary: "系统整理面向 LLM 智能体强化学习的信用分配方法，从信号来源与分配粒度出发，给出方法谱系、横向比较与选型建议。",
+        published: "2026-09-09",
+        updated: "2026-09-09",
+        status: "持续维护",
+        paperCount: 90,
+        familyCount: 8,
+        readingTime: "45+ min",
+        tags: ["Agentic RL", "Credit Assignment", "Reward Modeling"],
+      },
+      {
+        slug: "on-policy-distillation",
+        title: "On-Policy Distillation 相关工作：从学生分布蒸馏到推理能力边界",
+        summary: "面向 post-training 的 OPD 全面调研，梳理 230 篇论文、18 类方法族、工业界实践与已中稿工作，覆盖稳定性、效率、自蒸馏、多教师、Agent 和多模态方向。",
+        published: "2026-09-10",
+        updated: "2026-09-10",
+        status: "持续维护",
+        paperCount: 230,
+        familyCount: 18,
+        readingTime: "90+ min",
+        tags: ["On-Policy Distillation", "LLM Post-Training", "Reasoning"],
+      },
+    ];
+
+    let blogInitialized = false;
+    let blogPostsLoaded = false;
+
+    function initEmbeddedBlog() {
+      if (blogInitialized) return;
+      blogInitialized = true;
+
+      const mainEl = document.getElementById("main-content");
+      const blogEl = document.getElementById("blog-view");
+      const catalogEl = document.getElementById("blog-catalog");
+      const readerEl = document.getElementById("blog-reader");
+      const backBtn = document.getElementById("blog-back-btn");
+      const fullLink = document.getElementById("blog-open-full");
+      const loadingEl = document.getElementById("blog-reader-loading");
+      const frameEl = document.getElementById("blog-reader-frame");
+      const homeTab = document.querySelector(".top-nav-home");
+      const blogTab = document.querySelector(".top-nav-blog");
+      const listEl = document.getElementById("blog-list");
+      const controlsEl = document.getElementById("blog-controls");
+      const tagsEl = document.getElementById("blog-tags");
+      const searchEl = document.getElementById("blog-search");
+      const countEl = document.getElementById("blog-count");
+      if (!mainEl || !blogEl || !listEl || !tagsEl) return;
+
+      let posts = FALLBACK_BLOG_POSTS.slice();
+      let activeTag = "All";
+      let query = "";
+      let currentSlug = null;
+      let frameResizeObserver = null;
+
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;",
+      }[c]));
+
+      const syncFrameHeight = () => {
+        if (!frameEl) return;
+        try {
+          const doc = frameEl.contentDocument;
+          if (!doc || !doc.body) return;
+          const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+          if (h > 200) frameEl.style.height = `${h + 16}px`;
+        } catch {}
+      };
+
+      const enhanceEmbeddedFrame = () => {
+        if (loadingEl) loadingEl.hidden = true;
+        if (!frameEl) return;
+        if (frameResizeObserver) {
+          frameResizeObserver.disconnect();
+          frameResizeObserver = null;
+        }
+        try {
+          const doc = frameEl.contentDocument;
+          if (!doc || !doc.head || !doc.body) return;
+          doc.documentElement.removeAttribute("data-theme");
+          if (!doc.getElementById("homepage-embed-style")) {
+            const style = doc.createElement("style");
+            style.id = "homepage-embed-style";
+            style.textContent = `
+              :root {
+                --bg: #ffffff !important;
+                --surface: #ffffff !important;
+                --ink: #111418 !important;
+                --ink2: #4b5563 !important;
+                --ink3: #6b7c8c !important;
+                --line: #e2e8f0 !important;
+                --accent: #1d3f5e !important;
+                --accent-hover: #2d5f8b !important;
+                --link: #1d3f5e !important;
+                --radius-lg: 8px !important;
+                --radius-md: 6px !important;
+                --radius-sm: 4px !important;
+                --shadow-sm: none !important;
+                --shadow-md: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+              }
+              html { scroll-padding-top: 16px !important; }
+              body {
+                background: #ffffff !important;
+                color: #22272e !important;
+                font-size: 14.8px !important;
+                line-height: 1.68 !important;
+                overflow-x: hidden !important;
+              }
+              .nav, .toc, footer, .footer { display: none !important; }
+              .hero {
+                max-width: 100% !important;
+                padding: 12px 0 22px !important;
+                margin-bottom: 24px !important;
+                border-bottom: 1px solid #e2e8f0 !important;
+                text-align: left !important;
+              }
+              .hero::before { display: none !important; }
+              .eyebrow {
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+                font-size: 11.5px !important;
+                letter-spacing: 0.08em !important;
+                color: #2d5f8b !important;
+                margin-bottom: 8px !important;
+              }
+              .hero h1 {
+                font-family: "Times New Roman", Times, "Songti SC", SimSun, serif !important;
+                font-size: clamp(22px, 2.8vw, 30px) !important;
+                line-height: 1.28 !important;
+                background: none !important;
+                -webkit-background-clip: initial !important;
+                background-clip: initial !important;
+                -webkit-text-fill-color: #111418 !important;
+                color: #111418 !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+              }
+              .hero-sub {
+                margin: 10px 0 0 !important;
+                max-width: 100% !important;
+                font-size: 14.5px !important;
+                color: #4b5563 !important;
+              }
+              .stats {
+                justify-content: flex-start !important;
+                gap: 8px !important;
+                margin-top: 18px !important;
+              }
+              .stat {
+                padding: 8px 14px !important;
+                min-width: 0 !important;
+                background: #fafbfd !important;
+                border: 1px solid #e2e8f0 !important;
+                border-radius: 6px !important;
+              }
+              .stat b {
+                font-size: 19px !important;
+                color: #1d3f5e !important;
+              }
+              .hero-chips {
+                justify-content: flex-start !important;
+                gap: 6px !important;
+                margin-top: 16px !important;
+              }
+              .hero-chips a {
+                font-size: 12.5px !important;
+                padding: 4px 11px !important;
+                background: #fafbfd !important;
+                border-color: #e2e8f0 !important;
+              }
+              .hero-chips a:hover {
+                color: #1d3f5e !important;
+                border-color: #c5d5e6 !important;
+                background: #f3f7fc !important;
+              }
+              .layout {
+                display: block !important;
+                max-width: 100% !important;
+                padding: 0 0 36px !important;
+              }
+              main { max-width: 100% !important; }
+              section { margin: 0 0 46px !important; }
+              .sec-head { margin-bottom: 16px !important; }
+              .sec-eyebrow {
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+                font-size: 11px !important;
+                color: #2d5f8b !important;
+              }
+              h2 {
+                font-family: "Times New Roman", Times, "Songti SC", SimSun, serif !important;
+                font-size: 1.32rem !important;
+                color: #111418 !important;
+                letter-spacing: -0.01em !important;
+              }
+              h3 {
+                font-size: 1.08rem !important;
+                margin: 28px 0 12px !important;
+              }
+              .callout {
+                background: #f6f9fd !important;
+                border: none !important;
+                border-left: 2.5px solid #2d5f8b !important;
+                border-radius: 0 4px 4px 0 !important;
+                padding: 12px 16px !important;
+                color: #22272e !important;
+              }
+              .toolbar {
+                position: static !important;
+                background: #fafbfd !important;
+                border-radius: 6px !important;
+                padding: 10px 12px !important;
+              }
+              .toolbar::before { display: none !important; }
+              .twrap, .fam-intro, .card, pre {
+                border-radius: 6px !important;
+                box-shadow: none !important;
+              }
+              th {
+                background: #f6f8fb !important;
+                color: #3b4a57 !important;
+                padding: 10px 14px !important;
+              }
+              td { padding: 10px 14px !important; }
+              tbody tr:hover { background: #f8fafd !important; }
+              .embed-archive {
+                margin-top: 28px;
+                border: 1px solid #e2e8f0;
+                border-radius: 6px;
+                background: #fafbfd;
+              }
+              .embed-archive-summary {
+                list-style: none;
+                cursor: pointer;
+                padding: 12px 16px;
+                font-size: 0.92rem;
+                font-weight: 600;
+                color: #1d3f5e;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                user-select: none;
+              }
+              .embed-archive-summary::-webkit-details-marker { display: none; }
+              .embed-archive-summary::after {
+                content: "+ 展开";
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                font-size: 0.76rem;
+                font-weight: 600;
+                color: #2d5f8b;
+                flex-shrink: 0;
+              }
+              .embed-archive[open] .embed-archive-summary {
+                border-bottom: 1px solid #e2e8f0;
+              }
+              .embed-archive[open] .embed-archive-summary::after {
+                content: "− 收起";
+              }
+              .embed-archive-body {
+                padding: 18px 16px 6px;
+                background: #ffffff;
+                border-radius: 0 0 6px 6px;
+              }
+            `;
+            doc.head.appendChild(style);
+          }
+
+          if (!doc.body.dataset.embedReorganized) {
+            doc.body.dataset.embedReorganized = "true";
+            const reportMain = doc.querySelector("main");
+            const slugConfigs = {
+              "on-policy-distillation": {
+                hide: ["sec-1", "sec-5", "sec-9", "sec-10"],
+                order: [
+                  { id: "sec-2", title: "术语与统一视角", chip: "统一视角" },
+                  { id: "sec-3", title: "方法分类与演化图谱", chip: "方法分类" },
+                  { id: "sec-6", title: "核心 Insights：跨论文综合判断", chip: "核心 Insights" },
+                  { id: "sec-7", title: "做 OPD 需要重点关注什么", chip: "OPD 关注点" },
+                  { id: "sec-8", title: "开放问题", chip: "开放问题" },
+                ],
+                archive: ["sec-4"],
+                archiveLabel: "完整论文库（230 篇逐篇卡片，可搜索与按方法族筛选）",
+                archiveChip: "论文库 (230)",
+              },
+              "agentic-rl-credit-assignment": {
+                hide: ["sec-0"],
+                order: [
+                  { id: "sec-1", title: "问题定义：为什么 Agentic RL 信用分配单独成题", chip: "问题定义" },
+                  { id: "sec-2", title: "方法分类体系与选型决策树", chip: "分类与决策树" },
+                  { id: "sec-6", title: "核心 Insights：横向对比与实践建议", chip: "对比与 Insights" },
+                  { id: "sec-7", title: "开放问题", chip: "开放问题" },
+                ],
+                archive: ["sec-3", "sec-4", "sec-5", "sec-8"],
+                archiveLabel: "完整论文库、评测基准与速查附录（90 篇可搜索筛选）",
+                archiveChip: "论文库 (90)",
+              },
+            };
+
+            const cfg = slugConfigs[currentSlug];
+            if (reportMain && cfg) {
+              cfg.hide.forEach((id) => {
+                const el = doc.getElementById(id);
+                if (el) el.remove();
+              });
+
+              const orderedNodes = [];
+              cfg.order.forEach((item, idx) => {
+                const sec = doc.getElementById(item.id);
+                if (!sec) return;
+                const eyebrow = sec.querySelector(".sec-eyebrow");
+                if (eyebrow) eyebrow.textContent = String(idx + 1).padStart(2, "0");
+                const h2 = sec.querySelector("h2");
+                if (h2 && item.title) h2.textContent = item.title;
+                orderedNodes.push(sec);
+              });
+
+              const archiveNodes = cfg.archive
+                .map((id) => doc.getElementById(id))
+                .filter(Boolean);
+
+              orderedNodes.forEach((sec) => reportMain.appendChild(sec));
+
+              let archiveDetails = null;
+              if (archiveNodes.length > 0) {
+                archiveDetails = doc.createElement("details");
+                archiveDetails.id = "embed-archive";
+                archiveDetails.className = "embed-archive";
+
+                const summary = doc.createElement("summary");
+                summary.className = "embed-archive-summary";
+                summary.textContent = cfg.archiveLabel;
+
+                const body = doc.createElement("div");
+                body.className = "embed-archive-body";
+                archiveNodes.forEach((sec) => body.appendChild(sec));
+
+                archiveDetails.appendChild(summary);
+                archiveDetails.appendChild(body);
+                archiveDetails.addEventListener("toggle", () => {
+                  syncFrameHeight();
+                  setTimeout(syncFrameHeight, 120);
+                });
+                reportMain.appendChild(archiveDetails);
+              }
+
+              const chipsEl = doc.querySelector(".hero-chips");
+              if (chipsEl) {
+                const chipsHtml = cfg.order
+                  .map((item) => `<a href="#${item.id}">${item.chip}</a>`)
+                  .join("") + (archiveDetails ? `<a href="#embed-archive">${cfg.archiveChip}</a>` : "");
+                chipsEl.innerHTML = chipsHtml;
+                chipsEl.querySelectorAll("a[href^='#']").forEach((a) => {
+                  a.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    const targetId = a.getAttribute("href").slice(1);
+                    if (targetId === "embed-archive" && archiveDetails) {
+                      archiveDetails.open = true;
+                      syncFrameHeight();
+                    }
+                    const targetEl = doc.getElementById(targetId);
+                    if (!targetEl) return;
+                    const frameTop = frameEl.getBoundingClientRect().top + window.scrollY;
+                    const targetTop = targetEl.getBoundingClientRect().top;
+                    const nav = document.querySelector(".site-nav");
+                    const navBottom = nav ? nav.getBoundingClientRect().bottom : 54;
+                    window.scrollTo({
+                      top: Math.max(0, frameTop + targetTop - navBottom - 16),
+                      behavior: "smooth",
+                    });
+                  });
+                });
+              }
+            }
+          }
+
+          syncFrameHeight();
+          if (typeof ResizeObserver !== "undefined") {
+            frameResizeObserver = new ResizeObserver(syncFrameHeight);
+            frameResizeObserver.observe(doc.body);
+          }
+          setTimeout(syncFrameHeight, 300);
+          setTimeout(syncFrameHeight, 900);
+        } catch {}
+      };
+
+      if (frameEl) {
+        frameEl.addEventListener("load", enhanceEmbeddedFrame);
+      }
+
+      const showCatalog = (updateHash = true) => {
+        currentSlug = null;
+        if (catalogEl) catalogEl.hidden = false;
+        if (readerEl) readerEl.hidden = true;
+        if (updateHash && window.location.hash !== "#blog") {
+          history.pushState(null, "", "#blog");
+        }
+      };
+
+      const openPost = (slug, updateHash = true) => {
+        if (!slug) {
+          showCatalog(updateHash);
+          return;
+        }
+        const safeSlug = encodeURIComponent(slug);
+        const postUrl = `blog/posts/${safeSlug}/`;
+        if (catalogEl) catalogEl.hidden = true;
+        if (readerEl) readerEl.hidden = false;
+        if (fullLink) fullLink.href = postUrl;
+        if (frameEl && currentSlug !== slug) {
+          currentSlug = slug;
+          frameEl.style.height = "75vh";
+          if (loadingEl) loadingEl.hidden = false;
+          frameEl.src = postUrl;
+        }
+        if (updateHash && window.location.hash !== `#blog/${slug}`) {
+          history.pushState(null, "", `#blog/${slug}`);
+        }
+      };
+
+      const renderTags = () => {
+        if (controlsEl) controlsEl.hidden = posts.length < 5;
+        const allTags = ["All", ...new Set(posts.flatMap((p) => p.tags || []))];
+        tagsEl.innerHTML = allTags
+          .map((tag) => `<button type="button" class="blog-tag-btn${tag === activeTag ? " is-active" : ""}" data-tag="${esc(tag)}">${esc(tag)}</button>`)
+          .join("");
+        tagsEl.querySelectorAll(".blog-tag-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTag = btn.dataset.tag || "All";
+            renderTags();
+            renderPosts();
+          });
+        });
+      };
+
+      const renderPosts = () => {
+        const q = query.trim().toLowerCase();
+        const filtered = posts.filter((p) => {
+          const tagOk = activeTag === "All" || (p.tags || []).includes(activeTag);
+          if (!tagOk) return false;
+          if (!q) return true;
+          const hay = [p.title, p.summary, ...(p.tags || [])].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (countEl) {
+          countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "survey" : "surveys"}`;
+        }
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<p class="blog-empty">No matching surveys found.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((p) => {
+          const stats = [
+            p.paperCount ? `${p.paperCount} papers` : "",
+            p.familyCount ? `${p.familyCount} families` : "",
+          ].filter(Boolean).join(" · ");
+          const tagHtml = (p.tags || []).map((t) => `<span class="blog-card-tag">${esc(t)}</span>`).join("");
+          return `
+            <a class="blog-card" href="#blog/${encodeURIComponent(p.slug)}" data-slug="${esc(p.slug)}">
+              <div class="blog-card-meta">
+                <span>${esc(p.updated || p.published || "")}</span>
+                ${stats ? `<span class="blog-status">${esc(stats)}</span>` : ""}
+              </div>
+              <div class="blog-card-title">${esc(p.title)}</div>
+              <p class="blog-card-summary">${esc(p.summary)}</p>
+              ${tagHtml ? `<div class="blog-card-tags">${tagHtml}</div>` : ""}
+            </a>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".blog-card[data-slug]").forEach((card) => {
+          card.addEventListener("click", (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            openPost(card.dataset.slug, true);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      };
+
+      const loadPosts = () => {
+        if (blogPostsLoaded) return;
+        blogPostsLoaded = true;
+        renderTags();
+        renderPosts();
+        if (!window.location.protocol.startsWith("http")) return;
+        fetch("blog/posts.json", { cache: "no-cache" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!Array.isArray(data) || data.length === 0) return;
+            posts = data;
+            renderTags();
+            renderPosts();
+          })
+          .catch(() => {});
+      };
+
+      if (searchEl) {
+        searchEl.addEventListener("input", () => {
+          query = searchEl.value;
+          renderPosts();
+        });
+      }
+
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          showCatalog(true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      const setSiteView = (view, updateHash = true, postSlug = null) => {
+        const isBlog = view === "blog";
+        document.body.dataset.view = isBlog ? "blog" : "home";
+        mainEl.hidden = isBlog;
+        blogEl.hidden = !isBlog;
+
+        if (homeTab) {
+          homeTab.classList.toggle("is-current", !isBlog);
+          if (!isBlog) homeTab.setAttribute("aria-current", "page");
+          else homeTab.removeAttribute("aria-current");
+        }
+        if (blogTab) {
+          blogTab.classList.toggle("is-current", isBlog);
+          if (isBlog) blogTab.setAttribute("aria-current", "page");
+          else blogTab.removeAttribute("aria-current");
+        }
+
+        if (isBlog) {
+          loadPosts();
+          document.querySelectorAll(".side-nav .nav-links a").forEach((a) => a.classList.remove("active"));
+          if (postSlug) {
+            openPost(postSlug, updateHash);
+          } else {
+            showCatalog(updateHash);
+          }
+        } else if (updateHash && window.location.hash.startsWith("#blog")) {
+          history.pushState(null, "", window.location.pathname + window.location.search);
+        }
+      };
+
+      window.setSiteView = setSiteView;
+
+      const parseBlogHash = () => {
+        const h = window.location.hash || "";
+        if (h === "#blog") return { isBlog: true, slug: null };
+        if (h.startsWith("#blog/")) {
+          const slug = decodeURIComponent(h.slice("#blog/".length)).replace(/\/+$/, "");
+          return { isBlog: true, slug: slug || null };
+        }
+        return { isBlog: false, slug: null };
+      };
+
+      if (blogTab) {
+        blogTab.addEventListener("click", (e) => {
+          e.preventDefault();
+          setSiteView("blog", true, null);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      window.addEventListener("hashchange", () => {
+        const parsed = parseBlogHash();
+        if (parsed.isBlog) {
+          setSiteView("blog", false, parsed.slug);
+          window.scrollTo({ top: 0, behavior: "auto" });
+        } else if (document.body.dataset.view === "blog") {
+          setSiteView("home", false);
+        }
+      });
+
+      const initialBlog = parseBlogHash();
+      if (initialBlog.isBlog) {
+        setSiteView("blog", false, initialBlog.slug);
+      }
+    }
+
     function initPage() {
       wrapContentSections();
       initWechatCopy();
@@ -2854,6 +3847,7 @@
       initNavObserver();
       initScrollProgress();
       initFooterMeta();
+      initEmbeddedBlog();
     }
 
     initPage();

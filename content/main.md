@@ -319,7 +319,7 @@
   </div>
 </div>
 
-<h1 id="honors" class="section-title">Honors and Awards</h1>
+<h1 id="awards" class="section-title">Awards</h1>
 <ul class="modern-list split-list">
   <li><span class="modern-list-content"><strong>Outstanding Ph.D. Student</strong>, SUSTech (Top 1 in the Department of Statistics and Data Science)</span><span class="modern-list-date">2026</span></li>
   <li><span class="modern-list-content"><strong>Outstanding Graduate Student</strong>, SUSTech</span><span class="modern-list-date">2025</span></li>
