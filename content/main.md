@@ -230,7 +230,7 @@
 </div>
 <div class="mini-card">
   <div class="title-row">
-    <div class="mini-card-title">Moving Targets, Evolving Judges: A Survey of Adaptive Reward Systems for Self-Evolving Agents</div>
+    <div class="mini-card-title">From Scalar Reward Models to Reward Systems for Evolving LLM Agents</div>
     <div class="title-topics"><span class="topic-badge topic-agentic">Agentic</span><span class="topic-badge topic-reward">Reward Modeling</span></div>
   </div>
   <div class="mini-card-authors"><strong>Peng Lai</strong>, Zhiwen Ruan, Yue Li, Jianjie Zheng, Youxin Zhu, Yun Chen, Guanhua Chen</div>
