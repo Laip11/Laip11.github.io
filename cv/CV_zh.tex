@@ -113,27 +113,22 @@
 
 % -------------------- Publications --------------------
 \section{发表论文}
-{\footnotesize\color{Muted}\textsuperscript{*} 表示同等贡献。\quad 研究方向：\textbf{智能体学习}、\textbf{奖励建模}、\textbf{科学构想}。}\par\vspace{2pt}
-\begin{enumerate}[leftmargin=1.5em, label={\small[\arabic*]}, itemsep=2.5pt, topsep=1pt, parsep=0pt]
+{\footnotesize\color{Muted}研究方向：\textbf{智能体学习}、\textbf{奖励建模}、\textbf{科学构想}。}\par\vspace{2pt}
+\begin{enumerate}[leftmargin=1.5em, label={\small[\arabic*]}, itemsep=3.5pt, topsep=1pt, parsep=0pt]
   \item \textbf{AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection}\\[0.5pt]
-        {\small \textbf{Peng Lai}\textsuperscript{*}, He Zhu\textsuperscript{*}, Zhiwen Ruan, Dongdong Zhang, Yun Chen, Peng Li, Furu Wei, Yang Liu, Guanhua Chen}\\[0.5pt]
-        {\small\textit{\color{Accent}EMNLP 2026 Findings}}{\small（\textbf{\color{Accent}OA Top 10\%}）} \cvlink{https://arxiv.org/pdf/2609.05899}{Paper} \cvlink{https://github.com/sustech-nlp/AlignDiff}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagDataBg}{TagDataFg}{Data Selection}\\[0.5pt]
+        {\small\textit{\color{Accent}EMNLP 2026 Findings}}{\small（\textbf{\color{Accent}OA Top 10\%}）} {\small$\cdot$ \textbf{共同第一作者}} \cvlink{https://arxiv.org/pdf/2609.05899}{Paper} \cvlink{https://github.com/sustech-nlp/AlignDiff}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagDataBg}{TagDataFg}{Data Selection}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 提出基于模型内在信号的偏好数据筛选框架：结合正/反向信号过滤噪声并识别清晰偏好样本，利用平均 NLL 差距优先筛选高难度样本，配合难度课程学习提升对齐效果。在 LLaMA 与 Qwen 系列及 AlpacaEval 2.0、Arena-Hard、MT-Bench 基准上均稳定超越 7 个强基线。}
   \item \textbf{UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms}\\[0.5pt]
-        {\small \textbf{Peng Lai}, Yichao Du, Junchao Wu, Weibo Gao, Linan Yue, Longyue Wang, Weihua Luo, Derek F. Wong, Guanhua Chen}\\[0.5pt]
-        {\small\textit{\color{Accent}ICML 2026}} \cvlink{https://openreview.net/pdf?id=laiK6TlhL2}{Paper} \cvlink{https://github.com/Laip11/UniRRM/tree/main}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
+        {\small\textit{\color{Accent}ICML 2026}} {\small$\cdot$ \textbf{第一作者}} \cvlink{https://openreview.net/pdf?id=laiK6TlhL2}{Paper} \cvlink{https://github.com/Laip11/UniRRM/tree/main}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 构建 103 语言、6 领域的 MixReward，提出统一推理奖励模型，经自适应评分标准生成与 SFT + GRPO 训练，单模型统一支持 pairwise/listwise/pointwise 评估，在 RWBench、M-RWBench、MM-Eval、JudgeBench 与 RWBench2 达同尺寸近 SOTA。}
   \item \textbf{BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation}\\[0.5pt]
-        {\small \textbf{Peng Lai}\textsuperscript{*}, Zhihao Ou\textsuperscript{*}, Yong Wang, Longyue Wang, Jian Yang, Yun Chen, Guanhua Chen}\\[0.5pt]
-        {\small\textit{\color{Accent}ICLR 2026}} \cvlink{https://arxiv.org/pdf/2602.09383v1}{Paper} \cvlink{https://github.com/sustech-nlp/BiasScope}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\;\cvtag{TagHackingBg}{TagHackingFg}{Reward Hacking}\\[0.5pt]
+        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \textbf{共同第一作者}} \cvlink{https://arxiv.org/pdf/2602.09383v1}{Paper} \cvlink{https://github.com/sustech-nlp/BiasScope}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\;\cvtag{TagHackingBg}{TagHackingFg}{Reward Hacking}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 提出大模型驱动的自动化偏见发现框架，可跨模型家族与规模系统挖掘 LLM-as-a-Judge 中的未知评估偏见，将偏见分析从人工预设清单推进为主动探索；基于此构建高难度鲁棒性基准 JudgeBench-Pro，揭示前沿大模型评估器错误率仍超过 50\%。}
   \item \textbf{Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations}\\[0.5pt]
-        {\small \textbf{Peng Lai}, Jianjie Zheng, Sijie Cheng, Yun Chen, Peng Li, Yang Liu, Guanhua Chen}\\[0.5pt]
-        {\small\textit{\color{Accent}NeurIPS 2025}} \cvlink{https://arxiv.org/pdf/2508.03550}{Paper} \cvlink{https://github.com/sustech-nlp/LAGER}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
+        {\small\textit{\color{Accent}NeurIPS 2025}} {\small$\cdot$ \textbf{第一作者}} \cvlink{https://arxiv.org/pdf/2508.03550}{Paper} \cvlink{https://github.com/sustech-nlp/LAGER}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 挖掘冻结大模型中高层内部表征与人类偏好的强对齐特性，提出即插即用的跨层 score-token logits 聚合框架，无需额外推理开销即可输出细粒度评分。在 Flask、HelpSteer、BIGGen 基准上 Spearman 相关性最高提升 7.5\%，无推理即追平或超越推理型评估方法。}
   \item \textbf{Anchored Supervised Fine-Tuning}\\[0.5pt]
-        {\small He Zhu\textsuperscript{*}, Junyou Su\textsuperscript{*}, \textbf{Peng Lai}\textsuperscript{*}, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen}\\[0.5pt]
-        {\small\textit{\color{Accent}ICLR 2026}} \cvlink{https://arxiv.org/pdf/2509.23753}{Paper} \cvlink{https://github.com/zhuchichi56/ASFT}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\\[0.5pt]
+        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \textbf{共同第一作者}} \cvlink{https://arxiv.org/pdf/2509.23753}{Paper} \cvlink{https://github.com/zhuchichi56/ASFT}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 从奖励加权回归（RWR）视角分析动态微调（DFT），证明其具备比 SFT 更紧的 RL 理论界并定位无锚定导致的分布漂移问题；提出引入轻量级 KL 正则的锚定微调（ASFT），以极低开销在数学推理、医疗知识与代码生成任务上全面超越 SFT 与 DFT。}
 \end{enumerate}
 

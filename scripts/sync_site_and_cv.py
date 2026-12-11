@@ -146,6 +146,22 @@ def format_topics_latex(topics: list[dict[str, str]]) -> str:
     return r"\;".join(pills)
 
 
+def get_self_author_role(pub: dict[str, Any], lang: str) -> str:
+    """Infer concise author-role label (First Author / Co-First Author / Co-Author) for CV."""
+    override_key = f"cv_role_{lang}"
+    if pub.get(override_key):
+        return pub[override_key]
+    for idx, token in enumerate(pub.get("authors", [])):
+        _, is_self, is_equal = parse_author_token(token)
+        if is_self:
+            if is_equal:
+                return "共同第一作者" if lang == "zh" else "Co-First Author"
+            if idx == 0 or pub.get("author_rank") == 1:
+                return "第一作者" if lang == "zh" else "First Author"
+            return "合作作者" if lang == "zh" else "Co-Author"
+    return "合作作者" if lang == "zh" else "Co-Author"
+
+
 def format_authors_latex(authors: list[str]) -> str:
     parts: list[str] = []
     for token in authors:
@@ -456,7 +472,11 @@ def sync_index_html(profile_html: str, main_html: str) -> None:
     if m_count != 1:
         raise RuntimeError("Could not locate #main-content block in index.html")
 
-    cv_version = fnv1a_js(DATA_PATH.read_text(encoding="utf-8"))
+    cv_hash_src = DATA_PATH.read_text(encoding="utf-8")
+    for tex_f in (CV_DIR / "CV.tex", CV_DIR / "CV_zh.tex"):
+        if tex_f.exists():
+            cv_hash_src += "\n" + tex_f.read_text(encoding="utf-8")
+    cv_version = fnv1a_js(cv_hash_src)
     new_index = re.sub(
         r'const CV_VERSION = "[^"]*";',
         f'const CV_VERSION = "{cv_version}";',
@@ -619,9 +639,11 @@ def render_cv_en_tex(data: dict[str, Any]) -> str:
         links_str = (" " + " ".join(links)) if links else ""
         venue_str = latex_escape(pub["venue"])
         note_en = (pub.get("cv_venue_note_en") or "").strip()
+        role_en = latex_escape(get_self_author_role(pub, "en"))
         venue_display = rf"{{\small\textit{{\color{{Accent}}{venue_str}}}}}"
         if note_en:
             venue_display += rf" {{\small(\textbf{{\color{{Accent}}{latex_escape(note_en)}}})}}"
+        venue_display += rf" {{\small$\cdot$ \textbf{{{role_en}}}}}"
         tldr_en = pub.get("cv_tldr_en") or pub.get("tldr")
         tldr_line = ""
         if tldr_en:
@@ -630,7 +652,6 @@ def render_cv_en_tex(data: dict[str, Any]) -> str:
         topics_tail = (rf" \hfill {topics_str}") if topics_str else ""
         pub_items.append(
             f"  \\item \\textbf{{{latex_escape(pub['title'])}}}\\\\[0.5pt]\n"
-            f"        {{\\small {format_authors_latex(pub['authors'])}}}\\\\[0.5pt]\n"
             f"        {venue_display}{links_str}{topics_tail}{tldr_line}"
         )
     pubs_tex = "\n".join(pub_items)
@@ -711,8 +732,8 @@ def render_cv_en_tex(data: dict[str, Any]) -> str:
 
 % -------------------- Publications --------------------
 \section{{Publications}}
-{{\footnotesize\color{{Muted}}\textsuperscript{{*}} indicates equal contribution. \quad Research Focus: {pillar_keywords}.}}\par\vspace{{2pt}}
-\begin{{enumerate}}[leftmargin=1.5em, label={{\small[\arabic*]}}, itemsep=2.5pt, topsep=1pt, parsep=0pt]
+{{\footnotesize\color{{Muted}}Research Focus: {pillar_keywords}.}}\par\vspace{{2pt}}
+\begin{{enumerate}}[leftmargin=1.5em, label={{\small[\arabic*]}}, itemsep=3.5pt, topsep=1pt, parsep=0pt]
 {pubs_tex}
 \end{{enumerate}}
 
@@ -786,9 +807,11 @@ def render_cv_zh_tex(data: dict[str, Any]) -> str:
         links_str = (" " + " ".join(links)) if links else ""
         venue_str = latex_escape(pub["venue"])
         note_zh = (pub.get("cv_venue_note_zh") or pub.get("cv_venue_note_en") or "").strip()
+        role_zh = latex_escape(get_self_author_role(pub, "zh"))
         venue_display = rf"{{\small\textit{{\color{{Accent}}{venue_str}}}}}"
         if note_zh:
             venue_display += rf"{{\small（\textbf{{\color{{Accent}}{latex_escape(note_zh)}}}）}}"
+        venue_display += rf" {{\small$\cdot$ \textbf{{{role_zh}}}}}"
         tldr_zh = pub.get("cv_tldr_zh") or pub.get("tldr_zh") or pub.get("tldr")
         tldr_line = ""
         if tldr_zh:
@@ -797,7 +820,6 @@ def render_cv_zh_tex(data: dict[str, Any]) -> str:
         topics_tail = (rf" \hfill {topics_str}") if topics_str else ""
         pub_items.append(
             f"  \\item \\textbf{{{latex_escape(pub['title'])}}}\\\\[0.5pt]\n"
-            f"        {{\\small {format_authors_latex(pub['authors'])}}}\\\\[0.5pt]\n"
             f"        {venue_display}{links_str}{topics_tail}{tldr_line}"
         )
     pubs_tex = "\n".join(pub_items)
@@ -875,8 +897,8 @@ def render_cv_zh_tex(data: dict[str, Any]) -> str:
 
 % -------------------- Publications --------------------
 \section{{发表论文}}
-{{\footnotesize\color{{Muted}}\textsuperscript{{*}} 表示同等贡献。\quad 研究方向：{pillar_keywords}。}}\par\vspace{{2pt}}
-\begin{{enumerate}}[leftmargin=1.5em, label={{\small[\arabic*]}}, itemsep=2.5pt, topsep=1pt, parsep=0pt]
+{{\footnotesize\color{{Muted}}研究方向：{pillar_keywords}。}}\par\vspace{{2pt}}
+\begin{{enumerate}}[leftmargin=1.5em, label={{\small[\arabic*]}}, itemsep=3.5pt, topsep=1pt, parsep=0pt]
 {pubs_tex}
 \end{{enumerate}}
 
