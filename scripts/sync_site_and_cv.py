@@ -456,6 +456,14 @@ def sync_index_html(profile_html: str, main_html: str) -> None:
     if m_count != 1:
         raise RuntimeError("Could not locate #main-content block in index.html")
 
+    cv_version = fnv1a_js(DATA_PATH.read_text(encoding="utf-8"))
+    new_index = re.sub(
+        r'const CV_VERSION = "[^"]*";',
+        f'const CV_VERSION = "{cv_version}";',
+        new_index,
+        count=1,
+    )
+
     INDEX_HTML_PATH.write_text(new_index, encoding="utf-8")
 
 
