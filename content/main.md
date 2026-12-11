@@ -321,6 +321,8 @@
   <li><span class="modern-list-content"><strong>Outstanding Ph.D. Student</strong>, SUSTech (Top 1%)</span><span class="modern-list-date">2026</span></li>
   <li><span class="modern-list-content"><strong>Outstanding Graduate Student</strong>, SUSTech (Top 5%)</span><span class="modern-list-date">2025</span></li>
   <li><span class="modern-list-content"><strong>Graduate Academic Scholarship (Special Class)</strong>, SUSTech (Top 20%)</span><span class="modern-list-date">2025</span></li>
+  <li><span class="modern-list-content"><strong>First Prize, National Market Research &amp; Analysis Competition (Sichuan)</strong>, Top 15%, Team Leader</span><span class="modern-list-date">2022</span></li>
+  <li><span class="modern-list-content"><strong>First Prize, CUMCM Mathematical Contest in Modeling (Sichuan)</strong>, Top 10%, Team Leader</span><span class="modern-list-date">2021</span></li>
 </ul>
 
 <h1 id="services" class="section-title">Academic Services</h1>

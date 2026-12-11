@@ -699,9 +699,9 @@ def render_cv_en_tex(data: dict[str, Any]) -> str:
 \section{{Education}}
 {edu_tex}
 
-% -------------------- Research Experience --------------------
+% -------------------- Internship Experience --------------------
 \needspace{{5\baselineskip}}
-\section{{Research Experience}}
+\section{{Internship Experience}}
 {intern_tex}
 
 % -------------------- Publications --------------------
@@ -863,9 +863,9 @@ def render_cv_zh_tex(data: dict[str, Any]) -> str:
 \section{{教育背景}}
 {edu_tex}
 
-% -------------------- Research Experience --------------------
+% -------------------- Internship Experience --------------------
 \needspace{{5\baselineskip}}
-\section{{科研实习经历}}
+\section{{实习经历}}
 {intern_tex}
 
 % -------------------- Publications --------------------
