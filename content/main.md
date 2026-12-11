@@ -1,10 +1,7 @@
 <h1 id="about-me" class="section-title">About Me</h1>
 
 <p class="lead">
-  I am a Ph.D. student in Computer Science at
-  <strong>Southern University of Science and Technology (SUSTech)</strong>, advised by
-  Prof. <a href="https://ghchen.me/" target="_blank" rel="noopener noreferrer">Guanhua Chen</a>.
-  Previously, I interned as a researcher at <strong>Alibaba Token Hub</strong> and <strong>Alibaba International Digital Commerce</strong>.
+  I am a Ph.D. student in Computer Science at <strong>Southern University of Science and Technology (SUSTech)</strong>, advised by Prof. <a href="https://ghchen.me/" target="_blank" rel="noopener noreferrer">Guanhua Chen</a>. Previously, I interned as a researcher at <strong>Alibaba Token Hub</strong> and <strong>Alibaba International Digital Commerce</strong>.
 </p>
 
 <div class="research-showcase">
@@ -133,7 +130,7 @@
   <div class="paper-content">
     <div class="title-row">
       <div class="paper-title">BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation</div>
-      <div class="title-topics"><span class="topic-badge topic-reward">Reward Modeling</span></div>
+      <div class="title-topics"><span class="topic-badge topic-reward">Reward Modeling</span><span class="topic-badge topic-hacking">Reward Hacking</span></div>
     </div>
     <div class="paper-authors"><strong>Peng Lai<sup>*</sup></strong>, Zhihao Ou<sup>*</sup>, Yong Wang, Longyue Wang, Jian Yang, Yun Chen, Guanhua Chen</div>
     <div class="paper-tldr"><span class="tldr-label">TL;DR</span>Automates discovery of unknown biases in LLM-as-a-Judge and introduces JudgeBench-Pro, where even frontier evaluators exceed 50% error rates.</div>
@@ -321,8 +318,8 @@
 
 <h1 id="awards" class="section-title">Awards</h1>
 <ul class="modern-list split-list">
-  <li><span class="modern-list-content"><strong>Outstanding Ph.D. Student</strong>, SUSTech (Top 1 in the Department of Statistics and Data Science)</span><span class="modern-list-date">2026</span></li>
-  <li><span class="modern-list-content"><strong>Outstanding Graduate Student</strong>, SUSTech</span><span class="modern-list-date">2025</span></li>
+  <li><span class="modern-list-content"><strong>Outstanding Ph.D. Student</strong>, SUSTech (Top 1%)</span><span class="modern-list-date">2026</span></li>
+  <li><span class="modern-list-content"><strong>Outstanding Graduate Student</strong>, SUSTech (Top 5%)</span><span class="modern-list-date">2025</span></li>
   <li><span class="modern-list-content"><strong>Graduate Academic Scholarship (Special Class)</strong>, SUSTech (Top 20%)</span><span class="modern-list-date">2025</span></li>
 </ul>
 

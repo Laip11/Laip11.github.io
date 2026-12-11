@@ -1,0 +1,468 @@
+# ==============================================================================
+# Single Source of Truth for Homepage (index.html, content/*.md) & CVs (CV.pdf, CV_zh.pdf)
+#
+# After editing this file, run:
+#   python3 scripts/sync_site_and_cv.py
+# ==============================================================================
+
+profile:
+  name_en: "Peng Lai"
+  name_zh: "赖鹏"
+  display_name: "Peng Lai (赖鹏)"
+  avatar: "images/1.webp"
+  avatar_alt: "Peng Lai avatar"
+  role_en: "Ph.D. Student · SUSTech"
+  role_zh: "计算机科学博士生 · 南方科技大学"
+  dept_en: "Dept. of Statistics and Data Science"
+  dept_zh: "统计与数据科学系"
+  advisor:
+    name_en: "Prof. Guanhua Chen"
+    name_zh: "陈冠华 教授"
+    short_en: "Guanhua Chen"
+    url: "https://ghchen.me/"
+  location_en: "Shenzhen, China"
+  location_zh: "中国 · 深圳"
+  email: "12631205@mail.sustech.edu.cn"
+  homepage: "https://laip11.github.io"
+  homepage_label: "laip11.github.io"
+  github: "https://github.com/Laip11"
+  github_handle: "Laip11"
+  scholar: "https://scholar.google.com/citations?user=20r-yPwAAAAJ&hl=en"
+  wechat: "L4iP3n9"
+  cv_pdf: "CV.pdf"
+  # Optional private fields shown only in CV (leave empty to hide)
+  cv_extra:
+    birthday: "2002-01-05"   # Auto-calculates age when generating CV_zh.pdf
+    phone: ""
+    show_wechat_in_zh: true
+    target_role_en: ""       # e.g. "LLM Research Scientist / Research Intern"
+    target_role_zh: ""       # e.g. "大模型算法研究员 / Research Scientist"
+
+research_pillars:
+  - key: "agentic"
+    name_en: "Agentic Learning"
+    name_zh: "智能体学习 (Agentic Learning)"
+    inline_en: "interaction-driven learning"
+    desc_en: "Teaching agents how to act and improve over long-horizon interactions, even when outcomes arrive late and credit is ambiguous."
+    desc_zh: "探索长程交互场景下的智能体决策与持续演化，解决延迟反馈与信用分配模糊问题。"
+  - key: "reward"
+    name_en: "Reward Modeling"
+    name_zh: "奖励建模 (Reward Modeling)"
+    inline_en: "trustworthy feedback"
+    desc_en: "Building trustworthy judges and adaptive reward signals so self-evolution optimizes what truly matters."
+    desc_zh: "构建可信的评估器与自适应奖励信号，使模型自我演化真正对齐核心目标。"
+  - key: "ideation"
+    name_en: "Scientific Ideation"
+    name_zh: "科学构想 (Scientific Ideation)"
+    inline_en: "scientific ideation"
+    desc_en: "Extending these self-evolving loops from solving given tasks to proposing, critiquing, and refining novel research hypotheses."
+    desc_zh: "将闭环自我演化范式从求解给定任务拓展至自动提出、批判并迭代新颖科研假设。"
+
+about:
+  lead_html: >-
+    I am a Ph.D. student in Computer Science at
+    <strong>Southern University of Science and Technology (SUSTech)</strong>, advised by
+    Prof. <a href="https://ghchen.me/" target="_blank" rel="noopener noreferrer">Guanhua Chen</a>.
+    Previously, I interned as a researcher at <strong>Alibaba Token Hub</strong> and <strong>Alibaba International Digital Commerce</strong>.
+  vision_en: "My research aims to build closed-loop, self-evolving LLM agents—coupling interaction-driven learning with trustworthy feedback, and extending these loops toward scientific ideation."
+  vision_zh: "研究方向聚焦于构建闭环、自我演化的大模型智能体——将交互驱动学习与可信反馈机制相结合，并进一步拓展至科学构想与自动化科研探索。"
+  collab_html: >-
+    Always open to collaborations and discussions on <strong>agentic learning</strong>, <strong>reward modeling</strong>, <strong>scientific ideation</strong>, and <strong>multimodal research</strong> — feel free to <a href="mailto:12631205@mail.sustech.edu.cn">reach out</a>.
+
+news:
+  - date: "2026.11"
+    html: '🎉 Our survey <a href="https://arxiv.org/pdf/2606.09032" target="_blank" rel="noopener noreferrer">Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents</a> accepted to <strong>IEEE Transactions on Systems, Man, and Cybernetics: Systems</strong>. Congratulations to all coauthors!'
+  - date: "2026.08"
+    html: '🎉 <a href="https://arxiv.org/pdf/2609.05899" target="_blank" rel="noopener noreferrer">AlignDiff</a> accepted to <strong>EMNLP 2026 Findings</strong>. Congratulations to all coauthors!'
+  - date: "2026.05"
+    html: '🎉 <a href="https://openreview.net/pdf?id=laiK6TlhL2" target="_blank" rel="noopener noreferrer">UniRRM</a> accepted to <strong>ICML 2026</strong>. Congratulations to all coauthors!'
+  - date: "2026.01"
+    html: '🎉 <a href="https://arxiv.org/pdf/2602.09383v1" target="_blank" rel="noopener noreferrer">BiasScope</a> and <a href="https://arxiv.org/pdf/2509.23753" target="_blank" rel="noopener noreferrer">ASFT</a> accepted to <strong>ICLR 2026</strong>. Congratulations to all coauthors!'
+  - date: "2025.09"
+    html: '🎉 <a href="https://arxiv.org/pdf/2508.03550" target="_blank" rel="noopener noreferrer">LAGER</a> accepted to <strong>NeurIPS 2025</strong>. Congratulations to all coauthors!'
+
+# Note: In authors, wrap your own name as **Peng Lai** or **Peng Lai*** (* = equal contribution).
+# Other equal-contribution authors can use trailing * (e.g., "He Zhu*").
+publications:
+  - id: "twm_survey"
+    include_in_cv: false
+    title: "Bridging the Agent-World Gap: A Survey of Text World Models for LLM-based Agents"
+    venue: "IEEE TSMC"
+    venue_full: "IEEE Transactions on Systems, Man, and Cybernetics: Systems (IEEE TSMC)"
+    year: 2026
+    selected: false
+    author_rank: 3
+    topics:
+      - { label: "Agentic", class: "topic-agentic" }
+    authors:
+      - "Yixia Li"
+      - "Hongru Wang*"
+      - "**Peng Lai***"
+      - "Zhiwen Ruan*"
+      - "He Zhu*"
+      - "Youxin Zhu"
+      - "Ganlong Zhao"
+      - "Minda Hu"
+      - "Yun Chen"
+      - "Sibei Yang"
+      - "Peng Li"
+      - "Jeff Z. Pan"
+      - "Jia Pan"
+      - "Guanhua Chen"
+      - "Yang Liu"
+      - "Guanbin Li"
+    tldr: "Systematically surveys text world models for LLM agents across foundations, construction paradigms, training/inference applications, and evaluation."
+    image:
+      src: "images/twm_survey.webp"
+      alt: "Text World Model lifecycle figure"
+      width: 640
+      height: 262
+    paper_url: "https://arxiv.org/pdf/2606.09032"
+    code_url: "https://github.com/sustech-nlp/awesome-text-world-models"
+
+  - id: "aligndiff"
+    title: "AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection"
+    venue: "EMNLP 2026 Findings"
+    venue_full: "Findings of the Association for Computational Linguistics: EMNLP 2026"
+    cv_venue_note_en: "OA Top 10%"
+    cv_venue_note_zh: "OA Top 10%"
+    year: 2026
+    selected: true
+    author_rank: 1
+    topics:
+      - { label: "Post-Training", class: "topic-posttrain" }
+      - { label: "Data Selection", class: "topic-data" }
+    authors:
+      - "**Peng Lai***"
+      - "He Zhu*"
+      - "Zhiwen Ruan"
+      - "Dongdong Zhang"
+      - "Yun Chen"
+      - "Peng Li"
+      - "Furu Wei"
+      - "Yang Liu"
+      - "Guanhua Chen"
+    tldr: "Filters preference data using model-intrinsic positive/inverse signals and NLL-gap difficulty prioritization to consistently improve LLM alignment."
+    cv_tldr_en: "Proposes a model-intrinsic preference data filtering framework that identifies clear preference pairs via positive/inverse signals and prioritizes harder samples by average NLL gap, plus difficulty-based curriculum learning. Consistently outperforms 7 strong baselines across LLaMA and Qwen families on AlpacaEval 2.0, Arena-Hard, and MT-Bench."
+    cv_tldr_zh: "提出基于模型内在信号的偏好数据筛选框架：结合正/反向信号过滤噪声并识别清晰偏好样本，利用平均 NLL 差距优先筛选高难度样本，配合难度课程学习提升对齐效果。在 LLaMA 与 Qwen 系列及 AlpacaEval 2.0、Arena-Hard、MT-Bench 基准上均稳定超越 7 个强基线。"
+    image:
+      src: "images/aligndiff.webp"
+      alt: "AlignDiff Framework Figure"
+      width: 640
+      height: 246
+    paper_url: "https://arxiv.org/pdf/2609.05899"
+    code_url: "https://github.com/sustech-nlp/AlignDiff"
+
+  - id: "unirrm"
+    title: "UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms"
+    venue: "ICML 2026"
+    venue_full: "International Conference on Machine Learning (ICML 2026)"
+    year: 2026
+    selected: true
+    author_rank: 1
+    topics:
+      - { label: "Post-Training", class: "topic-posttrain" }
+      - { label: "Reward Modeling", class: "topic-reward" }
+    authors:
+      - "**Peng Lai**"
+      - "Yichao Du"
+      - "Junchao Wu"
+      - "Weibo Gao"
+      - "Linan Yue"
+      - "Longyue Wang"
+      - "Weihua Luo"
+      - "Derek F. Wong"
+      - "Guanhua Chen"
+    tldr: "Introduces MixReward (103 languages) and a unified reasoning reward model with dynamic, instruction-adaptive criteria across evaluation paradigms."
+    cv_tldr_en: "Builds MixReward (103 languages, 6 domains) and a unified reasoning reward model supporting pairwise, listwise, and pointwise evaluation via adaptive rubric generation and two-stage SFT + GRPO training. Achieves near-SOTA performance among comparable-size models across RWBench, M-RWBench, MM-Eval, JudgeBench, and RWBench2."
+    cv_tldr_zh: "构建 103 语言、6 领域的 MixReward，提出统一推理奖励模型，经自适应评分标准生成与 SFT + GRPO 训练，单模型统一支持 pairwise/listwise/pointwise 评估，在 RWBench、M-RWBench、MM-Eval、JudgeBench 与 RWBench2 达同尺寸近 SOTA。"
+    image:
+      src: "images/unirrm.webp"
+      alt: "UniRRM Framework Figure"
+      width: 640
+      height: 298
+    paper_url: "https://openreview.net/pdf?id=laiK6TlhL2"
+    code_url: "https://github.com/Laip11/UniRRM/tree/main"
+
+  - id: "biasscope"
+    title: "BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation"
+    venue: "ICLR 2026"
+    venue_full: "International Conference on Learning Representations (ICLR 2026)"
+    year: 2026
+    selected: true
+    author_rank: 1
+    topics:
+      - { label: "Reward Modeling", class: "topic-reward" }
+      - { label: "Reward Hacking", class: "topic-hacking" }
+    authors:
+      - "**Peng Lai***"
+      - "Zhihao Ou*"
+      - "Yong Wang"
+      - "Longyue Wang"
+      - "Jian Yang"
+      - "Yun Chen"
+      - "Guanhua Chen"
+    tldr: "Automates discovery of unknown biases in LLM-as-a-Judge and introduces JudgeBench-Pro, where even frontier evaluators exceed 50% error rates."
+    cv_tldr_en: "Introduces an LLM-driven framework to automatically and at scale discover unknown evaluation biases in LLM-as-a-Judge across model families and scales, shifting bias analysis from manual checklists to active exploration. Constructs JudgeBench-Pro, revealing >50% error rates even for frontier LLM evaluators."
+    cv_tldr_zh: "提出大模型驱动的自动化偏见发现框架，可跨模型家族与规模系统挖掘 LLM-as-a-Judge 中的未知评估偏见，将偏见分析从人工预设清单推进为主动探索；基于此构建高难度鲁棒性基准 JudgeBench-Pro，揭示前沿大模型评估器错误率仍超过 50%。"
+    image:
+      src: "images/biasscope_fig.webp"
+      alt: "BiasScope Framework Figure"
+      width: 640
+      height: 352
+    paper_url: "https://arxiv.org/pdf/2602.09383v1"
+    code_url: "https://github.com/sustech-nlp/BiasScope"
+
+  - id: "lager"
+    title: "Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations"
+    venue: "NeurIPS 2025"
+    venue_full: "Advances in Neural Information Processing Systems (NeurIPS 2025)"
+    year: 2025
+    selected: true
+    author_rank: 1
+    topics:
+      - { label: "Reward Modeling", class: "topic-reward" }
+    authors:
+      - "**Peng Lai**"
+      - "Jianjie Zheng"
+      - "Sijie Cheng"
+      - "Yun Chen"
+      - "Peng Li"
+      - "Yang Liu"
+      - "Guanhua Chen"
+    tldr: "A plug-and-play method aggregating cross-layer score-token logits from frozen LLMs to boost human alignment by up to 7.5% without extra reasoning."
+    cv_tldr_en: "Leverages middle-to-upper layer representations of frozen LLMs via a post-hoc, plug-and-play framework that aggregates cross-layer score-token logits into expected human-aligned scores with zero extra reasoning overhead. Improves Spearman correlation by up to 7.5% on Flask, HelpSteer, and BIGGen, matching or surpassing reasoning-based judges."
+    cv_tldr_zh: "挖掘冻结大模型中高层内部表征与人类偏好的强对齐特性，提出即插即用的跨层 score-token logits 聚合框架，无需额外推理开销即可输出细粒度评分。在 Flask、HelpSteer、BIGGen 基准上 Spearman 相关性最高提升 7.5%，无推理即追平或超越推理型评估方法。"
+    image:
+      src: "images/lager_fig.webp"
+      alt: "LAGER Framework Figure"
+      width: 640
+      height: 350
+    paper_url: "https://arxiv.org/pdf/2508.03550"
+    code_url: "https://github.com/sustech-nlp/LAGER"
+
+  - id: "asft"
+    title: "Anchored Supervised Fine-Tuning"
+    venue: "ICLR 2026"
+    venue_full: "International Conference on Learning Representations (ICLR 2026)"
+    year: 2026
+    selected: false
+    author_rank: 3
+    topics:
+      - { label: "Post-Training", class: "topic-posttrain" }
+    authors:
+      - "He Zhu*"
+      - "Junyou Su*"
+      - "**Peng Lai***"
+      - "Ren Ma"
+      - "Wenjia Zhang"
+      - "Linyi Yang"
+      - "Guanhua Chen"
+    tldr: "Stabilizes dynamic fine-tuning with lightweight KL anchoring via a reward-weighted regression lens, outperforming SFT and DFT across reasoning, medicine, and code."
+    cv_tldr_en: "Analyzes Dynamic Fine-Tuning (DFT) through a reward-weighted regression (RWR) lens, proving tighter RL bounds than SFT while diagnosing distributional drift from missing anchoring. Augments DFT with lightweight KL regularization, consistently outperforming SFT and DFT across math reasoning, medicine, and code with minimal overhead."
+    cv_tldr_zh: "从奖励加权回归（RWR）视角分析动态微调（DFT），证明其具备比 SFT 更紧的 RL 理论界并定位无锚定导致的分布漂移问题；提出引入轻量级 KL 正则的锚定微调（ASFT），以极低开销在数学推理、医疗知识与代码生成任务上全面超越 SFT 与 DFT。"
+    image:
+      src: "images/asft.webp"
+      alt: "ASFT Figure"
+      width: 640
+      height: 283
+    paper_url: "https://arxiv.org/pdf/2509.23753"
+    code_url: "https://github.com/zhuchichi56/ASFT"
+
+working_papers:
+  - title: "ROAM: Robust Organization of Atomic Memories for Agents through Semantic Relations"
+    topics:
+      - { label: "Agentic", class: "topic-agentic" }
+    authors:
+      - "Jianjie Zheng*"
+      - "**Peng Lai***"
+      - "Sijie Cheng"
+      - "Jiehui Zhao"
+      - "Lei Yang"
+      - "Guanhua Chen"
+    status_en: "Under Review · NAACL"
+    status_zh: "在审 · NAACL"
+    status_type: "review"
+
+  - title: "Multi-Agent Framework for Flow Field Design of Water Electrolysis"
+    topics:
+      - { label: "Agentic", class: "topic-agentic" }
+      - { label: "Scientific Ideation", class: "topic-ideation" }
+    authors:
+      - "Yang Yang*"
+      - "Pengzhu Lin*"
+      - "**Peng Lai***"
+      - "et al."
+    status_en: "Under Review · Science Bulletin"
+    status_zh: "在审 · Science Bulletin"
+    status_type: "review"
+
+  - title: "StatABench: Dataset and Framework for Evaluating Statistical Analysis Capabilities of LLMs"
+    topics:
+      - { label: "Benchmark", class: "topic-benchmark" }
+    authors:
+      - "Youxin Zhu*"
+      - "Yixuan Ding*"
+      - "**Peng Lai**"
+      - "Longyue Wang"
+      - "Bingyi Jing"
+      - "Guanhua Chen"
+    status_en: "Under Review · NAACL"
+    status_zh: "在审 · NAACL"
+    status_type: "review"
+
+  - title: "From Scalar Reward Models to Reward Systems for Evolving LLM Agents"
+    topics:
+      - { label: "Agentic", class: "topic-agentic" }
+      - { label: "Reward Modeling", class: "topic-reward" }
+    authors:
+      - "**Peng Lai**"
+      - "Zhiwen Ruan"
+      - "Yue Li"
+      - "Jianjie Zheng"
+      - "Youxin Zhu"
+      - "Yun Chen"
+      - "Guanhua Chen"
+    status_en: "In Preparation"
+    status_zh: "撰写中"
+    status_type: "prep"
+
+  - title: "SciSpark: A Benchmark for Popular Science Writing for Young Readers"
+    topics:
+      - { label: "Benchmark", class: "topic-benchmark" }
+    authors:
+      - "Yue Li*"
+      - "**Peng Lai***"
+      - "et al."
+    status_en: "In Preparation"
+    status_zh: "撰写中"
+    status_type: "prep"
+
+internships:
+  - company_en: "Alibaba Token Hub"
+    company_zh: "阿里巴巴 Token Hub"
+    dept_en: "Mass AI"
+    dept_zh: "Mass AI 团队"
+    role_en: "Research Intern"
+    role_zh: "研究实习生"
+    date_en: "2026.02 - 2026.06"
+    date_zh: "2026.02 - 2026.06"
+    logo:
+      src: "images/logo-alibaba-token-hub.webp"
+      alt: "Alibaba Token Hub logo"
+      width: 200
+      height: 200
+    # Optional CV-only bullet points (shown in CV, not on homepage)
+    cv_bullets_en: []
+    cv_bullets_zh: []
+
+  - company_en: "Alibaba International Digital Commerce"
+    company_zh: "阿里国际数字商业集团 (AIDC)"
+    dept_en: "AI Business"
+    dept_zh: "AI Business 部门"
+    role_en: "Research Intern"
+    role_zh: "研究实习生"
+    date_en: "2025.10 - 2026.02"
+    date_zh: "2025.10 - 2026.02"
+    logo:
+      src: "images/logo-alibaba-idc.webp"
+      alt: "Alibaba International Digital Commerce logo"
+      width: 96
+      height: 33
+    cv_bullets_en: []
+    cv_bullets_zh: []
+
+education:
+  - school_en: "Southern University of Science and Technology"
+    school_zh: "南方科技大学 (SUSTech)"
+    dept_en: "Department of Statistics and Data Science"
+    dept_zh: "统计与数据科学系"
+    degree_en: "Ph.D. in Computer Science"
+    degree_zh: "计算机科学 博士研究生"
+    date_en: "2026.09 - 2029.06 (Expected)"
+    date_zh: "2026.09 - 2029.06（预计）"
+    advisor_en: "Advisor: Prof. Guanhua Chen"
+    advisor_zh: "导师：陈冠华 教授"
+    logo:
+      src: "images/logo-sustech.webp"
+      alt: "Southern University of Science and Technology logo"
+      width: 40
+      height: 40
+
+  - school_en: "Southern University of Science and Technology"
+    school_zh: "南方科技大学 (SUSTech)"
+    dept_en: "Department of Statistics and Data Science"
+    dept_zh: "统计与数据科学系"
+    degree_en: "M.S. in Mathematics"
+    degree_zh: "数学 硕士研究生"
+    date_en: "2024.09 - 2026.09"
+    date_zh: "2024.09 - 2026.09"
+    advisor_en: "Advisor: Prof. Guanhua Chen"
+    advisor_zh: "导师：陈冠华 教授"
+    logo:
+      src: "images/logo-sustech.webp"
+      alt: "Southern University of Science and Technology logo"
+      width: 40
+      height: 40
+
+  - school_en: "Sichuan Normal University"
+    school_zh: "四川师范大学"
+    dept_en: "School of Mathematical Sciences"
+    dept_zh: "数学科学学院"
+    degree_en: "B.Sc. in Statistics"
+    degree_zh: "统计学 理学学士"
+    date_en: "2020.09 - 2024.06"
+    date_zh: "2020.09 - 2024.06"
+    logo:
+      src: "images/logo-sicnu.webp"
+      alt: "Sichuan Normal University logo"
+      width: 40
+      height: 40
+
+awards:
+  - title_en: "Outstanding Ph.D. Student"
+    org_en: "SUSTech (Top 1%)"
+    title_zh: "优秀博士研究生"
+    org_zh: "南方科技大学（Top 1%）"
+    date: "2026"
+  - title_en: "Outstanding Graduate Student"
+    org_en: "SUSTech (Top 5%)"
+    title_zh: "优秀研究生"
+    org_zh: "南方科技大学（Top 5%）"
+    date: "2025"
+  - title_en: "Graduate Academic Scholarship (Special Class)"
+    org_en: "SUSTech (Top 20%)"
+    title_zh: "研究生特等学业奖学金"
+    org_zh: "南方科技大学（Top 20%）"
+    date: "2025"
+
+services:
+  - role_en: "Conference Reviewer"
+    role_zh: "会议审稿人"
+    venues:
+      - { name: "ICLR", years: "2026, 2027" }
+      - { name: "NeurIPS", years: "2026" }
+      - { name: "EMNLP", years: "2026" }
+      - { name: "NAACL", years: "2027" }
+      - { name: "COLM", years: "2026" }
+
+teaching:
+  - course_en: "Engineering Probability and Statistics (Undergraduate)"
+    course_zh: "工程概率统计（本科生课程）"
+    term_en: "Fall 2026, Fall 2024"
+    term_zh: "2026 秋季、2024 秋季"
+  - course_en: "Advanced Natural Language Processing (Graduate)"
+    course_zh: "高级自然语言处理（研究生课程）"
+    term_en: "Fall 2025"
+    term_zh: "2025 秋季"
+  - course_en: "Probability Theory and Mathematical Statistics (Undergraduate)"
+    course_zh: "概率论与数理统计（本科生课程）"
+    term_en: "Spring 2025"
+    term_zh: "2025 春季"
+
+# Optional CV-only skills section (uncomment and fill in whenever you want it shown in CV)
+# cv_skills:
+#   - label_en: "Programming"
+#     label_zh: "编程语言"
+#     value_en: "Python, PyTorch, C++, LaTeX"
+#     value_zh: "Python, PyTorch, C++, LaTeX"

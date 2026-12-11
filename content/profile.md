@@ -12,7 +12,7 @@
     </ul>
   </div>
   <div class="quick-links icon-links" aria-label="Profile Links">
-    <a class="icon-link icon-scholar" href="https://scholar.google.com/citations?user=20r-yPwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" data-tooltip="Google Scholar">
+    <a class="icon-link icon-scholar" href="https://scholar.google.com/citations?user=20r-yPwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" data-tooltip="Google Scholar">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
     </a>
     <a class="icon-link icon-github" href="https://github.com/Laip11" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub">

@@ -1,0 +1,149 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[top=0.44in,bottom=0.44in,left=0.56in,right=0.56in]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage[dvipsnames,svgnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% Colors: refined academic navy + muted slate + subtle topic pill tints
+\definecolor{Accent}{HTML}{1B3A5C}
+\definecolor{LinkBlue}{HTML}{1D4E89}
+\definecolor{Muted}{HTML}{55606E}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{TagPostBg}{HTML}{EEF2FF}
+\definecolor{TagPostFg}{HTML}{3730A3}
+\definecolor{TagRewardBg}{HTML}{ECFDF5}
+\definecolor{TagRewardFg}{HTML}{065F46}
+\definecolor{TagDataBg}{HTML}{FFF7ED}
+\definecolor{TagDataFg}{HTML}{9A3412}
+\definecolor{TagAgentBg}{HTML}{F0F9FF}
+\definecolor{TagAgentFg}{HTML}{075985}
+\definecolor{TagHackingBg}{HTML}{FEF2F2}
+\definecolor{TagHackingFg}{HTML}{991B1B}
+\definecolor{TagDefaultBg}{HTML}{F1F5F9}
+\definecolor{TagDefaultFg}{HTML}{334155}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=LinkBlue,
+  linkcolor=LinkBlue,
+  pdfauthor={Peng Lai},
+  pdftitle={赖鹏 (Peng Lai) - 个人简历}
+}
+
+% Fonts with graceful cross-platform fallback (macOS + TeX Live Linux)
+\IfFontExistsTF{Charter}{
+  \setmainfont{Charter}[
+    BoldFont = Charter Bold,
+    ItalicFont = Charter Italic,
+    BoldItalicFont = Charter Bold Italic
+  ]
+}{
+  \setmainfont{TeX Gyre Pagella}
+}
+
+\IfFontExistsTF{Songti SC}{
+  \setCJKmainfont{Songti SC}[
+    BoldFont = Heiti SC Medium,
+    AutoFakeSlant = 0.15
+  ]
+  \setCJKsansfont{PingFang SC}
+}{
+  \setCJKmainfont{FandolSong}[BoldFont = FandolHei]
+  \setCJKsansfont{FandolHei}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.05}
+
+% Subtle footer with page numbers
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{Muted} \thepage}
+
+% Section heading style
+\titleformat{\section}
+  {\normalsize\bfseries\color{Accent}\large}
+  {}{0pt}{}
+  [\vspace{1pt}{\color{Accent}\titlerule[0.75pt]}]
+\titlespacing*{\section}{0pt}{6.5pt}{3pt}
+
+% Reusable layout helpers
+\newcommand{\cvlink}[2]{\href{#1}{\color{LinkBlue}\footnotesize[\,#2\,]}}
+\newcommand{\cvtag}[3]{{\setlength{\fboxsep}{1.6pt}\colorbox{#1}{\scriptsize\bfseries\color{#2}\,#3\,}}}
+\newcommand{\cventry}[4]{%
+  \noindent\textbf{#1} \hfill {\small\color{Muted}#2}\\[0.5pt]
+  {\small\textit{#3}} \hfill {\small\color{Muted}#4}\par\vspace{2.5pt}%
+}
+\newcommand{\cventryzh}[4]{%
+  \noindent\textbf{#1} \hfill {\small\color{Muted}#2}\\[0.5pt]
+  {\small #3} \hfill {\small\color{Muted}#4}\par\vspace{2.5pt}%
+}
+
+\begin{document}
+
+% -------------------- Header --------------------
+\begin{center}
+  {\LARGE\bfseries\color{Accent} 赖鹏} \;{\large\color{Muted}(Peng Lai)}\\[3pt]
+  {\small\color{Muted} 计算机科学博士生 $\cdot$ 南方科技大学 $\cdot$ 统计与数据科学系 $\cdot$ 中国 $\cdot$ 深圳 $\cdot$ 24岁}\\[4pt]
+  {\small \faIcon{envelope}\;\href{mailto:12631205@mail.sustech.edu.cn}{12631205@mail.sustech.edu.cn} \enspace{\color{RuleGray}|}\enspace \faIcon{globe}\;\href{https://laip11.github.io}{laip11.github.io} \enspace{\color{RuleGray}|}\enspace \faIcon{github}\;\href{https://github.com/Laip11}{github.com/Laip11} \enspace{\color{RuleGray}|}\enspace \faIcon{graduation-cap}\;\href{https://scholar.google.com/citations?user=20r-yPwAAAAJ&hl=en}{Google Scholar} \enspace{\color{RuleGray}|}\enspace \faIcon{weixin}\;L4iP3n9}
+\end{center}
+\vspace{-6pt}
+
+% -------------------- Education --------------------
+\section{教育背景}
+\cventryzh{南方科技大学 (SUSTech)}{2026.09 - 2029.06（预计）}{计算机科学 博士研究生，统计与数据科学系}{导师：陈冠华 教授}
+\cventryzh{南方科技大学 (SUSTech)}{2024.09 - 2026.09}{数学 硕士研究生，统计与数据科学系}{导师：陈冠华 教授}
+\cventryzh{四川师范大学}{2020.09 - 2024.06}{统计学 理学学士，数学科学学院}{}
+
+% -------------------- Research Experience --------------------
+\needspace{5\baselineskip}
+\section{科研实习经历}
+\cventryzh{阿里巴巴 Token Hub}{2026.02 - 2026.06}{研究实习生，Mass AI 团队}{}
+\cventryzh{阿里国际数字商业集团 (AIDC)}{2025.10 - 2026.02}{研究实习生，AI Business 部门}{}
+
+% -------------------- Publications --------------------
+\section{发表论文}
+{\footnotesize\color{Muted}\textsuperscript{*} 表示同等贡献。\quad 研究方向：\textbf{智能体学习}、\textbf{奖励建模}、\textbf{科学构想}。}\par\vspace{2pt}
+\begin{enumerate}[leftmargin=1.5em, label={\small[\arabic*]}, itemsep=2.5pt, topsep=1pt, parsep=0pt]
+  \item \textbf{AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection}\\[0.5pt]
+        {\small \textbf{Peng Lai}\textsuperscript{*}, He Zhu\textsuperscript{*}, Zhiwen Ruan, Dongdong Zhang, Yun Chen, Peng Li, Furu Wei, Yang Liu, Guanhua Chen}\\[0.5pt]
+        {\small\textit{\color{Accent}EMNLP 2026 Findings}}{\small（\textbf{\color{Accent}OA Top 10\%}）} \cvlink{https://arxiv.org/pdf/2609.05899}{Paper} \cvlink{https://github.com/sustech-nlp/AlignDiff}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagDataBg}{TagDataFg}{Data Selection}\\[0.5pt]
+        {\footnotesize\color{Muted}\textbf{TL;DR：} 提出基于模型内在信号的偏好数据筛选框架：结合正/反向信号过滤噪声并识别清晰偏好样本，利用平均 NLL 差距优先筛选高难度样本，配合难度课程学习提升对齐效果。在 LLaMA 与 Qwen 系列及 AlpacaEval 2.0、Arena-Hard、MT-Bench 基准上均稳定超越 7 个强基线。}
+  \item \textbf{UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms}\\[0.5pt]
+        {\small \textbf{Peng Lai}, Yichao Du, Junchao Wu, Weibo Gao, Linan Yue, Longyue Wang, Weihua Luo, Derek F. Wong, Guanhua Chen}\\[0.5pt]
+        {\small\textit{\color{Accent}ICML 2026}} \cvlink{https://openreview.net/pdf?id=laiK6TlhL2}{Paper} \cvlink{https://github.com/Laip11/UniRRM/tree/main}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
+        {\footnotesize\color{Muted}\textbf{TL;DR：} 构建 103 语言、6 领域的 MixReward，提出统一推理奖励模型，经自适应评分标准生成与 SFT + GRPO 训练，单模型统一支持 pairwise/listwise/pointwise 评估，在 RWBench、M-RWBench、MM-Eval、JudgeBench 与 RWBench2 达同尺寸近 SOTA。}
+  \item \textbf{BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation}\\[0.5pt]
+        {\small \textbf{Peng Lai}\textsuperscript{*}, Zhihao Ou\textsuperscript{*}, Yong Wang, Longyue Wang, Jian Yang, Yun Chen, Guanhua Chen}\\[0.5pt]
+        {\small\textit{\color{Accent}ICLR 2026}} \cvlink{https://arxiv.org/pdf/2602.09383v1}{Paper} \cvlink{https://github.com/sustech-nlp/BiasScope}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\;\cvtag{TagHackingBg}{TagHackingFg}{Reward Hacking}\\[0.5pt]
+        {\footnotesize\color{Muted}\textbf{TL;DR：} 提出大模型驱动的自动化偏见发现框架，可跨模型家族与规模系统挖掘 LLM-as-a-Judge 中的未知评估偏见，将偏见分析从人工预设清单推进为主动探索；基于此构建高难度鲁棒性基准 JudgeBench-Pro，揭示前沿大模型评估器错误率仍超过 50\%。}
+  \item \textbf{Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations}\\[0.5pt]
+        {\small \textbf{Peng Lai}, Jianjie Zheng, Sijie Cheng, Yun Chen, Peng Li, Yang Liu, Guanhua Chen}\\[0.5pt]
+        {\small\textit{\color{Accent}NeurIPS 2025}} \cvlink{https://arxiv.org/pdf/2508.03550}{Paper} \cvlink{https://github.com/sustech-nlp/LAGER}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
+        {\footnotesize\color{Muted}\textbf{TL;DR：} 挖掘冻结大模型中高层内部表征与人类偏好的强对齐特性，提出即插即用的跨层 score-token logits 聚合框架，无需额外推理开销即可输出细粒度评分。在 Flask、HelpSteer、BIGGen 基准上 Spearman 相关性最高提升 7.5\%，无推理即追平或超越推理型评估方法。}
+  \item \textbf{Anchored Supervised Fine-Tuning}\\[0.5pt]
+        {\small He Zhu\textsuperscript{*}, Junyou Su\textsuperscript{*}, \textbf{Peng Lai}\textsuperscript{*}, Ren Ma, Wenjia Zhang, Linyi Yang, Guanhua Chen}\\[0.5pt]
+        {\small\textit{\color{Accent}ICLR 2026}} \cvlink{https://arxiv.org/pdf/2509.23753}{Paper} \cvlink{https://github.com/zhuchichi56/ASFT}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\\[0.5pt]
+        {\footnotesize\color{Muted}\textbf{TL;DR：} 从奖励加权回归（RWR）视角分析动态微调（DFT），证明其具备比 SFT 更紧的 RL 理论界并定位无锚定导致的分布漂移问题；提出引入轻量级 KL 正则的锚定微调（ASFT），以极低开销在数学推理、医疗知识与代码生成任务上全面超越 SFT 与 DFT。}
+\end{enumerate}
+
+% -------------------- Awards --------------------
+\needspace{4\baselineskip}
+\section{荣誉与奖项}
+\begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+  \item \textbf{优秀博士研究生}，南方科技大学（\textbf{\color{Accent}Top 1\%}） \hfill {\small\color{Muted}2026}
+  \item \textbf{优秀研究生}，南方科技大学（\textbf{\color{Accent}Top 5\%}） \hfill {\small\color{Muted}2025}
+  \item \textbf{研究生特等学业奖学金}，南方科技大学（\textbf{\color{Accent}Top 20\%}） \hfill {\small\color{Muted}2025}
+\end{itemize}
+
+\end{document}

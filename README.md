@@ -1,27 +1,40 @@
-# Personal Homepage (Simplified)
+# Personal Homepage & Bilingual CV (Single Source of Truth)
 
-This repository now uses a minimal static homepage setup.
+This repository maintains the personal homepage and both English/Chinese academic CVs from a single structured data file: `content/data.yaml`.
 
-## Files you only need to edit
+## Daily Workflow
 
+1. Edit `content/data.yaml` (profile, research focus, news, publications, working papers, internships, education, awards, services, teaching, and optional CV-only details).
+2. Run the sync script:
+
+```bash
+python3 scripts/sync_site_and_cv.py
+```
+
+This automatically updates:
+- `content/profile.md` & `content/main.md` (homepage fragments)
+- `index.html` (inline fallback blocks and FNV-1a digests)
+- `cv/CV.tex` -> `CV.pdf` (English academic CV, compiled via `xelatex`)
+- `cv/CV_zh.tex` -> `CV_zh.pdf` (Chinese academic CV, compiled via `xelatex`)
+
+Optional flags:
+- `python3 scripts/sync_site_and_cv.py --web-only` (only update homepage files)
+- `python3 scripts/sync_site_and_cv.py --cv-only` (only update `.tex` and `.pdf`)
+- `python3 scripts/sync_site_and_cv.py --no-compile` (generate `.tex` without running `xelatex`)
+
+## Key Files
+
+- `content/data.yaml`: single source of truth for homepage and CVs
+- `scripts/sync_site_and_cv.py`: generator script for homepage + bilingual LaTeX CVs
 - `index.html`: layout, style, and page behavior
-- `content/profile.md`: name, role, research, hobbies, and quick links in the header
-- `content/main.md`: main homepage content (about, news, papers, experience, etc.). Keep the existing HTML blocks and class names (`section-title`, `paper-card`, `exp-card`, …); plain Markdown headings alone will break layout and navigation.
-- `images/`: your avatar and paper figures
-- `blog/posts.json`: research blog index metadata
-- `blog/posts/<slug>/index.html`: each standalone interactive research report
+- `CV.pdf` / `CV_zh.pdf`: generated English and Chinese CVs
+- `images/`: avatar and paper figures
+- `blog/posts.json` & `blog/posts/<slug>/index.html`: research blog posts
 
-## Why this is simpler
+## Local Preview
 
-- no Jekyll build dependency
-- no Ruby/Gem setup
-- no theme include/layout complexity
-- content updates from markdown files (`profile.md` + `main.md`)
-
-## Local preview
-
-Use a simple static server:
-
-`python3 -m http.server 8000`
+```bash
+python3 -m http.server 8000
+```
 
 Then open `http://127.0.0.1:8000`.
