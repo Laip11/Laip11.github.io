@@ -30,6 +30,7 @@ profile:
   scholar: "https://scholar.google.com/citations?user=20r-yPwAAAAJ&hl=en"
   wechat: "L4iP3n9"
   cv_pdf: "CV.pdf"
+  cv_pdf_zh: "CV_zh.pdf"
   # Optional private fields shown only in CV (leave empty to hide)
   cv_extra:
     birthday: "2002-01-05"   # Auto-calculates age when generating CV_zh.pdf

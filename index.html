@@ -520,9 +520,85 @@
       line-height: 1;
     }
 
-    .icon-cv:hover {
+    .icon-cv:hover,
+    .cv-menu-wrap.is-open .icon-cv {
       color: #4338ca;
       background: rgba(67, 56, 202, 0.07);
+    }
+
+    .cv-menu-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .cv-menu {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%) translateY(4px);
+      min-width: 122px;
+      padding: 4px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 40;
+    }
+
+    .cv-menu::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 10px;
+    }
+
+    .cv-menu-wrap:hover .cv-menu,
+    .cv-menu-wrap:focus-within .cv-menu,
+    .cv-menu-wrap.is-open .cv-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .cv-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .cv-menu-item:hover {
+      background: rgba(67, 56, 202, 0.07);
+      color: #4338ca;
+      text-decoration: none;
+    }
+
+    .cv-menu-ext {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    .cv-menu-item:hover .cv-menu-ext {
+      color: #4338ca;
     }
 
     .icon-email:hover {
@@ -2174,7 +2250,7 @@
 
   <div class="page-layout">
     <aside class="profile-sidebar">
-      <header class="profile-header" id="profile-header" data-source-digest="9aab1b6c">
+      <header class="profile-header" id="profile-header" data-source-digest="45014f39">
 <img class="profile-avatar" src="images/1.webp" alt="Peng Lai avatar" width="256" height="256" fetchpriority="high" decoding="async">
 <div class="profile-info">
   <h1 class="profile-name">Peng Lai (赖鹏)</h1>
@@ -2195,9 +2271,15 @@
     <a class="icon-link icon-github" href="https://github.com/Laip11" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
     </a>
-    <a class="icon-link icon-cv" href="CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Curriculum Vitae (PDF)" data-tooltip="CV (PDF)">
-      <span class="icon-cv-text" aria-hidden="true">CV</span>
-    </a>
+    <div class="cv-menu-wrap">
+      <button type="button" class="icon-link icon-cv cv-menu-trigger" aria-label="Curriculum Vitae (EN / 中文)" aria-haspopup="true" aria-expanded="false">
+        <span class="icon-cv-text" aria-hidden="true">CV</span>
+      </button>
+      <div class="cv-menu" role="menu" aria-label="Choose CV language">
+        <a class="cv-menu-item" href="CV.pdf" target="_blank" rel="noopener noreferrer" role="menuitem"><span>English</span><span class="cv-menu-ext">PDF</span></a>
+        <a class="cv-menu-item" href="CV_zh.pdf" target="_blank" rel="noopener noreferrer" role="menuitem"><span>中文简历</span><span class="cv-menu-ext">PDF</span></a>
+      </div>
+    </div>
     <a class="icon-link icon-email" href="mailto:12631205@mail.sustech.edu.cn" aria-label="Email: 12631205@mail.sustech.edu.cn" data-tooltip="12631205@mail.sustech.edu.cn">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
     </a>
@@ -3104,6 +3186,37 @@
       return copied;
     }
 
+    function initCvMenu() {
+      document.querySelectorAll(".cv-menu-wrap").forEach((wrap) => {
+        if (wrap.dataset.cvMenuBound === "true") return;
+        wrap.dataset.cvMenuBound = "true";
+        const trigger = wrap.querySelector(".cv-menu-trigger");
+        if (!trigger) return;
+
+        const setOpen = (open) => {
+          wrap.classList.toggle("is-open", open);
+          trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setOpen(!wrap.classList.contains("is-open"));
+        });
+
+        wrap.querySelectorAll(".cv-menu-item").forEach((item) => {
+          item.addEventListener("click", () => setOpen(false));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!wrap.contains(e.target)) setOpen(false);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setOpen(false);
+        });
+      });
+    }
+
     function initWechatCopy() {
       document.querySelectorAll(".wechat-trigger").forEach((el) => {
         if (el.dataset.wechatBound === "true") return;
@@ -3842,6 +3955,7 @@
 
     function initPage() {
       wrapContentSections();
+      initCvMenu();
       initWechatCopy();
       initResearchShowcase();
       initPaperToggle();
@@ -3861,6 +3975,7 @@
         syncFragmentIfChanged("content/main.md", document.getElementById("main-content"), true),
       ]).then(([profileChanged, mainChanged]) => {
         if (profileChanged) {
+          initCvMenu();
           initWechatCopy();
           initResearchShowcase();
         }
