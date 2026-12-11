@@ -1554,10 +1554,20 @@
       background: #ffffff;
     }
 
-    @media (max-width: 720px) {
+    .cv-preview-img {
+      display: none;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+    }
+
+    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
       .cv-frame {
-        height: 70vh;
-        min-height: 500px;
+        display: none;
+      }
+
+      .cv-preview-img {
+        display: block;
       }
     }
 
@@ -2783,6 +2793,7 @@
         </div>
         <div class="cv-frame-wrap">
           <iframe id="cv-frame" class="cv-frame" title="Curriculum Vitae PDF Preview"></iframe>
+          <img id="cv-preview-img" class="cv-preview-img" alt="Curriculum Vitae Preview" loading="lazy" decoding="async">
         </div>
       </section>
       <footer class="site-footer">
@@ -4008,21 +4019,30 @@
       const cvEl = document.getElementById("cv-view");
       const cvTab = document.querySelector(".top-nav-cv");
       const cvFrame = document.getElementById("cv-frame");
+      const cvPreviewImg = document.getElementById("cv-preview-img");
       const cvOpenLink = document.getElementById("cv-open-link");
       const cvDownloadLink = document.getElementById("cv-download-link");
       const cvLangBtns = Array.from(document.querySelectorAll(".cv-lang-btn"));
 
       const CV_FILES = {
-        en: { file: "CV.pdf", download: "Peng_Lai_CV_EN.pdf" },
-        zh: { file: "CV_zh.pdf", download: "Peng_Lai_CV_ZH.pdf" },
+        en: { file: "CV.pdf", preview: "images/cv-en.webp", download: "Peng_Lai_CV_EN.pdf" },
+        zh: { file: "CV_zh.pdf", preview: "images/cv-zh.webp", download: "Peng_Lai_CV_ZH.pdf" },
       };
       let currentCvLang = "en";
+
+      const isMobileCvMode = () =>
+        window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)").matches;
 
       const setCvLang = (lang, updateHash = false) => {
         const next = lang === "zh" ? "zh" : "en";
         currentCvLang = next;
         const cfg = CV_FILES[next];
-        if (cvFrame && cvFrame.dataset.loadedFile !== cfg.file) {
+        if (isMobileCvMode()) {
+          if (cvPreviewImg && cvPreviewImg.dataset.loadedPreview !== cfg.preview) {
+            cvPreviewImg.src = cfg.preview;
+            cvPreviewImg.dataset.loadedPreview = cfg.preview;
+          }
+        } else if (cvFrame && cvFrame.dataset.loadedFile !== cfg.file) {
           cvFrame.src = `${cfg.file}#view=FitH`;
           cvFrame.dataset.loadedFile = cfg.file;
         }

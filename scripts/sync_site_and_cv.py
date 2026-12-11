@@ -907,6 +907,45 @@ def compile_latex(tex_path: Path, output_pdf: Path) -> None:
     shutil.copy2(built_pdf, output_pdf)
     print(f"  [PDF] {output_pdf.relative_to(REPO_ROOT)}")
 
+    # Render crisp WebP preview image(s) for smooth mobile viewing (avoids iOS/Android PDF iframe scroll lock)
+    preview_stem = "cv-zh" if tex_path.stem.endswith("_zh") else "cv-en"
+    render_pdf_preview(output_pdf, REPO_ROOT / "images" / f"{preview_stem}.webp")
+
+
+def render_pdf_preview(pdf_path: Path, out_webp: Path) -> None:
+    """Render PDF page 1 (or stacked pages) to a crisp WebP image for mobile CV preview."""
+    pdftoppm = shutil.which("pdftoppm")
+    if not pdftoppm:
+        return
+    tmp_prefix = CV_BUILD_DIR / f"preview_{out_webp.stem}"
+    for old in CV_BUILD_DIR.glob(f"preview_{out_webp.stem}-*.png"):
+        old.unlink()
+    subprocess.run(
+        [pdftoppm, "-png", "-r", "200", str(pdf_path), str(tmp_prefix)],
+        check=True,
+        capture_output=True,
+    )
+    pages = sorted(CV_BUILD_DIR.glob(f"preview_{out_webp.stem}-*.png"))
+    if not pages:
+        return
+    from PIL import Image
+
+    imgs = [Image.open(p).convert("RGB") for p in pages]
+    if len(imgs) == 1:
+        combined = imgs[0]
+    else:
+        width = max(im.width for im in imgs)
+        gap = 24
+        total_h = sum(im.height for im in imgs) + gap * (len(imgs) - 1)
+        combined = Image.new("RGB", (width, total_h), (241, 245, 249))
+        y = 0
+        for im in imgs:
+            combined.paste(im, ((width - im.width) // 2, y))
+            y += im.height + gap
+    out_webp.parent.mkdir(parents=True, exist_ok=True)
+    combined.save(out_webp, "WEBP", quality=90, method=4)
+    print(f"  [IMG] {out_webp.relative_to(REPO_ROOT)}")
+
 
 # ---------------------------------------------------------------------------
 # Main Entry
