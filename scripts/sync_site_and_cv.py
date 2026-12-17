@@ -146,20 +146,20 @@ def format_topics_latex(topics: list[dict[str, str]]) -> str:
     return r"\;".join(pills)
 
 
-def get_self_author_role(pub: dict[str, Any], lang: str) -> str:
-    """Infer concise author-role label (First Author / Co-First Author / Co-Author) for CV."""
+def get_self_author_role(pub: dict[str, Any], lang: str) -> tuple[str, bool]:
+    """Infer concise author-role label and whether self is the 1st-listed author."""
     override_key = f"cv_role_{lang}"
     if pub.get(override_key):
-        return pub[override_key]
+        return pub[override_key], pub.get("author_rank") == 1
     for idx, token in enumerate(pub.get("authors", [])):
         _, is_self, is_equal = parse_author_token(token)
         if is_self:
+            if idx == 0:
+                return ("第一作者" if lang == "zh" else "First Author"), True
             if is_equal:
-                return "共同第一作者" if lang == "zh" else "Co-First Author"
-            if idx == 0 or pub.get("author_rank") == 1:
-                return "第一作者" if lang == "zh" else "First Author"
-            return "合作作者" if lang == "zh" else "Co-Author"
-    return "合作作者" if lang == "zh" else "Co-Author"
+                return ("共同第一作者" if lang == "zh" else "Co-First Author"), False
+            return ("合作作者" if lang == "zh" else "Co-Author"), False
+    return ("合作作者" if lang == "zh" else "Co-Author"), False
 
 
 def format_authors_latex(authors: list[str]) -> str:
@@ -493,7 +493,7 @@ def sync_index_html(profile_html: str, main_html: str) -> None:
 
 LATEX_PREAMBLE_COMMON = r"""\documentclass[10pt,a4paper]{article}
 
-\usepackage[top=0.44in,bottom=0.44in,left=0.56in,right=0.56in]{geometry}
+\usepackage[top=0.28in,bottom=0.24in,left=0.48in,right=0.48in,footskip=0pt]{geometry}
 \usepackage{fontspec}
 \usepackage{xeCJK}
 \usepackage[dvipsnames,svgnames]{xcolor}
@@ -555,31 +555,28 @@ LATEX_PREAMBLE_COMMON = r"""\documentclass[10pt,a4paper]{article}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\linespread{1.05}
+\linespread{0.98}
 
-% Subtle footer with page numbers
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[C]{\footnotesize\color{Muted} \thepage}
+% Clean 1-page resume: suppress footer page number
+\pagestyle{empty}
 
 % Section heading style
 \titleformat{\section}
   {\normalsize\bfseries\color{Accent}__SECTION_STYLE__}
   {}{0pt}{}
   [\vspace{1pt}{\color{Accent}\titlerule[0.75pt]}]
-\titlespacing*{\section}{0pt}{6.5pt}{3pt}
+\titlespacing*{\section}{0pt}{4.5pt}{2pt}
 
 % Reusable layout helpers
 \newcommand{\cvlink}[2]{\href{#1}{\color{LinkBlue}\footnotesize[\,#2\,]}}
 \newcommand{\cvtag}[3]{{\setlength{\fboxsep}{1.6pt}\colorbox{#1}{\scriptsize\bfseries\color{#2}\,#3\,}}}
 \newcommand{\cventry}[4]{%
   \noindent\textbf{#1} \hfill {\small\color{Muted}#2}\\[0.5pt]
-  {\small\textit{#3}} \hfill {\small\color{Muted}#4}\par\vspace{2.5pt}%
+  {\small\textit{#3}} \hfill {\small\color{Muted}#4}\par\vspace{1.5pt}%
 }
 \newcommand{\cventryzh}[4]{%
   \noindent\textbf{#1} \hfill {\small\color{Muted}#2}\\[0.5pt]
-  {\small #3} \hfill {\small\color{Muted}#4}\par\vspace{2.5pt}%
+  {\small #3} \hfill {\small\color{Muted}#4}\par\vspace{1.5pt}%
 }
 """
 
@@ -639,11 +636,15 @@ def render_cv_en_tex(data: dict[str, Any]) -> str:
         links_str = (" " + " ".join(links)) if links else ""
         venue_str = latex_escape(pub["venue"])
         note_en = (pub.get("cv_venue_note_en") or "").strip()
-        role_en = latex_escape(get_self_author_role(pub, "en"))
+        role_en_raw, is_first_en = get_self_author_role(pub, "en")
+        role_en = latex_escape(role_en_raw)
         venue_display = rf"{{\small\textit{{\color{{Accent}}{venue_str}}}}}"
         if note_en:
             venue_display += rf" {{\small(\textbf{{\color{{Accent}}{latex_escape(note_en)}}})}}"
-        venue_display += rf" {{\small$\cdot$ \textbf{{{role_en}}}}}"
+        if is_first_en:
+            venue_display += rf" {{\small$\cdot$ \textbf{{\color{{Accent}}{role_en}}}}}"
+        else:
+            venue_display += rf" {{\small$\cdot$ \color{{Muted}}{role_en}}}"
         tldr_en = pub.get("cv_tldr_en") or pub.get("tldr")
         tldr_line = ""
         if tldr_en:
@@ -655,6 +656,39 @@ def render_cv_en_tex(data: dict[str, Any]) -> str:
             f"        {venue_display}{links_str}{topics_tail}{tldr_line}"
         )
     pubs_tex = "\n".join(pub_items)
+
+    # Selected Working Papers (compact 2-line format when include_in_cv: true)
+    cv_wps_en = [wp for wp in data.get("working_papers", []) if wp.get("include_in_cv")]
+    wp_section_en = ""
+    if cv_wps_en:
+        wp_items_en: list[str] = []
+        for wp in cv_wps_en:
+            role_raw, is_first = get_self_author_role(wp, "en")
+            role_esc = latex_escape(role_raw)
+            role_disp = (
+                rf"\textbf{{\color{{Accent}}{role_esc}}}" if is_first else rf"\color{{Muted}}{role_esc}"
+            )
+            topics_str = format_topics_latex(wp.get("topics", []))
+            topics_tail = (rf" \hfill {topics_str}") if topics_str else ""
+            tldr_wp_en = wp.get("cv_tldr_en") or wp.get("tldr")
+            tldr_wp_line_en = (
+                f"\\\\[0.5pt]\n        {{\\footnotesize\\color{{Muted}}\\textbf{{TL;DR:}} {latex_escape(tldr_wp_en)}}}"
+                if tldr_wp_en
+                else ""
+            )
+            wp_link_en = rf" \cvlink{{{wp['paper_url']}}}{{arXiv}}" if wp.get("paper_url") else ""
+            wp_items_en.append(
+                f"  \\item \\textbf{{{latex_escape(wp['title'])}}}\\\\[0.5pt]\n"
+                f"        {{\\small\\textit{{\\color{{Muted}}{latex_escape(wp['status_en'])}}}}} "
+                f"{{\\small$\\cdot$ {role_disp}}}{wp_link_en}{topics_tail}{tldr_wp_line_en}"
+            )
+        wp_section_en = (
+            "\n% -------------------- Working Papers --------------------\n"
+            "\\section{Selected Working Papers}\n"
+            "\\begin{enumerate}[leftmargin=1.8em, label={\\small[W\\arabic*]}, itemsep=1pt, topsep=1pt, parsep=0pt]\n"
+            + "\n".join(wp_items_en)
+            + "\n\\end{enumerate}\n"
+        )
 
     # Internships / Research Experience
     intern_blocks: list[str] = []
@@ -683,10 +717,24 @@ def render_cv_en_tex(data: dict[str, Any]) -> str:
             escaped,
         )
 
-    # Awards
+    # Awards (only awards with include_in_cv != False)
+    cv_awards = [a for a in data["awards"] if a.get("include_in_cv", True)]
     award_lines = "\n".join(
-        rf"  \item \textbf{{{latex_escape(a['title_en'])}}}, {format_award_org(a['org_en'])} \hfill {{\small\color{{Muted}}{latex_escape(str(a['date']))}}}"
-        for a in data["awards"]
+        rf"  \item {{\small \textbf{{{latex_escape(a['title_en'])}}}, {format_award_org(a['org_en'])}}} \hfill {{\small\color{{Muted}}{latex_escape(str(a['date']))}}}"
+        for a in cv_awards
+    )
+
+    # Research Interests (directly synced from homepage research_pillars)
+    ri_lines = "\n".join(
+        rf"  \item {{\small \textbf{{{latex_escape(item['name_en'])}}}: {latex_escape(item['desc_en'])}}}"
+        for item in data["research_pillars"]
+    )
+    ri_section = (
+        "\n% -------------------- Research Interests --------------------\n"
+        "\\section{Research Interests}\n"
+        "\\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=1pt, parsep=0pt]\n"
+        f"{ri_lines}\n"
+        "\\end{itemize}\n"
     )
 
     # Optional Skills
@@ -724,23 +772,22 @@ def render_cv_en_tex(data: dict[str, Any]) -> str:
 % -------------------- Education --------------------
 \section{{Education}}
 {edu_tex}
+{ri_section}
+% -------------------- Publications --------------------
+\section{{Publications}}
+\begin{{enumerate}}[leftmargin=1.5em, label={{\small[\arabic*]}}, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+{pubs_tex}
+\end{{enumerate}}
+{wp_section_en}
 
 % -------------------- Internship Experience --------------------
 \needspace{{5\baselineskip}}
 \section{{Internship Experience}}
 {intern_tex}
 
-% -------------------- Publications --------------------
-\section{{Publications}}
-{{\footnotesize\color{{Muted}}Research Focus: {pillar_keywords}.}}\par\vspace{{2pt}}
-\begin{{enumerate}}[leftmargin=1.5em, label={{\small[\arabic*]}}, itemsep=3.5pt, topsep=1pt, parsep=0pt]
-{pubs_tex}
-\end{{enumerate}}
-
 % -------------------- Awards --------------------
-\needspace{{4\baselineskip}}
 \section{{Honors \& Awards}}
-\begin{{itemize}}[leftmargin=1.2em, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+\begin{{itemize}}[leftmargin=1.2em, itemsep=0.5pt, topsep=1pt, parsep=0pt]
 {award_lines}
 \end{{itemize}}
 {skills_section}
@@ -807,11 +854,15 @@ def render_cv_zh_tex(data: dict[str, Any]) -> str:
         links_str = (" " + " ".join(links)) if links else ""
         venue_str = latex_escape(pub["venue"])
         note_zh = (pub.get("cv_venue_note_zh") or pub.get("cv_venue_note_en") or "").strip()
-        role_zh = latex_escape(get_self_author_role(pub, "zh"))
+        role_zh_raw, is_first_zh = get_self_author_role(pub, "zh")
+        role_zh = latex_escape(role_zh_raw)
         venue_display = rf"{{\small\textit{{\color{{Accent}}{venue_str}}}}}"
         if note_zh:
             venue_display += rf"{{\small（\textbf{{\color{{Accent}}{latex_escape(note_zh)}}}）}}"
-        venue_display += rf" {{\small$\cdot$ \textbf{{{role_zh}}}}}"
+        if is_first_zh:
+            venue_display += rf" {{\small$\cdot$ \textbf{{\color{{Accent}}{role_zh}}}}}"
+        else:
+            venue_display += rf" {{\small$\cdot$ \color{{Muted}}{role_zh}}}"
         tldr_zh = pub.get("cv_tldr_zh") or pub.get("tldr_zh") or pub.get("tldr")
         tldr_line = ""
         if tldr_zh:
@@ -823,6 +874,38 @@ def render_cv_zh_tex(data: dict[str, Any]) -> str:
             f"        {venue_display}{links_str}{topics_tail}{tldr_line}"
         )
     pubs_tex = "\n".join(pub_items)
+
+    cv_wps_zh = [wp for wp in data.get("working_papers", []) if wp.get("include_in_cv")]
+    wp_section_zh = ""
+    if cv_wps_zh:
+        wp_items_zh: list[str] = []
+        for wp in cv_wps_zh:
+            role_raw, is_first = get_self_author_role(wp, "zh")
+            role_esc = latex_escape(role_raw)
+            role_disp = (
+                rf"\textbf{{\color{{Accent}}{role_esc}}}" if is_first else rf"\color{{Muted}}{role_esc}"
+            )
+            topics_str = format_topics_latex(wp.get("topics", []))
+            topics_tail = (rf" \hfill {topics_str}") if topics_str else ""
+            tldr_wp_zh = wp.get("cv_tldr_zh") or wp.get("cv_tldr_en") or wp.get("tldr")
+            tldr_wp_line_zh = (
+                f"\\\\[0.5pt]\n        {{\\footnotesize\\color{{Muted}}\\textbf{{TL;DR：}} {latex_escape(tldr_wp_zh)}}}"
+                if tldr_wp_zh
+                else ""
+            )
+            wp_link_zh = rf" \cvlink{{{wp['paper_url']}}}{{arXiv}}" if wp.get("paper_url") else ""
+            wp_items_zh.append(
+                f"  \\item \\textbf{{{latex_escape(wp['title'])}}}\\\\[0.5pt]\n"
+                f"        {{\\small\\color{{Muted}}{latex_escape(wp['status_zh'])}}} "
+                f"{{\\small$\\cdot$ {role_disp}}}{wp_link_zh}{topics_tail}{tldr_wp_line_zh}"
+            )
+        wp_section_zh = (
+            "\n% -------------------- Working Papers --------------------\n"
+            "\\section{在审与在研论文}\n"
+            "\\begin{enumerate}[leftmargin=1.8em, label={\\small[W\\arabic*]}, itemsep=1pt, topsep=1pt, parsep=0pt]\n"
+            + "\n".join(wp_items_zh)
+            + "\n\\end{enumerate}\n"
+        )
 
     intern_blocks: list[str] = []
     for item in data["internships"]:
@@ -850,9 +933,22 @@ def render_cv_zh_tex(data: dict[str, Any]) -> str:
             escaped,
         )
 
+    cv_awards_zh = [a for a in data["awards"] if a.get("include_in_cv", True)]
     award_lines = "\n".join(
-        rf"  \item \textbf{{{latex_escape(a['title_zh'])}}}，{format_award_org_zh(a['org_zh'])} \hfill {{\small\color{{Muted}}{latex_escape(str(a['date']))}}}"
-        for a in data["awards"]
+        rf"  \item {{\small \textbf{{{latex_escape(a['title_zh'])}}}，{format_award_org_zh(a['org_zh'])}}} \hfill {{\small\color{{Muted}}{latex_escape(str(a['date']))}}}"
+        for a in cv_awards_zh
+    )
+
+    ri_lines_zh = "\n".join(
+        rf"  \item {{\small \textbf{{{latex_escape(item['name_zh'])}}}：{latex_escape(item['desc_zh'])}}}"
+        for item in data["research_pillars"]
+    )
+    ri_section_zh = (
+        "\n% -------------------- Research Interests --------------------\n"
+        "\\section{研究方向}\n"
+        "\\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=1pt, parsep=0pt]\n"
+        f"{ri_lines_zh}\n"
+        "\\end{itemize}\n"
     )
 
     skills_section = ""
@@ -889,23 +985,23 @@ def render_cv_zh_tex(data: dict[str, Any]) -> str:
 % -------------------- Education --------------------
 \section{{教育背景}}
 {edu_tex}
+{ri_section_zh}
+% -------------------- Publications --------------------
+\section{{发表论文}}
+\begin{{enumerate}}[leftmargin=1.5em, label={{\small[\arabic*]}}, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+{pubs_tex}
+\end{{enumerate}}
+{wp_section_zh}
 
 % -------------------- Internship Experience --------------------
 \needspace{{5\baselineskip}}
 \section{{实习经历}}
 {intern_tex}
 
-% -------------------- Publications --------------------
-\section{{发表论文}}
-{{\footnotesize\color{{Muted}}研究方向：{pillar_keywords}。}}\par\vspace{{2pt}}
-\begin{{enumerate}}[leftmargin=1.5em, label={{\small[\arabic*]}}, itemsep=3.5pt, topsep=1pt, parsep=0pt]
-{pubs_tex}
-\end{{enumerate}}
-
 % -------------------- Awards --------------------
 \needspace{{4\baselineskip}}
 \section{{荣誉与奖项}}
-\begin{{itemize}}[leftmargin=1.2em, itemsep=1.5pt, topsep=1pt, parsep=0pt]
+\begin{{itemize}}[leftmargin=1.2em, itemsep=1pt, topsep=1pt, parsep=0pt]
 {award_lines}
 \end{{itemize}}
 {skills_section}

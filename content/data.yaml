@@ -144,8 +144,8 @@ publications:
       - "Yang Liu"
       - "Guanhua Chen"
     tldr: "Filters preference data using model-intrinsic positive/inverse signals and NLL-gap difficulty prioritization to consistently improve LLM alignment."
-    cv_tldr_en: "Proposes a model-intrinsic preference data filtering framework that identifies clear preference pairs via positive/inverse signals and prioritizes harder samples by average NLL gap, plus difficulty-based curriculum learning. Consistently outperforms 7 strong baselines across LLaMA and Qwen families on AlpacaEval 2.0, Arena-Hard, and MT-Bench."
-    cv_tldr_zh: "提出基于模型内在信号的偏好数据筛选框架：结合正/反向信号过滤噪声并识别清晰偏好样本，利用平均 NLL 差距优先筛选高难度样本，配合难度课程学习提升对齐效果。在 LLaMA 与 Qwen 系列及 AlpacaEval 2.0、Arena-Hard、MT-Bench 基准上均稳定超越 7 个强基线。"
+    cv_tldr_en: "External preference filters misalign with model distributions, while implicit-reward filters worsen DPO's squeezing effect. Decouples clarity (positive/inverse RAD) and difficulty (NLL-gap ANG) with curriculum learning, beating SDPO by +6.3/+3.2 LC win rate on AlpacaEval 2.0."
+    cv_tldr_zh: "针对外部偏好筛选与模型分布失配、隐式奖励筛选易加剧 DPO 挤压效应的问题，解耦信号清晰度（正/反向 RAD）与样本难度（NLL 差距 ANG）并引入课程学习，在 AlpacaEval 2.0 上超最强基线 SDPO 6.3/3.2 分。"
     image:
       src: "images/aligndiff.webp"
       alt: "AlignDiff Framework Figure"
@@ -175,8 +175,8 @@ publications:
       - "Derek F. Wong"
       - "Guanhua Chen"
     tldr: "Introduces MixReward (103 languages) and a unified reasoning reward model with dynamic, instruction-adaptive criteria across evaluation paradigms."
-    cv_tldr_en: "Builds MixReward (103 languages, 6 domains) and a unified reasoning reward model supporting pairwise, listwise, and pointwise evaluation via adaptive rubric generation and two-stage SFT + GRPO training. Achieves near-SOTA performance among comparable-size models across RWBench, M-RWBench, MM-Eval, JudgeBench, and RWBench2."
-    cv_tldr_zh: "构建 103 语言、6 领域的 MixReward，提出统一推理奖励模型，经自适应评分标准生成与 SFT + GRPO 训练，单模型统一支持 pairwise/listwise/pointwise 评估，在 RWBench、M-RWBench、MM-Eval、JudgeBench 与 RWBench2 达同尺寸近 SOTA。"
+    cv_tldr_en: "Existing RMs suffer from static rubrics, fragmented evaluation formats, and narrow language support. Builds MixReward (103 languages) and trains a unified SFT+GRPO RM with dynamic rubric generation across pairwise/listwise/pointwise settings, achieving near-SOTA across 5 benchmarks."
+    cv_tldr_zh: "针对现有奖励模型受限于静态评分标准、评估范式割裂与语种覆盖不足的问题，构建 103 语言 MixReward 并以 SFT+GRPO 训练支持动态 Rubric 生成的统一推理奖励模型，单模型覆盖多范式评估并在 5 项基准达近 SOTA。"
     image:
       src: "images/unirrm.webp"
       alt: "UniRRM Framework Figure"
@@ -204,8 +204,8 @@ publications:
       - "Yun Chen"
       - "Guanhua Chen"
     tldr: "Automates discovery of unknown biases in LLM-as-a-Judge and introduces JudgeBench-Pro, where even frontier evaluators exceed 50% error rates."
-    cv_tldr_en: "Introduces an LLM-driven framework to automatically and at scale discover unknown evaluation biases in LLM-as-a-Judge across model families and scales, shifting bias analysis from manual checklists to active exploration. Constructs JudgeBench-Pro, revealing >50% error rates even for frontier LLM evaluators."
-    cv_tldr_zh: "提出大模型驱动的自动化偏见发现框架，可跨模型家族与规模系统挖掘 LLM-as-a-Judge 中的未知评估偏见，将偏见分析从人工预设清单推进为主动探索；基于此构建高难度鲁棒性基准 JudgeBench-Pro，揭示前沿大模型评估器错误率仍超过 50%。"
+    cv_tldr_en: "Judge bias studies passively verify manual checklists and miss unknown biases. Proposes iterative LLM-driven bias discovery whose synthesized DPO data mitigates judge bias, plus JudgeBench-Pro (+25.9% error over JudgeBench; >50% error for frontier judges)."
+    cv_tldr_zh: "针对现有评估偏见研究局限于验证人工预设清单、难以发现未知偏见的问题，提出迭代式潜在偏见自动挖掘与验证框架，可合成偏好数据经 DPO 缓解偏见并提升鲁棒性；另构建 JudgeBench-Pro（前沿评估器错误率超 50%）。"
     image:
       src: "images/biasscope_fig.webp"
       alt: "BiasScope Framework Figure"
@@ -232,8 +232,8 @@ publications:
       - "Yang Liu"
       - "Guanhua Chen"
     tldr: "A plug-and-play method aggregating cross-layer score-token logits from frozen LLMs to boost human alignment by up to 7.5% without extra reasoning."
-    cv_tldr_en: "Leverages middle-to-upper layer representations of frozen LLMs via a post-hoc, plug-and-play framework that aggregates cross-layer score-token logits into expected human-aligned scores with zero extra reasoning overhead. Improves Spearman correlation by up to 7.5% on Flask, HelpSteer, and BIGGen, matching or surpassing reasoning-based judges."
-    cv_tldr_zh: "挖掘冻结大模型中高层内部表征与人类偏好的强对齐特性，提出即插即用的跨层 score-token logits 聚合框架，无需额外推理开销即可输出细粒度评分。在 Flask、HelpSteer、BIGGen 基准上 Spearman 相关性最高提升 7.5%，无推理即追平或超越推理型评估方法。"
+    cv_tldr_en: "Improving LLM judges often needs costly reasoning or fine-tuning, while final-layer scores miss human-aligned middle-to-upper representations. Aggregates cross-layer score-token logits on frozen LLMs, boosting Spearman correlation up to +7.5% on Flask/HelpSteer/BIGGen."
+    cv_tldr_zh: "针对表层输出评分忽视与人类判断更对齐的中高层表征且 CoT/微调开销大的问题，提出冻结模型上的即插即用跨层 score-token logits 聚合方法，零额外推理即在 Flask/HelpSteer/BIGGen 提升 Spearman 相关性最高 7.5%。"
     image:
       src: "images/lager_fig.webp"
       alt: "LAGER Framework Figure"
@@ -260,8 +260,8 @@ publications:
       - "Linyi Yang"
       - "Guanhua Chen"
     tldr: "Stabilizes dynamic fine-tuning with lightweight KL anchoring via a reward-weighted regression lens, outperforming SFT and DFT across reasoning, medicine, and code."
-    cv_tldr_en: "Analyzes Dynamic Fine-Tuning (DFT) through a reward-weighted regression (RWR) lens, proving tighter RL bounds than SFT while diagnosing distributional drift from missing anchoring. Augments DFT with lightweight KL regularization, consistently outperforming SFT and DFT across math reasoning, medicine, and code with minimal overhead."
-    cv_tldr_zh: "从奖励加权回归（RWR）视角分析动态微调（DFT），证明其具备比 SFT 更紧的 RL 理论界并定位无锚定导致的分布漂移问题；提出引入轻量级 KL 正则的锚定微调（ASFT），以极低开销在数学推理、医疗知识与代码生成任务上全面超越 SFT 与 DFT。"
+    cv_tldr_en: "DFT bridges SFT efficiency and RL generalization in math but destabilizes on knowledge tasks. Proves via RWR that DFT tightens RL bounds yet suffers KL drift without anchoring; adds lightweight KL anchoring to beat SFT/DFT on math, medicine, and code."
+    cv_tldr_zh: "针对 DFT 虽在数学推理中兼顾 SFT 效率与 RL 泛化却在知识任务上训练不稳定的问题，基于 RWR 证明其具备更紧 RL 下界但因缺乏分布锚定导致 KL 漂移；引入轻量级 KL 锚定，在数学、医疗与代码任务上全面超越 SFT/DFT。"
     image:
       src: "images/asft.webp"
       alt: "ASFT Figure"
@@ -272,6 +272,8 @@ publications:
 
 working_papers:
   - title: "ROAM: Robust Organization of Atomic Memories for Agents through Semantic Relations"
+    include_in_cv: true
+    paper_url: "https://arxiv.org/pdf/2609.09778"
     topics:
       - { label: "Agentic", class: "topic-agentic" }
     authors:
@@ -284,6 +286,8 @@ working_papers:
     status_en: "Under Review · NAACL"
     status_zh: "在审 · NAACL"
     status_type: "review"
+    cv_tldr_en: "Accumulated agent memories suffer redundancy and conflicts, while LLM-driven CRUD edits are error-prone. Decouples semantic relation classification from memory maintenance via Primary/Evidence roles and answer-time fusion, boosting accuracy by up to +29.8 pp."
+    cv_tldr_zh: "针对长程智能体记忆累积导致的冗余冲突及 LLM 直接 CRUD 编辑易出错问题，将语义关系判定与记忆维护解耦，经 Primary/Evidence 角色组织与问答时融合，准确率最高提升 29.8 个百分点。"
 
   - title: "Multi-Agent Framework for Flow Field Design of Water Electrolysis"
     topics:
@@ -312,7 +316,8 @@ working_papers:
     status_zh: "在审 · NAACL"
     status_type: "review"
 
-  - title: "From Scalar Reward Models to Reward Systems for Evolving LLM Agents"
+  - title: "From Reward Models to Reward Systems for Evolving LLM Agents"
+    include_in_cv: true
     topics:
       - { label: "Agentic", class: "topic-agentic" }
       - { label: "Reward Modeling", class: "topic-reward" }
@@ -327,6 +332,8 @@ working_papers:
     status_en: "In Preparation"
     status_zh: "撰写中"
     status_type: "prep"
+    cv_tldr_en: "Survey on why static scorers fail under multi-step agent RL (active exploitation & passive degradation); decomposes reward into specification, evidence, judgment, and reward mapping, formalizes anchored adaptation for reward-level RSI, and exposes gaps in environment evidence and online verification."
+    cv_tldr_zh: "本综述系统剖析静态奖励模型在多步智能体 RL 中因主动利用与被动退化而失效的根因，将奖励链路拆解为规范、证据、评判与奖励映射四模块，并形式化面向奖励级 RSI 的锚定自适应（将验证基准与修改权限置于环外），指出当前工作普遍忽视环境证据与独立在线验证。"
 
   - title: "SciSpark: A Benchmark for Popular Science Writing for Young Readers"
     topics:
