@@ -114,19 +114,19 @@
 \section{发表论文}
 \begin{enumerate}[leftmargin=1.5em, label={\small[\arabic*]}, itemsep=1.5pt, topsep=1pt, parsep=0pt]
   \item \textbf{AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection}\\[0.5pt]
-        {\small\textit{\color{Accent}EMNLP 2026 Findings}}{\small（\textbf{\color{Accent}OA Top 10\%}）} {\small$\cdot$ \textbf{\color{Accent}第一作者}} \cvlink{https://arxiv.org/pdf/2609.05899}{Paper} \cvlink{https://github.com/sustech-nlp/AlignDiff}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagDataBg}{TagDataFg}{Data Selection}\\[0.5pt]
+        {\small\textit{\color{Accent}EMNLP 2026 Findings}}{\small（\textbf{\color{Accent}OA Top 10\%}）} {\small$\cdot$ \textbf{\color{Accent}共同一作（第1）}} \cvlink{https://arxiv.org/pdf/2609.05899}{Paper} \cvlink{https://github.com/sustech-nlp/AlignDiff}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagDataBg}{TagDataFg}{Data Selection}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 针对外部偏好筛选与模型分布失配、隐式奖励筛选易加剧 DPO 挤压效应的问题，解耦信号清晰度（正/反向 RAD）与样本难度（NLL 差距 ANG）并引入课程学习，在 AlpacaEval 2.0 上超最强基线 SDPO 6.3/3.2 分。}
   \item \textbf{UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms}\\[0.5pt]
         {\small\textit{\color{Accent}ICML 2026}} {\small$\cdot$ \textbf{\color{Accent}第一作者}} \cvlink{https://openreview.net/pdf?id=laiK6TlhL2}{Paper} \cvlink{https://github.com/Laip11/UniRRM/tree/main}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 针对现有奖励模型受限于静态评分标准、评估范式割裂与语种覆盖不足的问题，构建 103 语言 MixReward 并以 SFT+GRPO 训练支持动态 Rubric 生成的统一推理奖励模型，单模型覆盖多范式评估并在 5 项基准达近 SOTA。}
   \item \textbf{BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation}\\[0.5pt]
-        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \textbf{\color{Accent}第一作者}} \cvlink{https://arxiv.org/pdf/2602.09383v1}{Paper} \cvlink{https://github.com/sustech-nlp/BiasScope}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\;\cvtag{TagHackingBg}{TagHackingFg}{Reward Hacking}\\[0.5pt]
+        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \textbf{\color{Accent}共同一作（第1）}} \cvlink{https://arxiv.org/pdf/2602.09383v1}{Paper} \cvlink{https://github.com/sustech-nlp/BiasScope}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\;\cvtag{TagHackingBg}{TagHackingFg}{Reward Hacking}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 针对现有评估偏见研究局限于验证人工预设清单、难以发现未知偏见的问题，提出迭代式潜在偏见自动挖掘与验证框架，可合成偏好数据经 DPO 缓解偏见并提升鲁棒性；另构建 JudgeBench-Pro（前沿评估器错误率超 50\%）。}
   \item \textbf{Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations}\\[0.5pt]
         {\small\textit{\color{Accent}NeurIPS 2025}} {\small$\cdot$ \textbf{\color{Accent}第一作者}} \cvlink{https://arxiv.org/pdf/2508.03550}{Paper} \cvlink{https://github.com/sustech-nlp/LAGER}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 针对表层输出评分忽视与人类判断更对齐的中高层表征且 CoT/微调开销大的问题，提出冻结模型上的即插即用跨层 score-token logits 聚合方法，零额外推理即在 Flask/HelpSteer/BIGGen 提升 Spearman 相关性最高 7.5\%。}
   \item \textbf{Anchored Supervised Fine-Tuning}\\[0.5pt]
-        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \color{Muted}共同第一作者} \cvlink{https://arxiv.org/pdf/2509.23753}{Paper} \cvlink{https://github.com/zhuchichi56/ASFT}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\\[0.5pt]
+        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \color{Muted}共同一作（第3）} \cvlink{https://arxiv.org/pdf/2509.23753}{Paper} \cvlink{https://github.com/zhuchichi56/ASFT}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 针对 DFT 虽在数学推理中兼顾 SFT 效率与 RL 泛化却在知识任务上训练不稳定的问题，基于 RWR 证明其具备更紧 RL 下界但因缺乏分布锚定导致 KL 漂移；引入轻量级 KL 锚定，在数学、医疗与代码任务上全面超越 SFT/DFT。}
 \end{enumerate}
 
@@ -134,7 +134,7 @@
 \section{在审与在研论文}
 \begin{enumerate}[leftmargin=1.8em, label={\small[W\arabic*]}, itemsep=1pt, topsep=1pt, parsep=0pt]
   \item \textbf{ROAM: Robust Organization of Atomic Memories for Agents through Semantic Relations}\\[0.5pt]
-        {\small\color{Muted}在审 $\cdot$ NAACL} {\small$\cdot$ \color{Muted}共同第一作者} \cvlink{https://arxiv.org/pdf/2609.09778}{arXiv} \hfill \cvtag{TagAgentBg}{TagAgentFg}{Agentic}\\[0.5pt]
+        {\small\color{Muted}在审 $\cdot$ NAACL} {\small$\cdot$ \color{Muted}共同一作（第2）} \cvlink{https://arxiv.org/pdf/2609.09778}{arXiv} \hfill \cvtag{TagAgentBg}{TagAgentFg}{Agentic}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR：} 针对长程智能体记忆累积导致的冗余冲突及 LLM 直接 CRUD 编辑易出错问题，将语义关系判定与记忆维护解耦，经 Primary/Evidence 角色组织与问答时融合，准确率最高提升 29.8 个百分点。}
   \item \textbf{From Reward Models to Reward Systems for Evolving LLM Agents}\\[0.5pt]
         {\small\color{Muted}撰写中} {\small$\cdot$ \textbf{\color{Accent}第一作者}} \hfill \cvtag{TagAgentBg}{TagAgentFg}{Agentic}\;\cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]

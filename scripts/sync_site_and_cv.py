@@ -146,18 +146,31 @@ def format_topics_latex(topics: list[dict[str, str]]) -> str:
     return r"\;".join(pills)
 
 
+def _ordinal_en(n: int) -> str:
+    if 10 <= (n % 100) <= 20:
+        return f"{n}th"
+    return f"{n}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th') }"
+
+
+def _ordinal_zh(n: int) -> str:
+    return f"第{n}"
+
+
 def get_self_author_role(pub: dict[str, Any], lang: str) -> tuple[str, bool]:
-    """Infer concise author-role label and whether self is the 1st-listed author."""
+    """Infer explicit author-role label (Sole First / Co-First with rank) and whether 1st-listed."""
     override_key = f"cv_role_{lang}"
     if pub.get(override_key):
         return pub[override_key], pub.get("author_rank") == 1
     for idx, token in enumerate(pub.get("authors", [])):
         _, is_self, is_equal = parse_author_token(token)
         if is_self:
+            rank = idx + 1
+            if is_equal:
+                if lang == "zh":
+                    return f"共同一作（{_ordinal_zh(rank)}）", (idx == 0)
+                return f"Co-First Author ({_ordinal_en(rank)})", (idx == 0)
             if idx == 0:
                 return ("第一作者" if lang == "zh" else "First Author"), True
-            if is_equal:
-                return ("共同第一作者" if lang == "zh" else "Co-First Author"), False
             return ("合作作者" if lang == "zh" else "Co-Author"), False
     return ("合作作者" if lang == "zh" else "Co-Author"), False
 

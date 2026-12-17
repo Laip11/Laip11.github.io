@@ -114,19 +114,19 @@
 \section{Publications}
 \begin{enumerate}[leftmargin=1.5em, label={\small[\arabic*]}, itemsep=1.5pt, topsep=1pt, parsep=0pt]
   \item \textbf{AlignDiff: Exploiting Model-Intrinsic Information for Better Preference Data Selection}\\[0.5pt]
-        {\small\textit{\color{Accent}EMNLP 2026 Findings}} {\small(\textbf{\color{Accent}OA Top 10\%})} {\small$\cdot$ \textbf{\color{Accent}First Author}} \cvlink{https://arxiv.org/pdf/2609.05899}{Paper} \cvlink{https://github.com/sustech-nlp/AlignDiff}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagDataBg}{TagDataFg}{Data Selection}\\[0.5pt]
+        {\small\textit{\color{Accent}EMNLP 2026 Findings}} {\small(\textbf{\color{Accent}OA Top 10\%})} {\small$\cdot$ \textbf{\color{Accent}Co-First Author (1st)}} \cvlink{https://arxiv.org/pdf/2609.05899}{Paper} \cvlink{https://github.com/sustech-nlp/AlignDiff}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagDataBg}{TagDataFg}{Data Selection}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR:} External preference filters misalign with model distributions, while implicit-reward filters worsen DPO's squeezing effect. Decouples clarity (positive/inverse RAD) and difficulty (NLL-gap ANG) with curriculum learning, beating SDPO by +6.3/+3.2 LC win rate on AlpacaEval 2.0.}
   \item \textbf{UniRRM: Unified Reasoning Reward Models Across Languages and Evaluation Paradigms}\\[0.5pt]
         {\small\textit{\color{Accent}ICML 2026}} {\small$\cdot$ \textbf{\color{Accent}First Author}} \cvlink{https://openreview.net/pdf?id=laiK6TlhL2}{Paper} \cvlink{https://github.com/Laip11/UniRRM/tree/main}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\;\cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR:} Existing RMs suffer from static rubrics, fragmented evaluation formats, and narrow language support. Builds MixReward (103 languages) and trains a unified SFT+GRPO RM with dynamic rubric generation across pairwise/listwise/pointwise settings, achieving near-SOTA across 5 benchmarks.}
   \item \textbf{BiasScope: Towards Automated Detection of Bias in LLM-as-a-Judge Evaluation}\\[0.5pt]
-        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \textbf{\color{Accent}First Author}} \cvlink{https://arxiv.org/pdf/2602.09383v1}{Paper} \cvlink{https://github.com/sustech-nlp/BiasScope}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\;\cvtag{TagHackingBg}{TagHackingFg}{Reward Hacking}\\[0.5pt]
+        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \textbf{\color{Accent}Co-First Author (1st)}} \cvlink{https://arxiv.org/pdf/2602.09383v1}{Paper} \cvlink{https://github.com/sustech-nlp/BiasScope}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\;\cvtag{TagHackingBg}{TagHackingFg}{Reward Hacking}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR:} Judge bias studies passively verify manual checklists and miss unknown biases. Proposes iterative LLM-driven bias discovery whose synthesized DPO data mitigates judge bias, plus JudgeBench-Pro (+25.9\% error over JudgeBench; >50\% error for frontier judges).}
   \item \textbf{Beyond the Surface: Enhancing LLM-as-a-Judge Alignment with Human via Internal Representations}\\[0.5pt]
         {\small\textit{\color{Accent}NeurIPS 2025}} {\small$\cdot$ \textbf{\color{Accent}First Author}} \cvlink{https://arxiv.org/pdf/2508.03550}{Paper} \cvlink{https://github.com/sustech-nlp/LAGER}{Code} \hfill \cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR:} Improving LLM judges often needs costly reasoning or fine-tuning, while final-layer scores miss human-aligned middle-to-upper representations. Aggregates cross-layer score-token logits on frozen LLMs, boosting Spearman correlation up to +7.5\% on Flask/HelpSteer/BIGGen.}
   \item \textbf{Anchored Supervised Fine-Tuning}\\[0.5pt]
-        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \color{Muted}Co-First Author} \cvlink{https://arxiv.org/pdf/2509.23753}{Paper} \cvlink{https://github.com/zhuchichi56/ASFT}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\\[0.5pt]
+        {\small\textit{\color{Accent}ICLR 2026}} {\small$\cdot$ \color{Muted}Co-First Author (3rd)} \cvlink{https://arxiv.org/pdf/2509.23753}{Paper} \cvlink{https://github.com/zhuchichi56/ASFT}{Code} \hfill \cvtag{TagPostBg}{TagPostFg}{Post-Training}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR:} DFT bridges SFT efficiency and RL generalization in math but destabilizes on knowledge tasks. Proves via RWR that DFT tightens RL bounds yet suffers KL drift without anchoring; adds lightweight KL anchoring to beat SFT/DFT on math, medicine, and code.}
 \end{enumerate}
 
@@ -134,7 +134,7 @@
 \section{Selected Working Papers}
 \begin{enumerate}[leftmargin=1.8em, label={\small[W\arabic*]}, itemsep=1pt, topsep=1pt, parsep=0pt]
   \item \textbf{ROAM: Robust Organization of Atomic Memories for Agents through Semantic Relations}\\[0.5pt]
-        {\small\textit{\color{Muted}Under Review $\cdot$ NAACL}} {\small$\cdot$ \color{Muted}Co-First Author} \cvlink{https://arxiv.org/pdf/2609.09778}{arXiv} \hfill \cvtag{TagAgentBg}{TagAgentFg}{Agentic}\\[0.5pt]
+        {\small\textit{\color{Muted}Under Review $\cdot$ NAACL}} {\small$\cdot$ \color{Muted}Co-First Author (2nd)} \cvlink{https://arxiv.org/pdf/2609.09778}{arXiv} \hfill \cvtag{TagAgentBg}{TagAgentFg}{Agentic}\\[0.5pt]
         {\footnotesize\color{Muted}\textbf{TL;DR:} Accumulated agent memories suffer redundancy and conflicts, while LLM-driven CRUD edits are error-prone. Decouples semantic relation classification from memory maintenance via Primary/Evidence roles and answer-time fusion, boosting accuracy by up to +29.8 pp.}
   \item \textbf{From Reward Models to Reward Systems for Evolving LLM Agents}\\[0.5pt]
         {\small\textit{\color{Muted}In Preparation}} {\small$\cdot$ \textbf{\color{Accent}First Author}} \hfill \cvtag{TagAgentBg}{TagAgentFg}{Agentic}\;\cvtag{TagRewardBg}{TagRewardFg}{Reward Modeling}\\[0.5pt]
